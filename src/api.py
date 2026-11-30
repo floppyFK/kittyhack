@@ -35,8 +35,10 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Iterable
 
+from urllib.parse import parse_qs
+
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, Response
 from starlette.routing import Route, Router
 
 from src.paths import kittyhack_root
@@ -564,11 +566,24 @@ def build_router() -> Router:
     return Router(routes=routes)
 
 
-class ApiMiddleware:
-    """ASGI middleware that dispatches `/api/v1/*` and `GET /kh/instance`.
+def cat_photo_id(path: str) -> int | None:
+    """Cat id from ``/cat-photo/{id}.jpg``, or None when the path is something else."""
+    prefix = "/cat-photo/"
+    suffix = ".jpg"
+    if not path.startswith(prefix) or not path.endswith(suffix):
+        return None
+    raw = path[len(prefix):-len(suffix)]
+    if not raw.isdigit():
+        return None
+    return int(raw)
 
-    `/kh/instance` is unauthenticated. Every other non-API request passes
-    through to the wrapped app (Shiny SPA).
+
+class ApiMiddleware:
+    """ASGI middleware that dispatches `/api/v1/*`, `GET /kh/instance`, and cat photos.
+
+    `/kh/instance` and `/cat-photo/{id}.jpg` are unauthenticated, same as the
+    picture files under `/thumb` and `/orig`. Every other non-API request
+    passes through to the wrapped app (Shiny SPA).
     """
 
     def __init__(self, asgi_app):
@@ -581,10 +596,44 @@ class ApiMiddleware:
             if path.rstrip("/") == "/kh/instance":
                 await self._serve_instance(scope, receive, send)
                 return
+            if cat_photo_id(path) is not None:
+                await self._serve_cat_photo(scope, receive, send)
+                return
             if path.startswith("/api/"):
                 await self.router(scope, receive, send)
                 return
         await self.app(scope, receive, send)
+
+    async def _serve_cat_photo(self, scope, receive, send):
+        method = str(scope.get("method") or "GET").upper()
+        if method != "GET":
+            response = Response(status_code=405, media_type="text/plain")
+            await response(scope, receive, send)
+            return
+        cat_id = cat_photo_id(scope.get("path", ""))
+        from src.baseconfig import CONFIG
+        from src.database import CatsRepo
+
+        jpeg = None
+        if cat_id is not None:
+            jpeg = CatsRepo.cat_display_jpeg(
+                CONFIG["KITTYHACK_DATABASE_PATH"], cat_id
+            )
+        if not jpeg:
+            response = Response(status_code=404, media_type="text/plain")
+            await response(scope, receive, send)
+            return
+        query = parse_qs((scope.get("query_string") or b"").decode("latin-1"))
+        if "v" in query:
+            cache_control = "public, max-age=31536000, immutable"
+        else:
+            cache_control = "no-cache"
+        response = Response(
+            jpeg,
+            media_type="image/jpeg",
+            headers={"Cache-Control": cache_control},
+        )
+        await response(scope, receive, send)
 
     async def _serve_instance(self, scope, receive, send):
         method = str(scope.get("method") or "GET").upper()

@@ -123,6 +123,12 @@ class LastImageBlockTimestamp:
 last_imgblock_ts = LastImageBlockTimestamp()
 
 _cat_thumbnail_cache = {}
+# Display JPEGs for /cat-photo/{id}.jpg. Keyed by cat id and blob length so a
+# replaced photo is encoded again, and a multi-megabyte original is decoded once.
+_CAT_DISPLAY_EDGE = 480
+_CAT_DISPLAY_QUALITY = 75
+_CAT_DISPLAY_CACHE_MAX = 32
+_cat_display_cache: dict[tuple[int, int], bytes] = {}
 
 db_write_lock = Lock()
 
@@ -2042,6 +2048,20 @@ class CatsRepo:
         return DatabaseCore.read_df_from_database(database, stmt)
 
     @staticmethod
+    def db_get_cats_for_manage(database: str):
+        """Cat rows for the manage-cats cards, without image blobs.
+
+        ``cat_image_bytes`` is the stored photo size (0 when there is none).
+        The cards use it as the ``?v=`` cache buster for ``/cat-photo/{id}.jpg``.
+        """
+        stmt = (
+            "SELECT id, created_at, name, rfid, enable_prey_detection, "
+            "allow_entry, allow_exit, show_location, "
+            "IFNULL(length(cat_image), 0) AS cat_image_bytes FROM cats"
+        )
+        return DatabaseCore.read_df_from_database(database, stmt)
+
+    @staticmethod
     def db_get_all_rfid_tags(database: str):
         """Return RFID tags for all cats (falls back to lowercase name if empty)."""
         stmt = "SELECT rfid, name FROM cats"
@@ -2114,11 +2134,17 @@ class CatsRepo:
     @staticmethod
     def db_add_new_cat(database: str, name: str, rfid: str, cat_image_path: str,
                        enable_prey_detection: bool = True, allow_entry: bool = True, allow_exit: bool = True, show_location: bool = True) -> Result: 
-        """Insert a new cat row (optional JPEG path becomes the cat_image blob)."""
+        """Insert a new cat row. A photo is stored as an 800px JPEG, like an update."""
         if cat_image_path:
             try:
-                with open(cat_image_path, 'rb') as file:
-                    cat_image_blob = file.read()
+                img = cv2.imread(cat_image_path)
+                cat_image_blob = ImageUtil.resize_image_to_square(img, 800, 85)
+                if not cat_image_blob:
+                    error_message = (
+                        f"[DATABASE] Failed to read image file '{cat_image_path}'."
+                    )
+                    logging.error(error_message)
+                    return Result(False, error_message)
             except Exception as e:
                 error_message = f"[DATABASE] Failed to read image file '{cat_image_path}': {e}"
                 logging.error(error_message)
@@ -2232,6 +2258,139 @@ class CatsRepo:
         except Exception as e:
             logging.error(f"Failed to create cat thumbnail for cat_id={cat_id}: {e}")
             return None
+
+    @staticmethod
+    def cat_display_jpeg(database: str, cat_id: int) -> bytes | None:
+        """Display-sized JPEG for one cat, or None when there is no usable photo.
+
+        The result is cached by cat id and blob length. Callers serve it over
+        HTTP so the manage-cats websocket message stays small.
+        """
+        try:
+            cat_id = int(cat_id)
+        except (TypeError, ValueError):
+            return None
+        blob, length = CatsRepo._read_cat_image(database, cat_id)
+        if not blob or length <= 0:
+            return None
+        key = (cat_id, length)
+        cached = _cat_display_cache.get(key)
+        if cached is not None:
+            return cached
+        jpeg = ImageUtil.process_image(
+            blob, _CAT_DISPLAY_EDGE, _CAT_DISPLAY_EDGE, _CAT_DISPLAY_QUALITY
+        )
+        if not jpeg:
+            return None
+        if len(_cat_display_cache) >= _CAT_DISPLAY_CACHE_MAX:
+            _cat_display_cache.pop(next(iter(_cat_display_cache)))
+        _cat_display_cache[key] = jpeg
+        return jpeg
+
+    @staticmethod
+    def _read_cat_image(database: str, cat_id: int) -> tuple[bytes | None, int]:
+        """Return one cat's stored photo and its byte length."""
+        result = DatabaseCore.lock_database()
+        if not result.success:
+            return None, 0
+        try:
+            conn = sqlite3.connect(database, timeout=30)
+            try:
+                row = conn.execute(
+                    "SELECT cat_image, IFNULL(length(cat_image), 0) FROM cats WHERE id = ?",
+                    (cat_id,),
+                ).fetchone()
+            finally:
+                conn.close()
+        except Exception as e:
+            logging.error(
+                f"[DATABASE] Failed to read the photo for cat {cat_id}: {e}"
+            )
+            return None, 0
+        finally:
+            DatabaseCore.release_database()
+        if row is None or row[0] is None:
+            return None, 0
+        blob = row[0]
+        if isinstance(blob, memoryview):
+            blob = blob.tobytes()
+        elif not isinstance(blob, bytes):
+            blob = bytes(blob)
+        return blob, int(row[1] or 0)
+
+    @staticmethod
+    def shrink_oversized_cat_photos(database: str, max_edge: int = 800) -> int:
+        """Rewrite profile photos larger than ``max_edge`` as an 800px square JPEG.
+
+        Meant to run once at startup. Photos already within the limit stay as
+        they are, and a blob that cannot be decoded is left untouched.
+        """
+        result = DatabaseCore.lock_database()
+        if not result.success:
+            logging.error(
+                f"[DATABASE] Could not lock the database to shrink cat photos: {result.message}"
+            )
+            return 0
+        shrunk = 0
+        try:
+            conn = sqlite3.connect(database, timeout=30)
+            try:
+                rows = conn.execute(
+                    "SELECT id, cat_image FROM cats WHERE cat_image IS NOT NULL"
+                ).fetchall()
+                for cat_id, blob in rows:
+                    if isinstance(blob, memoryview):
+                        blob = blob.tobytes()
+                    elif isinstance(blob, bytes):
+                        pass
+                    elif blob:
+                        blob = bytes(blob)
+                    else:
+                        continue
+                    if not blob:
+                        continue
+                    try:
+                        img = cv2.imdecode(np.frombuffer(blob, np.uint8), cv2.IMREAD_COLOR)
+                    except Exception as e:
+                        logging.warning(
+                            f"[DATABASE] Skipping cat photo {cat_id}: decode failed ({e})."
+                        )
+                        continue
+                    if img is None:
+                        logging.warning(
+                            f"[DATABASE] Skipping cat photo {cat_id}: not a readable image."
+                        )
+                        continue
+                    height, width = img.shape[:2]
+                    if height <= max_edge and width <= max_edge:
+                        continue
+                    resized = ImageUtil.resize_image_to_square(img, max_edge, 85)
+                    if not resized:
+                        logging.warning(
+                            f"[DATABASE] Skipping cat photo {cat_id}: resize failed."
+                        )
+                        continue
+                    conn.execute(
+                        "UPDATE cats SET cat_image = ? WHERE id = ?",
+                        (resized, int(cat_id)),
+                    )
+                    shrunk += 1
+                    for key in [key for key in _cat_display_cache if key[0] == int(cat_id)]:
+                        _cat_display_cache.pop(key, None)
+                    logging.info(
+                        f"[DATABASE] Shrunk cat photo {cat_id} from {width}x{height} "
+                        f"to {max_edge}x{max_edge} ({len(blob)} -> {len(resized)} bytes)."
+                    )
+                if shrunk:
+                    conn.commit()
+            finally:
+                conn.close()
+        except Exception as e:
+            logging.error(f"[DATABASE] Failed to shrink oversized cat photos: {e}")
+            return 0
+        finally:
+            DatabaseCore.release_database()
+        return shrunk
 
 
 def _parse_visit_timestamp(value) -> datetime | None:

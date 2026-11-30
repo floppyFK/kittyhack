@@ -40,6 +40,7 @@ from src.system import (
     WlanManager,
 )
 from src.database import (
+    CatsRepo,
     DatabaseCore,
     DbMigrations,
     EventsRepo,
@@ -669,6 +670,14 @@ def run() -> None:
                     DatabaseCore.write_stmt_to_database(db, "UPDATE cats SET show_location = 1 WHERE show_location IS NULL")
         except Exception as e:
             logging.error(f"Failed to ensure per-cat settings columns in database {db}: {e}")
+
+    if DatabaseCore.check_if_table_exists(CONFIG['KITTYHACK_DATABASE_PATH'], "cats"):
+        try:
+            shrunk = CatsRepo.shrink_oversized_cat_photos(CONFIG['KITTYHACK_DATABASE_PATH'])
+            if shrunk:
+                logging.info(f"[DATABASE] Shrunk {shrunk} oversized cat photo(s) to 800px.")
+        except Exception as e:
+            logging.error(f"[DATABASE] Failed to shrink oversized cat photos: {e}")
 
     if DatabaseCore.check_if_table_exists(CONFIG['KITTYHACK_DATABASE_PATH'], "photo"):
         logging.info("Table 'photo' found in the kittyhack database. Migrating it to 'events'...")

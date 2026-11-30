@@ -2,7 +2,6 @@
 
 from shiny import render, ui, reactive
 from shiny.types import FileInfo
-import base64
 from faicons import icon_svg
 import re
 from src.baseconfig import CONFIG, set_language
@@ -24,6 +23,28 @@ else:
     from src.pir import Pir
 
 
+def cat_picture_html(cat_id, image_bytes) -> str:
+    """Profile photo markup. The bytes are loaded from ``/cat-photo/``, not inlined."""
+    try:
+        nbytes = int(image_bytes)
+        cat_id = int(cat_id)
+    except (TypeError, ValueError):
+        nbytes = 0
+        cat_id = 0
+    if nbytes <= 0 or cat_id < 0:
+        return (
+            '<div class="placeholder-image"><strong>'
+            + _("No picture yet")
+            + "</strong></div>"
+        )
+    return (
+        '<div style="text-align: center;">'
+        f'<img style="max-width: 400px !important;" '
+        f'src="/cat-photo/{cat_id}.jpg?v={nbytes}" />'
+        "</div>"
+    )
+
+
 def _has_saved_cats() -> bool:
     """True when at least one cat is stored."""
     try:
@@ -43,28 +64,11 @@ def register_cats(input, output, session, ctx: SessionContext):
     @reactive.event(ctx.reload_trigger_cats, reload_trigger_config, ignore_none=True)
     def ui_manage_cats():
         ui_cards = []
-        df_cats = CatsRepo.db_get_cats(
-            CONFIG["KITTYHACK_DATABASE_PATH"], ReturnDataCatDB.all
-        )
+        df_cats = CatsRepo.db_get_cats_for_manage(CONFIG["KITTYHACK_DATABASE_PATH"])
         if not df_cats.empty:
             for __, data_row in df_cats.iterrows():
-                # --- Picture ---
-                if data_row["cat_image"]:
-                    try:
-                        decoded_picture = base64.b64encode(
-                            data_row["cat_image"]
-                        ).decode("utf-8")
-                    except:
-                        decoded_picture = None
-                else:
-                    decoded_picture = None
-                img_html = (
-                    f'<div style="text-align: center;"><img style="max-width: 400px !important;" '
-                    f'src="data:image/jpeg;base64,{decoded_picture}" /></div>'
-                    if decoded_picture
-                    else '<div class="placeholder-image"><strong>'
-                    + _("No picture yet")
-                    + "</strong></div>"
+                img_html = cat_picture_html(
+                    data_row["id"], data_row.get("cat_image_bytes")
                 )
 
                 entry_mode_per_cat = (

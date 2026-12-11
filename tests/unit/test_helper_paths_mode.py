@@ -387,6 +387,90 @@ def test_event_type_pretty_and_uuid():
     assert is_valid_uuid4("not-a-uuid") is False
 
 
+def test_event_type_single_main_icon_and_badges():
+    primaries = [
+        EventType.MOTION_OUTSIDE_ONLY,
+        EventType.MOTION_OUTSIDE_WITH_MOUSE,
+        EventType.CAT_WENT_INSIDE,
+        EventType.CAT_WENT_PROBABLY_INSIDE,
+        EventType.CAT_WENT_INSIDE_WITH_MOUSE,
+        EventType.CAT_WENT_OUTSIDE,
+        EventType.MANUALLY_UNLOCKED,
+        EventType.MANUALLY_LOCKED,
+        EventType.MAX_UNLOCK_TIME_EXCEEDED,
+    ]
+    for event_type in primaries:
+        assert "<svg" in EventType.to_main_icon(event_type)
+
+    def modifiers(types):
+        return {(slot, mod) for slot, mod, _html in EventType.to_badges(types)}
+
+    prey = ("bottom", "kh-event-icon-badge--prey")
+    assert modifiers([EventType.CAT_WENT_PROBABLY_INSIDE]) == {
+        ("top", "kh-event-icon-badge--uncertain")
+    }
+    assert modifiers([EventType.CAT_WENT_INSIDE_WITH_MOUSE]) == {prey}
+    assert modifiers(
+        [EventType.MOTION_OUTSIDE_WITH_MOUSE, EventType.ENTRY_PER_CAT_DENIED]
+    ) == {prey, ("top", "kh-event-icon-badge--denied")}
+    assert modifiers(
+        [EventType.CAT_WENT_INSIDE, EventType.PER_CAT_PREY_DISABLED]
+    ) == {("top", "kh-event-icon-badge--info")}
+    # The uncertain "?" wins the shared top slot over allowed/info flags.
+    assert modifiers(
+        [
+            EventType.CAT_WENT_PROBABLY_INSIDE,
+            EventType.ENTRY_PER_CAT_ALLOWED,
+            EventType.PER_CAT_PREY_DISABLED,
+        ]
+    ) == {("top", "kh-event-icon-badge--uncertain")}
+
+    # Backward-compatible single-type list: main + its badge, flags alone stay single.
+    assert len(EventType.to_icons(EventType.CAT_WENT_PROBABLY_INSIDE)) == 2
+    assert len(EventType.to_icons(EventType.ENTRY_PER_CAT_DENIED)) == 1
+
+
+def test_event_icon_html_one_slot_and_cat_subject_span():
+    from src.server_ui import live_view
+
+    combined = (
+        f"{EventType.CAT_WENT_INSIDE_WITH_MOUSE},"
+        f"{EventType.ENTRY_PER_CAT_DENIED},"
+        f"{EventType.PER_CAT_PREY_DISABLED}"
+    )
+    html = live_view._event_icon_html(combined)
+    assert html.count('class="kh-event-icon"') == 1
+    assert "kh-event-icon-badge--prey" in html
+    assert "kh-event-icon-badge--denied" in html
+    assert 'role="img"' in html
+    for event_type in combined.split(","):
+        assert EventType.to_pretty_string(event_type.strip()) in html
+
+    subject = live_view._cat_subject_html("Sir <Longname>", None)
+    assert "kh-cat-avatar" in subject
+    assert '<span class="kh-event-cat-name">Sir &lt;Longname&gt;</span>' in subject
+
+
+def test_event_list_mobile_css_hides_name_keeps_avatar():
+    from pathlib import Path
+
+    css = (Path(__file__).resolve().parents[2] / "www" / "styles.css").read_text(
+        encoding="utf-8"
+    )
+    assert ".kh-event-icon {" in css
+    assert ".kh-event-icon-badge--top" in css
+    assert ".kh-event-cat-name" in css
+    # Fixed columns + left-aligned cells keep icons/avatars in one vertical line.
+    assert ".kh-event-table {" in css and "table-layout: fixed" in css
+    assert ".kh-event-table .kh-col-icon" in css
+    assert ".generic-container table.kh-event-table td {" in css
+    assert "td.event-date-separator" in css
+    mobile = css.rsplit("@media (max-width: 767.98px)", 1)[1]
+    assert ".kh-event-cat-name" in mobile[:600]
+    # Avatar centered in the freed name area on small displays.
+    assert "td.event-cat-cell" in mobile[:600] and "text-align: center" in mobile[:600]
+
+
 def test_serviceops_systemcmd_simulate(monkeypatch):
     monkeypatch.setenv("KITTYHACK_SIMULATE", "1")
     from src import runtime_flags

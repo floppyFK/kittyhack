@@ -2323,24 +2323,33 @@ html[data-bs-theme="dark"] #event_scrubber_wrap {
   }
 
 
-/* Live view panel - Event table */
+/* Live view panel - Event table. The gradient lives on the row (not only the
+   cell) so it paints edge to edge across the full table width. */
+.date-separator-row {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(230, 230, 230, 0.25) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-origin: border-box;
+}
+
 .date-separator-row td {
   font-weight: bold;
   text-align: center;
   border-bottom: 1px solid #dee2e6;
   border-top: 1px solid #dee2e6;
   padding: 20px 0 5px 0;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(230, 230, 230, 0.25) 100%);
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
+}
+
+html[data-bs-theme="dark"] .date-separator-row {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.06) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-origin: border-box;
 }
 
 html[data-bs-theme="dark"] .date-separator-row td {
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     border-top: 1px solid rgba(255, 255, 255, 0.15);
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.06) 100%);
-        background-repeat: no-repeat;
-        background-size: 100% 100%;
 }
 
 .event-date-separator {
@@ -2351,8 +2360,185 @@ html[data-bs-theme="dark"] .date-separator-row td {
 .event-icons-cell {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.25rem;
+  /* Fixed slot: one event icon per row, badges overlap the corner, so the
+     column width (and row height) never depends on the event type. */
+  width: 2.1rem;
+  min-width: 2.1rem;
+}
+
+.event-icons {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+}
+
+.kh-event-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 1.75rem;
+}
+
+.kh-event-icon-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.kh-event-icon-main svg {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.kh-event-icon-badge {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.kh-event-icon-badge--top {
+  top: -0.35rem;
+  right: -0.5rem;
+}
+
+.kh-event-icon-badge--bottom {
+  bottom: -0.35rem;
+  right: -0.5rem;
+}
+
+.kh-event-icon-badge svg {
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+}
+
+/* Subdued tints: pale background + glyph color mixed toward the body color,
+   so the badges keep their meaning without shouting signal colors. */
+.kh-event-icon-badge--uncertain {
+  color: color-mix(in srgb, var(--bs-warning, #ffc107) 72%, var(--bs-body-color, #212529));
+  background: color-mix(in srgb, var(--bs-warning, #ffc107) 16%, var(--bs-body-bg, #fff));
+  border-color: color-mix(in srgb, var(--bs-warning, #ffc107) 35%, var(--bs-border-color, #dee2e6));
+}
+
+.kh-event-icon-badge--allowed {
+  color: color-mix(in srgb, var(--bs-success, #198754) 75%, var(--bs-body-color, #212529));
+  background: color-mix(in srgb, var(--bs-success, #198754) 13%, var(--bs-body-bg, #fff));
+  border-color: color-mix(in srgb, var(--bs-success, #198754) 32%, var(--bs-border-color, #dee2e6));
+}
+
+.kh-event-icon-badge--denied {
+  color: color-mix(in srgb, var(--bs-danger, #dc3545) 78%, var(--bs-body-color, #212529));
+  background: color-mix(in srgb, var(--bs-danger, #dc3545) 11%, var(--bs-body-bg, #fff));
+  border-color: color-mix(in srgb, var(--bs-danger, #dc3545) 30%, var(--bs-border-color, #dee2e6));
+}
+
+.kh-event-icon-badge--info {
+  color: color-mix(in srgb, var(--bs-primary, #0d6efd) 75%, var(--bs-body-color, #212529));
+  background: color-mix(in srgb, var(--bs-primary, #0d6efd) 11%, var(--bs-body-bg, #fff));
+  border-color: color-mix(in srgb, var(--bs-primary, #0d6efd) 30%, var(--bs-border-color, #dee2e6));
+}
+
+.kh-event-icon-badge--prey {
+  color: var(--bs-body-color, #212529);
+  background: var(--bs-tertiary-bg, #f8f9fa);
+}
+
+.event-data-row td {
+  vertical-align: middle;
+}
+
+/* Fixed column widths (see <col> in live_view): icon and avatar start at the
+   same x on every row, independent of name length or table width. The global
+   .generic-container table td centering must not apply here. */
+.kh-event-table {
+  table-layout: fixed;
+}
+
+.kh-event-table .kh-col-select {
+  width: 3.2rem;
+}
+
+.kh-event-table .kh-col-time {
+  width: 5.8rem;
+}
+
+.kh-event-table .kh-col-icon {
+  /* Wider than the icon slot itself: keeps a clear gap to the cat avatar. */
+  width: 4.2rem;
+}
+
+.kh-event-table .kh-col-action {
+  width: 4rem;
+}
+
+/* Keep the magnifier button inside the table, a bit in from the right edge. */
+.generic-container table.kh-event-table td.event-action-cell {
+  text-align: right;
+  padding-right: 0.75rem;
+}
+
+/* More specific than ".generic-container table td" (center) above. */
+.generic-container table.kh-event-table td {
+  text-align: left;
+}
+
+.generic-container table.kh-event-table td.event-date-separator {
+  text-align: center;
+}
+
+.event-cat-cell {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Long names (incl. "Unknown microchip: <RFID>") ellipsize instead of wrapping.
+   The 1.875rem reserve leaves room for the 24px avatar plus its margin. */
+.kh-event-cat-name {
+  display: inline-block;
+  max-width: calc(100% - 1.875rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Small displays: show only the avatar (photo or initial), centered in the
+   freed name area. The name stays in the DOM for screen readers and
+   find-in-page, just visually hidden. */
+@media (max-width: 767.98px) {
+  .generic-container table.kh-event-table td.event-cat-cell {
+    text-align: center;
+  }
+
+  .kh-event-cat-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 }
 
 .event-data-row {

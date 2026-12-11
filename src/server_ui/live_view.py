@@ -372,6 +372,50 @@ def _sanitize_block_ids(raw, limit: int = _MAX_BULK_DELETE) -> tuple[list[int], 
     return out, False
 
 
+def _cat_subject_html(name: str, thumb_b64: str | None) -> str:
+    """Avatar plus name span (name is CSS-hidden on small displays)."""
+    return (
+        f"{_cat_avatar_html(name, thumb_b64)} "
+        f'<span class="kh-event-cat-name">{html_module.escape(name)}</span>'
+    )
+
+
+def _event_icon_html(event_type_value) -> str:
+    """One fixed-width composite icon for a (comma-separated) event type.
+
+    The primary type provides the main glyph; prey/verdict flags become up
+    to two corner badges, so every row has the same icon column width.
+    """
+    type_list = [
+        et.strip() for et in str(event_type_value or "").split(",") if et.strip()
+    ]
+    primary_type = next(
+        (t for t in type_list if t not in EventType.VERDICT_FLAG_TYPES),
+        type_list[0] if type_list else "",
+    )
+    badges = (
+        []
+        if primary_type in EventType.VERDICT_FLAG_TYPES
+        else EventType.to_badges(type_list)
+    )
+    badge_html = "".join(
+        f'<span class="kh-event-icon-badge kh-event-icon-badge--{slot} '
+        f'{modifier}" aria-hidden="true">{badge_icon}</span>'
+        for slot, modifier, badge_icon in badges
+    )
+    tooltip_text = " + ".join(
+        EventType.to_pretty_string(t) for t in type_list
+    ) or EventType.to_pretty_string("")
+    tooltip_attr = html_module.escape(tooltip_text, quote=True)
+    return (
+        f'<span class="kh-event-icon" title="{tooltip_attr}" '
+        f'role="img" aria-label="{tooltip_attr}">'
+        f'<span class="kh-event-icon-main" aria-hidden="true">'
+        f"{EventType.to_main_icon(primary_type)}</span>"
+        f"{badge_html}</span>"
+    )
+
+
 def register_live_view(input, output, session, ctx: SessionContext):
     """Register Live View tab UI, door actions, and last-events handlers."""
 
@@ -1029,9 +1073,7 @@ def register_live_view(input, output, session, ctx: SessionContext):
                     else _("No microchip found"),
                 )
                 thumb = cat_thumbnails.get(rfid)
-                return (
-                    f"{_cat_avatar_html(name, thumb)} {html_module.escape(name)}"
-                )
+                return _cat_subject_html(name, thumb)
 
             block_ids = [int(b) for b in df_events["block_id"].tolist()]
             cat_label_names = [str(n).lower() for n in cat_name_dict.values()]
@@ -1085,7 +1127,7 @@ def register_live_view(input, output, session, ctx: SessionContext):
                     label = _("Person")
                 else:
                     return cat_name_with_icon(row["rfid"])
-                return f"{_cat_avatar_html(label, None)} {html_module.escape(label)}"
+                return _cat_subject_html(label, None)
 
             df_events["cat_name"] = df_events.apply(event_subject, axis=1)
 
@@ -1094,38 +1136,23 @@ def register_live_view(input, output, session, ctx: SessionContext):
             )
             event_row_title = html_module.escape(_("Show event details"))
 
-            # Process event types into HTML with icons
-            event_icons = {}
-            for __, row in df_events.iterrows():
-                event_type = row["event_type"]
-
-                # Handle comma-separated event types
-                if "," in event_type:
-                    event_type_list = event_type.split(",")
-                    # Process each event type and combine the results
-                    icons_list = []
-                    tooltip_parts = []
-                    for et in event_type_list:
-                        icons_list.extend(EventType.to_icons(et.strip()))
-                        tooltip_parts.append(EventType.to_pretty_string(et.strip()))
-
-                    icons_html = " ".join(str(icon) for icon in icons_list)
-                    tooltip_text = " + ".join(tooltip_parts)
-                else:
-                    # Process single event type as before
-                    icons_html = " ".join(
-                        str(icon) for icon in EventType.to_icons(event_type)
-                    )
-                    tooltip_text = EventType.to_pretty_string(event_type)
-
-                event_icons[row.name] = {
-                    "icons_html": icons_html,
-                    "tooltip_text": tooltip_text,
-                }
+            # Process event types into HTML with icons: exactly one fixed-width
+            # icon slot per row, verdict/prey info as small corner badges.
+            event_icons = {
+                idx: _event_icon_html(row["event_type"])
+                for idx, row in df_events.iterrows()
+            }
 
                 # Start building the HTML table
             html = _event_select_bar_html(panel_prefix)
-            html += '<table class="dataframe shiny-table table w-100">'
+            html += '<table class="dataframe shiny-table table w-100 kh-event-table">'
+            html += (
+                "<colgroup>"
+                '<col class="kh-col-select"><col class="kh-col-time">'
+                '<col class="kh-col-icon"><col class="kh-col-cat">'
+                '<col class="kh-col-action">'
+                "</colgroup>"
+            )
             html += "<tbody>"
 
             # Iterate through the events and add date rows when the date changes
@@ -1138,7 +1165,7 @@ def register_live_view(input, output, session, ctx: SessionContext):
                     )
                     last_date = row["date_display"]
 
-                event_info = event_icons[idx]
+                icons_html = event_icons[idx]
                 block_id = int(row["block_id"])
                 panel_id = f"event-timeline-{panel_prefix}-{block_id}"
                 timeline_entries = timelines_by_block.get(block_id)
@@ -1170,10 +1197,10 @@ def register_live_view(input, output, session, ctx: SessionContext):
                 html += f"<td>{row['time']}</td>"
                 html += (
                     f'<td><div class="event-icons-cell">'
-                    f'<div class="event-icons">{event_info["icons_html"]}</div>'
+                    f'<div class="event-icons">{icons_html}</div>'
                     f"</div></td>"
                 )
-                html += f"<td>{row['cat_name']}</td>"
+                html += f'<td class="event-cat-cell">{row["cat_name"]}</td>'
                 unique_id = hashlib.md5(os.urandom(16)).hexdigest()
                 btn_id = f"btn_show_event_{unique_id}"
                 html += f'<td class="event-action-cell"><div>{btn_show_event(btn_id)}</div></td>'

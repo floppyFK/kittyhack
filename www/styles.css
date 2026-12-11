@@ -4194,6 +4194,35 @@ html[data-bs-theme="dark"] .live-view-overlay-chip {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.78rem;
     opacity: 0.95;
+    /* Clip the thin progress bar to the pill shape. */
+    overflow: hidden;
+}
+
+/* Fill-up bar until the next live-view refresh (interval > 1s only). The
+   clock output re-renders with every image cycle, restarting the animation. */
+.kh-clock-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--bs-primary, #0d6efd);
+    opacity: 0.55;
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: kh-clock-progress linear forwards;
+    animation-duration: var(--kh-clock-interval, 5s);
+}
+
+@keyframes kh-clock-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kh-clock-progress {
+        animation: none;
+    }
 }
 
 html[data-bs-theme="dark"] .live-view-overlay-clock {

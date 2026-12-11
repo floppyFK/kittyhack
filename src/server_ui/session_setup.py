@@ -52,6 +52,44 @@ else:
     from src.pir import Pir
 
 
+def _build_clock_state(visible, frame_dt, interval_s, cycle):
+    """Clock overlay state for one image cycle (no picture -> not visible)."""
+    ts = ""
+    if visible and frame_dt is not None:
+        ts = frame_dt if isinstance(frame_dt, str) else frame_dt.strftime("%H:%M:%S")
+    return {
+        "visible": bool(visible and ts),
+        "ts": ts,
+        "interval_s": float(interval_s or 0.0),
+        "cycle": int(cycle or 0),
+    }
+
+
+def _live_view_clock_html(state) -> str:
+    """Overlay-clock pill HTML, or "" when no live picture is shown."""
+    if not state or not state.get("visible"):
+        return ""
+    ts = str(state.get("ts") or "")
+    if not ts:
+        return ""
+    try:
+        interval_s = float(state.get("interval_s") or 0.0)
+    except (TypeError, ValueError):
+        interval_s = 0.0
+    clock_label = _("Clock")
+    clock_title = _("Current time")
+    style_attr = ""
+    progress_html = ""
+    if interval_s > 1.0:
+        style_attr = f' style="--kh-clock-interval:{interval_s:.3f}s"'
+        progress_html = '<span class="kh-clock-progress" aria-hidden="true"></span>'
+    return (
+        f'<div class="live-view-overlay-clock"{style_attr} '
+        f'aria-label="{clock_label}" title="{clock_title}">'
+        f'<span class="kh-clock-time">{ts}</span>{progress_html}</div>'
+    )
+
+
 def register_session_setup(input, output, session, ctx: SessionContext):
     """Register session preamble: remote sync, live stream, shared effects."""
 
@@ -1281,8 +1319,10 @@ def register_session_setup(input, output, session, ctx: SessionContext):
             live_view_image.last_ar_h = 3
             live_view_image.visible_frame_jpg = None
             live_view_image.visible_frame_hash = None
+            live_view_image.visible_frame_ts = None
             live_view_image.preload_frame_jpg = None
             live_view_image.preload_frame_hash = None
+            live_view_image.preload_frame_ts = None
             live_view_image.last_camera_key = None
             live_view_image._last_aspect_set = (4, 3)
 
@@ -1317,19 +1357,30 @@ def register_session_setup(input, output, session, ctx: SessionContext):
             live_view_image.last_change_time = monotonic_time()
             live_view_image.visible_frame_jpg = None
             live_view_image.visible_frame_hash = None
+            live_view_image.visible_frame_ts = None
             live_view_image.preload_frame_jpg = None
             live_view_image.preload_frame_hash = None
+            live_view_image.preload_frame_ts = None
             live_view_image.no_frame_since = None
             live_view_image.last_ar_w = 4
             live_view_image.last_ar_h = 3
             _set_aspect(4, 3)
 
+        # Overlay clock follows the picture: only a successfully shown live
+        # frame turns it visible (see _build_clock_state in the finally block).
+        clock_visible = False
+        clock_frame_dt = None
+
         try:
             if getattr(live_view_image, "preload_frame_jpg", None) is not None:
                 live_view_image.visible_frame_jpg = live_view_image.preload_frame_jpg
                 live_view_image.visible_frame_hash = live_view_image.preload_frame_hash
+                live_view_image.visible_frame_ts = getattr(
+                    live_view_image, "preload_frame_ts", None
+                )
                 live_view_image.preload_frame_jpg = None
                 live_view_image.preload_frame_hash = None
+                live_view_image.preload_frame_ts = None
 
             frame = model_handler.get_camera_frame()
             if frame is None:
@@ -1428,6 +1479,7 @@ def register_session_setup(input, output, session, ctx: SessionContext):
             else:
                 live_view_image.no_frame_since = None
                 frame_jpg = model_handler.get_camera_frame_jpg()
+                frame_ts = datetime.now(ZoneInfo(CONFIG["TIMEZONE"]))
                 frame_hash = hashlib.md5(frame_jpg).hexdigest() if frame_jpg else None
 
                 if frame_jpg:
@@ -1447,6 +1499,7 @@ def register_session_setup(input, output, session, ctx: SessionContext):
                         live_view_image.last_frame_hash = frame_hash
                         live_view_image.preload_frame_jpg = frame_jpg
                         live_view_image.preload_frame_hash = frame_hash
+                        live_view_image.preload_frame_ts = frame_ts
 
                     if (
                         monotonic_time() - live_view_image.last_change_time > 5
@@ -1478,13 +1531,21 @@ def register_session_setup(input, output, session, ctx: SessionContext):
                                 live_view_image.visible_frame_jpg
                             ).decode("utf-8")
                             visible_html = f'<img src="data:image/jpeg;base64,{visible_b64}" {front_style} />'
+                            clock_frame_dt = (
+                                getattr(live_view_image, "visible_frame_ts", None)
+                                or frame_ts
+                            )
                         else:
                             now_b64 = base64.b64encode(frame_jpg).decode("utf-8")
                             visible_html = f'<img src="data:image/jpeg;base64,{now_b64}" {front_style} />'
                             live_view_image.visible_frame_jpg = frame_jpg
                             live_view_image.visible_frame_hash = frame_hash
+                            live_view_image.visible_frame_ts = frame_ts
                             live_view_image.preload_frame_jpg = None
                             live_view_image.preload_frame_hash = None
+                            live_view_image.preload_frame_ts = None
+                            clock_frame_dt = frame_ts
+                        clock_visible = True
 
                         if getattr(live_view_image, "preload_frame_jpg", None):
                             preload_b64 = base64.b64encode(
@@ -1520,21 +1581,34 @@ def register_session_setup(input, output, session, ctx: SessionContext):
                 except Exception:
                     pass
 
+            # Publish this cycle's clock state: the overlay clock has no timer
+            # of its own and re-renders together with the picture.
+            try:
+                live_view_image._clock_cycle = (
+                    int(getattr(live_view_image, "_clock_cycle", 0)) + 1
+                )
+                ctx.live_view_clock_state.set(
+                    _build_clock_state(
+                        clock_visible,
+                        clock_frame_dt,
+                        refresh_s,
+                        live_view_image._clock_cycle,
+                    )
+                )
+            except Exception:
+                logging.debug("[LIVE_VIEW] Failed to update clock state", exc_info=True)
+
                     # Schedule the next refresh only after this render completed.
         reactive.invalidate_later(refresh_s)
         return result
 
     @render.ui
     def live_view_overlay_clock():
-        # Clock stays on top of the picture.
-        reactive.invalidate_later(1.0)
-        ts = datetime.now(ZoneInfo(CONFIG["TIMEZONE"])).strftime("%H:%M:%S")
-
-        clock_label = _("Clock")
-        clock_title = _("Current time")
-        return ui.HTML(
-            f'<div class="live-view-overlay-clock" aria-label="{clock_label}" title="{clock_title}">{ts}</div>'
-        )
+        # No timer of its own: re-renders with each image cycle via the clock
+        # state that live_view_image publishes, and stays empty without a
+        # live picture (no connection / frozen stream).
+        state = ctx.live_view_clock_state.get()
+        return ui.HTML(_live_view_clock_html(state))
 
     @render.ui
     def live_view_overlay_status():

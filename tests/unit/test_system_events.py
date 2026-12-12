@@ -132,6 +132,7 @@ NEW_SYSTEM_TYPES = [
     EventType.INSIDE_UNLOCK_SAFETY_COOLDOWN,
     EventType.ALLOWED_TO_ENTER_CHANGED,
     EventType.ALLOWED_TO_EXIT_CHANGED,
+    EventType.PREY_COOLDOWN_STARTED,
     EventType.PREY_COOLDOWN_RESET,
     EventType.PREY_COOLDOWN_EXPIRED,
     EventType.CAMERA_CONNECTION_LOST,
@@ -183,6 +184,24 @@ def test_timeline_messages_for_system_actions():
     assert timeline_format_message(
         {"action": TimelineAction.CAMERA_CONNECTION_LOST}
     ) in ("Connection to the camera lost", "Verbindung zur Kamera verloren")
+    assert timeline_format_message(
+        {"action": TimelineAction.PREY_COOLDOWN_STARTED}
+    ) in (
+        "Entry locked because prey was detected",
+        "Eingang wegen erkannter Beute gesperrt",
+    )
+    assert timeline_format_message(
+        {"action": TimelineAction.PREY_COOLDOWN_EXPIRED}
+    ) in (
+        "Entry released again after the prey lock duration elapsed",
+        "Eingang nach Ablauf der Beute-Sperrdauer wieder freigegeben",
+    )
+    assert timeline_format_message(
+        {"action": TimelineAction.PREY_COOLDOWN_RESET}
+    ) in (
+        "Entry released again after the prey cooldown was reset manually",
+        "Eingang nach manuellem Zurücksetzen des Beute-Cooldowns wieder freigegeben",
+    )
     msg = timeline_format_message(
         {"action": TimelineAction.MODE_CHANGED, "mode": "exit", "detail": "allow -> deny"}
     )
@@ -247,6 +266,10 @@ def test_system_event_label_html():
         EventType.ALLOWED_TO_ENTER_CHANGED, "all -> known"
     )
     assert "(all -> known)" in html_module.unescape(mode_out)
+
+    # Prey-lock start carries the lock duration as its detail.
+    prey_out = _system_event_label_html(EventType.PREY_COOLDOWN_STARTED, "300 s")
+    assert "(300 s)" in html_module.unescape(prey_out)
 
     # event_text is escaped, never injected as markup.
     evil = _system_event_label_html(EventType.PREY_COOLDOWN_RESET, "<script>")

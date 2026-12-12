@@ -82,6 +82,7 @@ class EventType:
     INSIDE_UNLOCK_SAFETY_COOLDOWN = "inside_unlock_safety_cooldown"
     ALLOWED_TO_ENTER_CHANGED = "allowed_to_enter_changed"
     ALLOWED_TO_EXIT_CHANGED = "allowed_to_exit_changed"
+    PREY_COOLDOWN_STARTED = "prey_cooldown_started"
     PREY_COOLDOWN_RESET = "prey_cooldown_reset"
     PREY_COOLDOWN_EXPIRED = "prey_cooldown_expired"
     CAMERA_CONNECTION_LOST = "camera_connection_lost"
@@ -106,6 +107,7 @@ class EventType:
         INSIDE_UNLOCK_SAFETY_COOLDOWN,
         ALLOWED_TO_ENTER_CHANGED,
         ALLOWED_TO_EXIT_CHANGED,
+        PREY_COOLDOWN_STARTED,
         PREY_COOLDOWN_RESET,
         PREY_COOLDOWN_EXPIRED,
         CAMERA_CONNECTION_LOST,
@@ -159,11 +161,14 @@ class EventType:
             ),
             EventType.ALLOWED_TO_ENTER_CHANGED: _("The entry mode was changed."),
             EventType.ALLOWED_TO_EXIT_CHANGED: _("The exit mode was changed."),
+            EventType.PREY_COOLDOWN_STARTED: _(
+                "The entry was locked because prey was detected."
+            ),
             EventType.PREY_COOLDOWN_RESET: _(
-                "The prey detection cooldown was reset manually."
+                "The entry was released again because the prey cooldown was reset manually."
             ),
             EventType.PREY_COOLDOWN_EXPIRED: _(
-                "The prey detection cooldown expired automatically."
+                "The entry was released again because the prey lock duration elapsed."
             ),
             EventType.CAMERA_CONNECTION_LOST: _(
                 "The connection to the camera was lost."
@@ -202,6 +207,7 @@ class EventType:
             EventType.INSIDE_UNLOCK_SAFETY_COOLDOWN: "shield-halved",
             EventType.ALLOWED_TO_ENTER_CHANGED: "gear",
             EventType.ALLOWED_TO_EXIT_CHANGED: "gear",
+            EventType.PREY_COOLDOWN_STARTED: "lock",
             EventType.PREY_COOLDOWN_RESET: "clock-rotate-left",
             EventType.PREY_COOLDOWN_EXPIRED: "hourglass-half",
             EventType.CAMERA_CONNECTION_LOST: "video-slash",

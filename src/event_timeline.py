@@ -46,6 +46,7 @@ class TimelineAction:
     # Standalone system events (see EventsRepo.write_standalone_event)
     INSIDE_UNLOCK_SAFETY_COOLDOWN = "inside_unlock_safety_cooldown"
     MODE_CHANGED = "mode_changed"
+    PREY_COOLDOWN_STARTED = "prey_cooldown_started"
     PREY_COOLDOWN_RESET = "prey_cooldown_reset"
     PREY_COOLDOWN_EXPIRED = "prey_cooldown_expired"
     CAMERA_CONNECTION_LOST = "camera_connection_lost"
@@ -199,8 +200,9 @@ def timeline_format_message(entry: dict) -> str:
             "Inside unlock safety cooldown started (repeated maximum unlock "
             "times without a passage)"
         ),
-        TimelineAction.PREY_COOLDOWN_RESET: _("Prey detection cooldown reset manually"),
-        TimelineAction.PREY_COOLDOWN_EXPIRED: _("Prey detection cooldown expired automatically"),
+        TimelineAction.PREY_COOLDOWN_STARTED: _("Entry locked because prey was detected"),
+        TimelineAction.PREY_COOLDOWN_RESET: _("Entry released again after the prey cooldown was reset manually"),
+        TimelineAction.PREY_COOLDOWN_EXPIRED: _("Entry released again after the prey lock duration elapsed"),
         TimelineAction.CAMERA_CONNECTION_LOST: _("Connection to the camera lost"),
         TimelineAction.CAMERA_CONNECTION_RESTORED: _("Connection to the camera restored"),
         TimelineAction.EXIT_SKIPPED_ENTRY: _("Entry decision skipped (exit in progress)"),

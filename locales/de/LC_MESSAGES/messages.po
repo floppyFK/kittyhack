@@ -5064,8 +5064,8 @@ msgstr "Der Einlass-Modus wurde geändert."
 msgid "The exit mode was changed."
 msgstr "Der Auslass-Modus wurde geändert."
 
-msgid "The prey detection cooldown was reset manually."
-msgstr "Der Beute-Erkennungs-Cooldown wurde manuell zurückgesetzt."
+msgid "The entry was released again because the prey cooldown was reset manually."
+msgstr "Der Eingang wurde wieder freigegeben, weil der Beute-Cooldown manuell zurückgesetzt wurde."
 
 msgid "The connection to the camera was lost."
 msgstr "Die Verbindung zur Kamera wurde verloren."
@@ -5089,8 +5089,8 @@ msgstr ""
 "Sicherheits-Cooldown für die Innen-Entriegelung gestartet (wiederholte "
 "maximale Entriegelungszeiten ohne Durchgang)"
 
-msgid "Prey detection cooldown reset manually"
-msgstr "Beute-Erkennungs-Cooldown manuell zurückgesetzt"
+msgid "Entry released again after the prey cooldown was reset manually"
+msgstr "Eingang nach manuellem Zurücksetzen des Beute-Cooldowns wieder freigegeben"
 
 msgid "Connection to the camera lost"
 msgstr "Verbindung zur Kamera verloren"
@@ -5107,8 +5107,14 @@ msgstr "Auslass-Modus geändert"
 msgid "Mode changed"
 msgstr "Modus geändert"
 
-msgid "The prey detection cooldown expired automatically."
-msgstr "Der Beute-Erkennungs-Cooldown ist automatisch abgelaufen."
+msgid "The entry was released again because the prey lock duration elapsed."
+msgstr "Der Eingang wurde wieder freigegeben, weil die Beute-Sperrdauer abgelaufen ist."
 
-msgid "Prey detection cooldown expired automatically"
-msgstr "Beute-Erkennungs-Cooldown automatisch abgelaufen"
+msgid "Entry released again after the prey lock duration elapsed"
+msgstr "Eingang nach Ablauf der Beute-Sperrdauer wieder freigegeben"
+
+msgid "The entry was locked because prey was detected."
+msgstr "Der Eingang wurde wegen erkannter Beute gesperrt."
+
+msgid "Entry locked because prey was detected"
+msgstr "Eingang wegen erkannter Beute gesperrt"

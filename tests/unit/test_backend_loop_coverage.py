@@ -935,16 +935,23 @@ def test_prey_cooldown_expiry_writes_standalone_event(harness, loop_db):
     _inject_frame(harness, mouse=90.0)
     harness.pump(4)
     assert loop_mod.backend_main.prey_detection_mono > 0.0
-    assert _standalone_event_types(loop_db) == []
+    # The entry is locked due to detected prey: one standalone start event.
+    assert _standalone_event_types(loop_db) == [EventType.PREY_COOLDOWN_STARTED]
 
     harness.advance(4.0)
     harness.pump(3)
-    assert _standalone_event_types(loop_db) == [EventType.PREY_COOLDOWN_EXPIRED]
+    assert _standalone_event_types(loop_db) == [
+        EventType.PREY_COOLDOWN_STARTED,
+        EventType.PREY_COOLDOWN_EXPIRED,
+    ]
     assert loop_mod.backend_main.prey_detection_mono == 0.0
 
     # No repeat without a new prey detection.
     harness.pump(3)
-    assert _standalone_event_types(loop_db) == [EventType.PREY_COOLDOWN_EXPIRED]
+    assert _standalone_event_types(loop_db) == [
+        EventType.PREY_COOLDOWN_STARTED,
+        EventType.PREY_COOLDOWN_EXPIRED,
+    ]
 
 
 def test_manual_prey_reset_does_not_write_expiry_event(harness, loop_db):
@@ -959,12 +966,62 @@ def test_manual_prey_reset_does_not_write_expiry_event(harness, loop_db):
     harness.pump(4)
     assert loop_mod.backend_main.prey_detection_mono > 0.0
 
+    assert _standalone_event_types(loop_db) == [EventType.PREY_COOLDOWN_STARTED]
+
     # Simulate the UI reset handler (it writes its own event in real code).
     loop_mod.backend_main.prey_detection_mono = 0.0
     loop_mod.backend_main.prey_detection_tm = 0.0
     harness.advance(4.0)
     harness.pump(3)
     assert EventType.PREY_COOLDOWN_EXPIRED not in _standalone_event_types(loop_db)
+
+    # A new prey detection after the manual reset locks the entry again and
+    # writes a fresh start event (simulate the new no-mouse phase first).
+    loop_mod.backend_main.previous_mouse_check_conditions["no_mouse_detected"] = True
+    _inject_frame(harness, mouse=90.0)
+    harness.pump(4)
+    assert _standalone_event_types(loop_db) == [
+        EventType.PREY_COOLDOWN_STARTED,
+        EventType.PREY_COOLDOWN_STARTED,
+    ]
+
+
+def test_prey_redetection_while_cooldown_active_extends_without_new_start(
+    harness, loop_db
+):
+    baseconfig.CONFIG["LOCK_DURATION_AFTER_PREY_DETECTION"] = 10
+    baseconfig.CONFIG["ALLOWED_TO_ENTER"] = AllowedToEnter.ALL
+    baseconfig.CONFIG["MOUSE_CHECK_ENABLED"] = True
+    baseconfig.CONFIG["MOUSE_THRESHOLD"] = 50.0
+    baseconfig.CONFIG["MIN_SECONDS_TO_ANALYZE"] = 0.0
+    harness.set_outside(True)
+    harness.pump(2)
+    _inject_frame(harness, mouse=90.0)
+    harness.pump(4)
+    assert _standalone_event_types(loop_db) == [EventType.PREY_COOLDOWN_STARTED]
+    first_mono = loop_mod.backend_main.prey_detection_mono
+
+    # Second prey detection while the cooldown is still active: the window is
+    # extended (prey_detection_mono refreshed) but no new start event is written.
+    harness.advance(6.0)
+    loop_mod.backend_main.previous_mouse_check_conditions["no_mouse_detected"] = True
+    _inject_frame(harness, mouse=90.0)
+    harness.pump(4)
+    assert loop_mod.backend_main.prey_detection_mono > first_mono
+    assert _standalone_event_types(loop_db) == [EventType.PREY_COOLDOWN_STARTED]
+
+    # Past the original expiry but within the refreshed window: no expiry yet.
+    harness.advance(6.0)
+    harness.pump(3)
+    assert EventType.PREY_COOLDOWN_EXPIRED not in _standalone_event_types(loop_db)
+
+    # Past the refreshed window: exactly one expiry event.
+    harness.advance(6.0)
+    harness.pump(3)
+    assert _standalone_event_types(loop_db) == [
+        EventType.PREY_COOLDOWN_STARTED,
+        EventType.PREY_COOLDOWN_EXPIRED,
+    ]
 
 
 def test_finalize_writes_tag_onto_buffered_images(harness):

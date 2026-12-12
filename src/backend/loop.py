@@ -269,7 +269,8 @@ def backend_main(
     cam_last_frame_change_mono = 0.0
     cam_connection_lost = False
     cam_detector_ready_mono = None
-    # Previous tick's prey-cooldown activity (edge detection for expiry event).
+    # Previous tick's prey-cooldown activity (edge detection for the
+    # prey-lock started/expired standalone events).
     prey_cooldown_was_active = False
     last_pir_outside = 0
     pir_outside = 0
@@ -387,7 +388,7 @@ def backend_main(
         timeline_outside_reported = "closed"
         timeline_append(motion_timeline_entries, TimelineAction.OUTSIDE_CLOSED)
 
-    def _write_standalone_system_event(event_type, timeline_action):
+    def _write_standalone_system_event(event_type, timeline_action, event_text=""):
         """Write a picture-less system event (manual door action, cooldown, ...)."""
         entries = []
         timeline_append(entries, timeline_action)
@@ -395,6 +396,7 @@ def backend_main(
             CONFIG['KITTYHACK_DATABASE_PATH'],
             str(event_type),
             timeline_entries=entries,
+            event_text=event_text,
         )
         if not result.success:
             logging.error(f"[BACKEND] Failed to record system event '{event_type}': {result.message}")
@@ -1724,7 +1726,7 @@ def backend_main(
             _mono() - prey_mono
         ) <= float(CONFIG['LOCK_DURATION_AFTER_PREY_DETECTION'])
         if prey_cooldown_was_active and not _prey_cooldown_active and prey_mono > 0.0:
-            logging.info("[BACKEND] Prey detection cooldown expired automatically.")
+            logging.info("[BACKEND] Prey lock duration elapsed - entry released again.")
             _write_standalone_system_event(
                 EventType.PREY_COOLDOWN_EXPIRED,
                 TimelineAction.PREY_COOLDOWN_EXPIRED,
@@ -1772,6 +1774,18 @@ def backend_main(
             ):
                 backend_main.prey_detection_mono = _mono()
                 backend_main.prey_detection_tm = _wall()
+                # Cooldown start edge: the entry is now locked due to detected
+                # prey (either the inside is re-locked below, or the unlock
+                # gate stays blocked for the lock duration). One standalone
+                # event per active window - a refresh while already active
+                # only extends it, and expiry/reset write the closing event.
+                if not prey_cooldown_was_active:
+                    prey_cooldown_was_active = True
+                    _write_standalone_system_event(
+                        EventType.PREY_COOLDOWN_STARTED,
+                        TimelineAction.PREY_COOLDOWN_STARTED,
+                        event_text=f"{int(float(CONFIG['LOCK_DURATION_AFTER_PREY_DETECTION']))} s",
+                    )
                 if not timeline_prey_logged:
                     timeline_prey_logged = True
                     timeline_append(motion_timeline_entries, TimelineAction.PREY_DETECTED)

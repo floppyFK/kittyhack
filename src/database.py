@@ -41,6 +41,7 @@ from typing import TypedDict, List, Iterable
 
 from src.helper import (
     DateTimeUtil,
+    EventType,
     ImageUtil,
     Result,
 )
@@ -1596,6 +1597,118 @@ class EventsRepo:
             for db_photo_id in db_photo_ids['id']:
                 EventsRepo.get_thubmnail_by_id(database, db_photo_id)
             logging.info(f"[DATABASE] Generated {len(db_photo_ids)} thumbnails for block ID '{db_block_id}'. (Filesystem storage)")
+
+    @staticmethod
+    def write_standalone_event(
+        database: str,
+        event_type: str,
+        timeline_entries: list | None = None,
+        rfid: str = "",
+        event_text: str = "",
+    ):
+        """Persist a single picture-less system event (manual door action,
+        mode change, camera loss, ...).
+
+        Allocates the next ``block_id`` under the DB lock and inserts one
+        ``events`` row (no image) plus an optional ``motion_timeline`` row.
+        Deliberately records no visit stats.
+        """
+        result = DatabaseCore.lock_database()
+        if not result.success:
+            return result
+
+        try:
+            conn = sqlite3.connect(database, timeout=30)
+            cursor = conn.cursor()
+
+            cursor.execute("SELECT COALESCE(MAX(block_id), 0) FROM events")
+            db_block_id = int(cursor.fetchone()[0] or 0) + 1
+
+            cursor.execute(
+                "INSERT INTO events (block_id, created_at, event_type, rfid, event_text, deleted) "
+                "VALUES (?, ?, ?, ?, ?, 0)",
+                (
+                    db_block_id,
+                    DateTimeUtil.get_utc_date_string(tm.time()),
+                    str(event_type),
+                    rfid or "",
+                    event_text or "",
+                ),
+            )
+
+            if timeline_entries:
+                try:
+                    cursor.execute(
+                        "SELECT name FROM sqlite_master WHERE type='table' AND name='motion_timeline'"
+                    )
+                    has_motion_timeline = bool(cursor.fetchone())
+                except Exception:
+                    has_motion_timeline = False
+                if has_motion_timeline:
+                    try:
+                        cursor.execute(
+                            "INSERT INTO motion_timeline (block_id, timeline_json, frames_json) "
+                            "VALUES (?, ?, ?) ON CONFLICT(block_id) DO UPDATE SET "
+                            "timeline_json=excluded.timeline_json, frames_json=excluded.frames_json",
+                            (
+                                db_block_id,
+                                json.dumps(timeline_entries, ensure_ascii=False),
+                                json.dumps([], ensure_ascii=False),
+                            ),
+                        )
+                    except Exception as e:
+                        logging.warning(
+                            f"[DATABASE] Could not store timeline for standalone event {db_block_id}: {e}"
+                        )
+
+            conn.commit()
+            conn.close()
+            # Same refresh signal as write_motion_block_to_db: the UI poll
+            # (ext_trigger_reload_photos) picks this up within a few seconds.
+            try:
+                last_imgblock_ts.update_timestamp(tm.time())
+            except Exception:
+                pass
+            logging.info(
+                f"[DATABASE] Wrote standalone event '{event_type}' as block {db_block_id} to '{database}'."
+            )
+            return Result(True, str(db_block_id))
+        except Exception as e:
+            error_message = f"[DATABASE] Failed to write standalone event '{event_type}': {e}"
+            logging.error(error_message)
+            return Result(False, error_message)
+        finally:
+            DatabaseCore.release_database()
+
+    @staticmethod
+    def record_allowed_mode_change(database: str, kind: str, old_value, new_value) -> bool:
+        """Write a standalone event when the entry/exit mode actually changed.
+
+        ``kind`` is ``"entry"`` or ``"exit"``; values may be enums or plain
+        strings. Returns True when an event was written.
+        """
+        old_s = str(getattr(old_value, "value", old_value) or "")
+        new_s = str(getattr(new_value, "value", new_value) or "")
+        if not old_s or not new_s or old_s == new_s:
+            return False
+        event_type = (
+            EventType.ALLOWED_TO_ENTER_CHANGED
+            if kind == "entry"
+            else EventType.ALLOWED_TO_EXIT_CHANGED
+        )
+        detail = f"{old_s} -> {new_s}"
+        entries = [
+            {
+                "action": "mode_changed",
+                "at": DateTimeUtil.get_utc_date_string(tm.time()),
+                "mode": kind,
+                "detail": detail,
+            }
+        ]
+        result = EventsRepo.write_standalone_event(
+            database, event_type, timeline_entries=entries, event_text=detail
+        )
+        return bool(result.success)
 
     @staticmethod
     def _purge_excess_photos_with_cursor(
@@ -3158,6 +3271,8 @@ create_json_from_event = EventsRepo.create_json_from_event
 read_event_from_json = EventsRepo.read_event_from_json
 get_detected_object_by_index = EventsRepo.get_detected_object_by_index
 write_motion_block_to_db = EventsRepo.write_motion_block_to_db
+write_standalone_event = EventsRepo.write_standalone_event
+record_allowed_mode_change = EventsRepo.record_allowed_mode_change
 cleanup_orphan_image_files = EventsRepo.cleanup_orphan_image_files
 purge_excess_photos = EventsRepo.purge_excess_photos
 db_get_motion_blocks = EventsRepo.db_get_motion_blocks

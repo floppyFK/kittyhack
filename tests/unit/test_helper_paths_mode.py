@@ -451,7 +451,7 @@ def test_event_icon_html_one_slot_and_cat_subject_span():
     assert '<span class="kh-event-cat-name">Sir &lt;Longname&gt;</span>' in subject
 
 
-def test_event_list_mobile_css_hides_name_keeps_avatar():
+def test_event_list_css_separate_rows_and_truncated_cat_names():
     from pathlib import Path
 
     css = (Path(__file__).resolve().parents[2] / "www" / "styles.css").read_text(
@@ -465,10 +465,52 @@ def test_event_list_mobile_css_hides_name_keeps_avatar():
     assert ".kh-event-table .kh-col-icon" in css
     assert ".generic-container table.kh-event-table td {" in css
     assert "td.event-date-separator" in css
-    mobile = css.rsplit("@media (max-width: 767.98px)", 1)[1]
-    assert ".kh-event-cat-name" in mobile[:600]
-    # Avatar centered in the freed name area on small displays.
-    assert "td.event-cat-cell" in mobile[:600] and "text-align: center" in mobile[:600]
+    # Row separation via spacing gaps (no border lines to protrude past the
+    # rounded corners of system rows).
+    assert "border-collapse: separate" in css
+    assert "border-spacing: 0 6px" in css
+    # Collapsed timeline rows must not consume spacing (double gaps).
+    assert "tr.event-timeline-row:not(:has(.event-timeline-panel.show))" in css
+    assert ".generic-container table.kh-event-table tr.event-data-row td" in css
+    # Rounded corners on all data rows (first/last cell carry the radius).
+    assert ".event-data-row td:first-child" in css
+    assert "border-top-left-radius" in css
+    assert ".event-data-row td:last-child" in css
+    assert ".event-system-row td:first-child" not in css
+    # Cat rows get their own faint primary tint, system rows stay neutral grey.
+    assert ".event-data-row:not(.event-system-row) td" in css
+    assert "var(--bs-primary, #0d6efd) 7%" in css
+    assert ".event-data-row:not(.event-system-row):hover td" in css
+    assert "var(--bs-secondary-bg, #e9ecef) 65%" in css
+    # Cat names stay visible on small displays (ellipsized like system labels):
+    # no visually-hidden rule and no avatar-centering rule any more.
+    assert "clip: rect(0, 0, 0, 0)" not in css
+    assert "td.event-cat-cell" not in css
+    # Date separator: gradient + radius on the cell, not the <tr>.
+    assert ".date-separator-row {" not in css
+    _date_td_idx = css.index(".date-separator-row td {")
+    _date_td_block = css[_date_td_idx : _date_td_idx + 600]
+    assert "border-radius: 0.45rem" in _date_td_block
+    assert "linear-gradient(to bottom" in _date_td_block
+    # Separator look: symmetric padding (text centered) + label typography.
+    assert "padding: 1.15rem 0" in _date_td_block
+    assert "20px 0 5px" not in _date_td_block
+    assert "line-height: 1.4" in _date_td_block
+    assert "text-transform: uppercase" in _date_td_block
+    assert "letter-spacing: 0.08em" in _date_td_block
+    assert "font-size: 0.85rem" in _date_td_block
+    # Select bar shares the data-row radius.
+    _select_bar_block = css[css.index(".kh-event-select-bar {") :][:600]
+    assert "border-radius: 0.45rem" in _select_bar_block
+    # Event-list card header: no full-width rule sticking out past the bars.
+    _card_header_block = css[
+        css.index(".kh-event-list-card .card-header {") :
+    ][:300]
+    assert "border-bottom: none" in _card_header_block
+    # Hover happens on the cells (following the radius), not rectangular on tr.
+    assert ".event-data-row:hover {" not in css
+    assert ".event-system-row:hover td" in css
+    assert ":not(.event-system-row):hover td" in css
 
 
 def test_serviceops_systemcmd_simulate(monkeypatch):

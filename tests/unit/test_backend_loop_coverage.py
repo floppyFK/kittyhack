@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import sqlite3
 import time as time_mod
 
 import pytest
@@ -13,7 +14,7 @@ import src.backend.model_runtime as model_runtime
 from src.baseconfig import AllowedToEnter, AllowedToExit
 from src.camera import DetectedObject, image_buffer
 from src.database import CatsRepo
-from src.helper import Result
+from src.helper import EventType, Result
 from src.magnets_rfid import RfidRunState
 from tests.helpers.backend_loop_harness import build_loop_context
 
@@ -803,6 +804,167 @@ def test_max_unlock_annotates_active_outside_block(harness):
     harness.advance(3.5)
     harness.pump(5)
     assert harness.magnets.get_inside_state() is False
+
+
+def _standalone_event_types(db_path):
+    con = sqlite3.connect(db_path)
+    try:
+        return [
+            r[0] for r in con.execute("SELECT event_type FROM events ORDER BY block_id")
+        ]
+    finally:
+        con.close()
+
+
+def test_manual_unlock_without_motion_writes_standalone_event(harness, loop_db):
+    harness.set_manual_override(unlock_inside=True)
+    harness.pump(3)
+    assert harness.magnets.get_inside_state() is True
+    assert _standalone_event_types(loop_db) == [EventType.MANUALLY_UNLOCKED]
+
+    # Already-open no-op must not write another event.
+    harness.set_manual_override(unlock_inside=True)
+    harness.pump(2)
+    assert _standalone_event_types(loop_db) == [EventType.MANUALLY_UNLOCKED]
+
+
+def test_manual_lock_outside_is_consumed_and_tracked(harness, loop_db):
+    baseconfig.CONFIG["ALLOWED_TO_EXIT"] = AllowedToExit.DENY
+    harness.set_inside(True)
+    harness.pump(1)
+    harness.set_manual_override(unlock_outside=True)
+    harness.pump(3)
+    assert harness.magnets.get_outside_state() is True
+
+    harness.set_manual_override(lock_outside=True)
+    harness.pump(3)
+    assert harness.magnets.get_outside_state() is False
+    assert _standalone_event_types(loop_db) == [
+        EventType.MANUALLY_UNLOCKED_OUTSIDE,
+        EventType.MANUALLY_LOCKED_OUTSIDE,
+    ]
+
+
+def test_manual_unlock_during_motion_block_is_flag_not_standalone(harness, loop_db):
+    baseconfig.CONFIG["ALLOWED_TO_ENTER"] = AllowedToEnter.NONE
+    harness.set_outside(True)
+    harness.pump(2)
+    harness.set_manual_override(unlock_inside=True)
+    harness.pump(3)
+    assert harness.magnets.get_inside_state() is True
+    assert _standalone_event_types(loop_db) == []
+
+
+def test_max_unlock_without_motion_writes_standalone_event(harness, loop_db):
+    harness.set_manual_override(unlock_inside=True)
+    harness.pump(3)
+    assert harness.magnets.get_inside_state() is True
+
+    harness.advance(3.5)
+    harness.pump(5)
+    assert harness.magnets.get_inside_state() is False
+    assert _standalone_event_types(loop_db) == [
+        EventType.MANUALLY_UNLOCKED,
+        EventType.MAX_UNLOCK_TIME_EXCEEDED,
+    ]
+
+
+def test_repeated_max_unlock_triggers_safety_cooldown_event(harness, loop_db):
+    baseconfig.CONFIG["ALLOWED_TO_ENTER"] = AllowedToEnter.ALL
+    baseconfig.CONFIG["MOUSE_CHECK_ENABLED"] = False
+
+    def run(seconds):
+        for _ in range(int(seconds * 10)):
+            harness.advance(0.1)
+            harness.pump(1)
+
+    harness.set_outside(True)
+    run(6.0)  # auto-unlock, then forced lock after MAX_UNLOCK_TIME (count 1)
+    harness.set_outside(False)
+    run(1.0)
+    harness.set_outside(True)  # fresh PIR trigger may unlock again
+    run(6.0)  # second forced lock without passage -> safety cooldown
+    assert EventType.INSIDE_UNLOCK_SAFETY_COOLDOWN in _standalone_event_types(loop_db)
+
+
+def test_camera_connection_edges_write_standalone_events(harness, loop_db, monkeypatch):
+    class FakeVideostream:
+        def __init__(self):
+            self.frame_id = 1
+
+        def get_latest_frame_id(self):
+            return self.frame_id
+
+        def set_buffer_size(self, new_size):
+            pass
+
+        def read(self):
+            return None
+
+        def get_camera_state(self):
+            return "running"
+
+        def get_resolution(self):
+            return (640, 480)
+
+    fake = FakeVideostream()
+    monkeypatch.setattr(
+        loop_mod._model_handler_module, "videostream", fake, raising=False
+    )
+    harness.pump(2)  # detector initializes on first frames
+    harness.advance(30.0)
+    harness.pump(2)
+    assert _standalone_event_types(loop_db) == [EventType.CAMERA_CONNECTION_LOST]
+
+    fake.frame_id = 2
+    harness.pump(1)
+    assert _standalone_event_types(loop_db) == [
+        EventType.CAMERA_CONNECTION_LOST,
+        EventType.CAMERA_CONNECTION_RESTORED,
+    ]
+
+
+def test_prey_cooldown_expiry_writes_standalone_event(harness, loop_db):
+    baseconfig.CONFIG["LOCK_DURATION_AFTER_PREY_DETECTION"] = 3
+    baseconfig.CONFIG["ALLOWED_TO_ENTER"] = AllowedToEnter.ALL
+    baseconfig.CONFIG["MOUSE_CHECK_ENABLED"] = True
+    baseconfig.CONFIG["MOUSE_THRESHOLD"] = 50.0
+    baseconfig.CONFIG["MIN_SECONDS_TO_ANALYZE"] = 0.0
+    harness.set_outside(True)
+    harness.pump(2)
+    _inject_frame(harness, mouse=90.0)
+    harness.pump(4)
+    assert loop_mod.backend_main.prey_detection_mono > 0.0
+    assert _standalone_event_types(loop_db) == []
+
+    harness.advance(4.0)
+    harness.pump(3)
+    assert _standalone_event_types(loop_db) == [EventType.PREY_COOLDOWN_EXPIRED]
+    assert loop_mod.backend_main.prey_detection_mono == 0.0
+
+    # No repeat without a new prey detection.
+    harness.pump(3)
+    assert _standalone_event_types(loop_db) == [EventType.PREY_COOLDOWN_EXPIRED]
+
+
+def test_manual_prey_reset_does_not_write_expiry_event(harness, loop_db):
+    baseconfig.CONFIG["LOCK_DURATION_AFTER_PREY_DETECTION"] = 3
+    baseconfig.CONFIG["ALLOWED_TO_ENTER"] = AllowedToEnter.ALL
+    baseconfig.CONFIG["MOUSE_CHECK_ENABLED"] = True
+    baseconfig.CONFIG["MOUSE_THRESHOLD"] = 50.0
+    baseconfig.CONFIG["MIN_SECONDS_TO_ANALYZE"] = 0.0
+    harness.set_outside(True)
+    harness.pump(2)
+    _inject_frame(harness, mouse=90.0)
+    harness.pump(4)
+    assert loop_mod.backend_main.prey_detection_mono > 0.0
+
+    # Simulate the UI reset handler (it writes its own event in real code).
+    loop_mod.backend_main.prey_detection_mono = 0.0
+    loop_mod.backend_main.prey_detection_tm = 0.0
+    harness.advance(4.0)
+    harness.pump(3)
+    assert EventType.PREY_COOLDOWN_EXPIRED not in _standalone_event_types(loop_db)
 
 
 def test_finalize_writes_tag_onto_buffered_images(harness):

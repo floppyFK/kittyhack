@@ -38,6 +38,7 @@ from src.backend.constants import (
     VIDEO_ID_SWITCH_RATIO,
 )
 import src.backend.model_runtime as model_runtime
+import src.model.model_handler as _model_handler_module
 import src.backend.mqtt_bridge as mqtt_bridge
 from src.model import YoloModel
 from src.backend.entry_policy import (
@@ -263,6 +264,13 @@ def backend_main(
     inside_unlock_safety_cooldown_until_mono = 0.0
     consecutive_max_unlocks_without_passage = 0
     magnet_protection_notified = False
+    # Camera connection edge detector (standalone lost/restored events).
+    cam_last_frame_id = 0
+    cam_last_frame_change_mono = 0.0
+    cam_connection_lost = False
+    cam_detector_ready_mono = None
+    # Previous tick's prey-cooldown activity (edge detection for expiry event).
+    prey_cooldown_was_active = False
     last_pir_outside = 0
     pir_outside = 0
     pir_outside_raw = 0
@@ -378,6 +386,31 @@ def backend_main(
             return
         timeline_outside_reported = "closed"
         timeline_append(motion_timeline_entries, TimelineAction.OUTSIDE_CLOSED)
+
+    def _write_standalone_system_event(event_type, timeline_action):
+        """Write a picture-less system event (manual door action, cooldown, ...)."""
+        entries = []
+        timeline_append(entries, timeline_action)
+        result = EventsRepo.write_standalone_event(
+            CONFIG['KITTYHACK_DATABASE_PATH'],
+            str(event_type),
+            timeline_entries=entries,
+        )
+        if not result.success:
+            logging.error(f"[BACKEND] Failed to record system event '{event_type}': {result.message}")
+        return result
+
+    def _track_door_action(event_type_flag, timeline_action):
+        """Annotate the active motion block with a flag, or - when no motion
+        block is active - record the door action as a standalone event so
+        manual unlocks/locks outside cat events stay visible in the list."""
+        if first_motion_outside_mono > 0.0:
+            flag = str(event_type_flag)
+            if flag not in additional_verdict_infos:
+                additional_verdict_infos.append(flag)
+                logging.info(f"[BACKEND] Added verdict info '{flag}'.")
+        else:
+            _write_standalone_system_event(event_type_flag, timeline_action)
 
     def _timeline_log_entry_decision(identified_tag, id_source, allowed, rfid_for_name=None):
         """Record an entry allowed/denied decision with cat name and ID source."""
@@ -794,6 +827,41 @@ def backend_main(
         nonlocal timeline_inside_reported, timeline_outside_reported, motion_inside_tm, motion_inside_raw_tm, motion_outside_tm
         nonlocal inside_unlock_needs_confirm, inside_unlock_safety_cooldown_until_mono, consecutive_max_unlocks_without_passage
         nonlocal magnet_protection_notified, last_pir_outside, pir_outside, pir_outside_raw, last_camera_cat_seen_mono
+        nonlocal cam_last_frame_id, cam_last_frame_change_mono, cam_connection_lost, cam_detector_ready_mono
+        nonlocal prey_cooldown_was_active
+
+        # Camera connection edge detector: exactly one standalone event per
+        # lost/restored transition, based on frame-id progress (boot-tolerant,
+        # no events while no videostream exists, e.g. in tests).
+        try:
+            _videostream = getattr(_model_handler_module, "videostream", None)
+            if _videostream is not None:
+                _now_mono_cam = _mono()
+                if cam_detector_ready_mono is None:
+                    cam_detector_ready_mono = _now_mono_cam
+                    cam_last_frame_id = int(_videostream.get_latest_frame_id() or 0)
+                    cam_last_frame_change_mono = _now_mono_cam
+                else:
+                    _fid = int(_videostream.get_latest_frame_id() or 0)
+                    if _fid != cam_last_frame_id:
+                        cam_last_frame_id = _fid
+                        cam_last_frame_change_mono = _now_mono_cam
+                        if cam_connection_lost:
+                            cam_connection_lost = False
+                            logging.info("[BACKEND] Camera connection restored.")
+                            _write_standalone_system_event(
+                                EventType.CAMERA_CONNECTION_RESTORED,
+                                TimelineAction.CAMERA_CONNECTION_RESTORED,
+                            )
+                    elif not cam_connection_lost and (_now_mono_cam - cam_last_frame_change_mono) > 25.0:
+                        cam_connection_lost = True
+                        logging.warning("[BACKEND] Camera connection lost (no new frames).")
+                        _write_standalone_system_event(
+                            EventType.CAMERA_CONNECTION_LOST,
+                            TimelineAction.CAMERA_CONNECTION_LOST,
+                        )
+        except Exception:
+            logging.debug("[BACKEND] Camera connection check failed", exc_info=True)
 
         # Persist effective FPS into info.json for the active YOLO model while running.
         try:
@@ -1648,6 +1716,24 @@ def backend_main(
             float(CONFIG['LOCK_DURATION_AFTER_PREY_DETECTION']),
         )
 
+        # Prey cooldown expiry edge: active -> inactive through elapsed time
+        # (prey_mono still set) writes one standalone event and clears the
+        # timestamps. A manual reset zeroes prey_detection_mono first (its
+        # own event already exists), so it must not double-fire here.
+        _prey_cooldown_active = prey_mono > 0.0 and (
+            _mono() - prey_mono
+        ) <= float(CONFIG['LOCK_DURATION_AFTER_PREY_DETECTION'])
+        if prey_cooldown_was_active and not _prey_cooldown_active and prey_mono > 0.0:
+            logging.info("[BACKEND] Prey detection cooldown expired automatically.")
+            _write_standalone_system_event(
+                EventType.PREY_COOLDOWN_EXPIRED,
+                TimelineAction.PREY_COOLDOWN_EXPIRED,
+            )
+            backend_main.prey_detection_mono = 0.0
+            backend_main.prey_detection_tm = 0.0
+            prey_mono = 0.0
+        prey_cooldown_was_active = _prey_cooldown_active
+
         unlock_inside_conditions = build_unlock_inside_conditions(
             motion_outside=motion_outside == 1,
             tag_id_valid=tag_id_valid,
@@ -1745,12 +1831,7 @@ def backend_main(
                     inside_manually_unlocked = True
                     inside_unlock_needs_confirm = False
                     inside_unlock_safety_cooldown_until_mono = 0.0
-                    # Only annotate if a real motion event is currently active.
-                    if first_motion_outside_mono > 0.0:
-                        flag = str(EventType.MANUALLY_UNLOCKED)
-                        if flag not in additional_verdict_infos:
-                            additional_verdict_infos.append(flag)
-                            logging.info(f"[BACKEND] Added verdict info '{flag}' due to manual inside unlock.")
+                    _track_door_action(EventType.MANUALLY_UNLOCKED, TimelineAction.INSIDE_OPENED_MANUAL)
                 else:
                     inside_manually_unlocked = False
                     # Remember that an entry was granted in this block. Used by the immediate-lock
@@ -1769,8 +1850,24 @@ def backend_main(
                 magnets.queue_command("unlock_outside")
                 unlock_outside_tm = _mono()
                 _timeline_log_outside_open()
-            
+                _track_door_action(EventType.MANUALLY_UNLOCKED_OUTSIDE, TimelineAction.OUTSIDE_OPENED_MANUAL)
+
             manual_door_override['unlock_outside'] = False
+
+        if manual_door_override['lock_outside']:
+            if magnets.get_outside_state():
+                logging.info("[BACKEND] Manual override: Locking outside door")
+                magnets.empty_queue()
+                # Same remote-mode reasoning as lock_inside below: queue the
+                # lock explicitly so the flap locks even when empty_queue()
+                # only clears local pending intents.
+                if magnets.get_outside_state() and magnets.check_queued("lock_outside") == False:
+                    magnets.queue_command("lock_outside")
+                _timeline_log_outside_close()
+                _track_door_action(EventType.MANUALLY_LOCKED_OUTSIDE, TimelineAction.OUTSIDE_CLOSED_MANUAL)
+            else:
+                logging.info("[BACKEND] Manual override: Outside door is already locked.")
+            manual_door_override['lock_outside'] = False
 
         if manual_door_override['lock_inside']:
             if magnets.get_inside_state():
@@ -1783,17 +1880,12 @@ def backend_main(
                 if magnets.get_inside_state() and magnets.check_queued("lock_inside") == False:
                     magnets.queue_command("lock_inside")
                 _timeline_log_inside_close(TimelineAction.INSIDE_CLOSED_MANUAL)
+                _track_door_action(EventType.MANUALLY_LOCKED, TimelineAction.INSIDE_CLOSED_MANUAL)
             else:
                 logging.info("[BACKEND] Manual override: Inside door is already locked.")
             inside_manually_unlocked = False
             inside_manually_locked_tm = _mono()  # Set the timestamp when manually locked
             manual_door_override['lock_inside'] = False
-            # Only annotate if a real motion event is currently active.
-            if first_motion_outside_mono > 0.0:
-                flag = str(EventType.MANUALLY_LOCKED)
-                if flag not in additional_verdict_infos:
-                    additional_verdict_infos.append(flag)
-                    logging.info(f"[BACKEND] Added verdict info '{flag}' due to manual inside lock.")
             
         # Check if maximum unlock time is exceeded
         if magnets.get_inside_state() and (_mono() - unlock_inside_tm > MAX_UNLOCK_TIME) and magnets.check_queued("lock_inside") == False:
@@ -1814,6 +1906,10 @@ def backend_main(
                         f"Starting {INSIDE_UNLOCK_SAFETY_COOLDOWN_SECONDS:.0f}s inside-unlock safety cooldown "
                         "(camera and PIR auto-unlock blocked; RFID and manual unlock still work)."
                     )
+                    _write_standalone_system_event(
+                        EventType.INSIDE_UNLOCK_SAFETY_COOLDOWN,
+                        TimelineAction.INSIDE_UNLOCK_SAFETY_COOLDOWN,
+                    )
                 else:
                     logging.warning(
                         "[BACKEND] Inside unlock held after max time. "
@@ -1827,17 +1923,13 @@ def backend_main(
                 )
             if not was_held:
                 _notify_magnet_protection()
-            # Only annotate if a real motion event is currently active.
-            if first_motion_outside_mono > 0.0:
-                flag = str(EventType.MAX_UNLOCK_TIME_EXCEEDED)
-                if flag not in additional_verdict_infos:
-                    additional_verdict_infos.append(flag)
-                    logging.info(f"[BACKEND] Added verdict info '{flag}' due to maximum inside unlock time exceeded.")
-            
+            _track_door_action(EventType.MAX_UNLOCK_TIME_EXCEEDED, TimelineAction.INSIDE_CLOSED_MAX_TIME)
+
         if magnets.get_outside_state() and (_mono() - unlock_outside_tm > MAX_UNLOCK_TIME) and magnets.check_queued("lock_outside") == False:
             logging.warning("[BACKEND] Maximum unlock time exceeded for outside door. Forcing lock.")
             magnets.queue_command("lock_outside")
             _timeline_log_outside_close()
+            _track_door_action(EventType.MAX_UNLOCK_TIME_EXCEEDED_OUTSIDE, TimelineAction.OUTSIDE_CLOSED_MAX_TIME)
 
         last_outside_crossing = motion_outside_crossing
         last_inside_crossing = motion_inside_crossing

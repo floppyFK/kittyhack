@@ -5041,3 +5041,74 @@ msgstr "{} Ereignisse gelöscht."
 
 msgid "Events could not be deleted. Try again."
 msgstr "Die Ereignisse konnten nicht gelöscht werden. Versuche es erneut."
+
+msgid "The outside door was unlocked manually."
+msgstr "Die Außentür wurde manuell entriegelt."
+
+msgid "The outside door was locked manually."
+msgstr "Die Außentür wurde manuell verriegelt."
+
+msgid "The maximum unlock time was reached for the outside door."
+msgstr "Die maximale Entriegelungszeit wurde für die Außentür erreicht."
+
+msgid ""
+"Inside unlock safety cooldown started after repeated maximum unlock times "
+"without a passage."
+msgstr ""
+"Sicherheits-Cooldown für die Innen-Entriegelung wurde gestartet (wiederholte "
+"maximale Entriegelungszeiten ohne Durchgang)."
+
+msgid "The entry mode was changed."
+msgstr "Der Einlass-Modus wurde geändert."
+
+msgid "The exit mode was changed."
+msgstr "Der Auslass-Modus wurde geändert."
+
+msgid "The prey detection cooldown was reset manually."
+msgstr "Der Beute-Erkennungs-Cooldown wurde manuell zurückgesetzt."
+
+msgid "The connection to the camera was lost."
+msgstr "Die Verbindung zur Kamera wurde verloren."
+
+msgid "The connection to the camera was restored."
+msgstr "Die Verbindung zur Kamera wurde wiederhergestellt."
+
+msgid "Outside unlocked manually"
+msgstr "Außen manuell entriegelt"
+
+msgid "Outside locked manually"
+msgstr "Außen manuell verriegelt"
+
+msgid "Outside locked after the maximum unlock time"
+msgstr "Außen nach Ablauf der maximalen Entriegelungszeit verriegelt"
+
+msgid ""
+"Inside unlock safety cooldown started (repeated maximum unlock times "
+"without a passage)"
+msgstr ""
+"Sicherheits-Cooldown für die Innen-Entriegelung gestartet (wiederholte "
+"maximale Entriegelungszeiten ohne Durchgang)"
+
+msgid "Prey detection cooldown reset manually"
+msgstr "Beute-Erkennungs-Cooldown manuell zurückgesetzt"
+
+msgid "Connection to the camera lost"
+msgstr "Verbindung zur Kamera verloren"
+
+msgid "Connection to the camera restored"
+msgstr "Verbindung zur Kamera wiederhergestellt"
+
+msgid "Entry mode changed"
+msgstr "Einlass-Modus geändert"
+
+msgid "Exit mode changed"
+msgstr "Auslass-Modus geändert"
+
+msgid "Mode changed"
+msgstr "Modus geändert"
+
+msgid "The prey detection cooldown expired automatically."
+msgstr "Der Beute-Erkennungs-Cooldown ist automatisch abgelaufen."
+
+msgid "Prey detection cooldown expired automatically"
+msgstr "Beute-Erkennungs-Cooldown automatisch abgelaufen"

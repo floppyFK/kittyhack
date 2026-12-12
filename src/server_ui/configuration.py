@@ -24,7 +24,7 @@ from src.system import (
 from src.paths import kittyhack_root
 from src.mode import is_remote_mode
 from src.model import YoloModel
-from src.database import EventsRepo
+from src.database import EventsRepo, last_imgblock_ts
 from src.backend import (
     restart_mqtt,
     update_mqtt_config,
@@ -38,7 +38,9 @@ from src.backend.decisions import (
     uses_original_detection_model,
 )
 from src.server_ui.state import (
+    bump_reload_trigger_photos,
     reload_trigger_config,
+    reload_trigger_photos,
     live_view_refresh_nonce,
     live_view_aspect,
 )
@@ -2596,11 +2598,26 @@ def register_configuration(input, output, session, ctx: SessionContext):
             )
         except Exception:
             CONFIG["REQUIRE_OUTSIDE_PIR_FOR_CAMERA_ENTRY"] = False
+        _old_allowed_to_enter = CONFIG.get("ALLOWED_TO_ENTER")
+        _old_allowed_to_exit = CONFIG.get("ALLOWED_TO_EXIT")
         CONFIG["ALLOWED_TO_ENTER"] = AllowedToEnter(input.txtAllowedToEnter())
         CONFIG["LIVE_VIEW_REFRESH_INTERVAL"] = float(input.numLiveViewUpdateInterval())
         from src.baseconfig import AllowedToExit as ATE
 
         CONFIG["ALLOWED_TO_EXIT"] = ATE(input.btnAllowedToExit())
+        _mode_recorded = EventsRepo.record_allowed_mode_change(
+            CONFIG["KITTYHACK_DATABASE_PATH"],
+            "entry",
+            _old_allowed_to_enter,
+            CONFIG["ALLOWED_TO_ENTER"],
+        ) or EventsRepo.record_allowed_mode_change(
+            CONFIG["KITTYHACK_DATABASE_PATH"],
+            "exit",
+            _old_allowed_to_exit,
+            CONFIG["ALLOWED_TO_EXIT"],
+        )
+        if _mode_recorded:
+            bump_reload_trigger_photos(seen_ts=last_imgblock_ts.get_timestamp())
         CONFIG["PERIODIC_VERSION_CHECK"] = input.btnPeriodicVersionCheck()
         _new_update_mode = str(input.update_repository_mode() or "standard").strip().lower()
         if _new_update_mode not in {"standard", "beta", "custom"}:

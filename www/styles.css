@@ -2323,25 +2323,24 @@ html[data-bs-theme="dark"] #event_scrubber_wrap {
   }
 
 
-/* Live view panel - Event table. The gradient lives on the row (not only the
-   cell) so it paints edge to edge across the full table width. */
-.date-separator-row {
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(230, 230, 230, 0.25) 100%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-origin: border-box;
-}
-
+/* Live view panel - Event table. Gradient and borders live on the cell
+   itself (with the same radius as the data rows), so the bar's lines follow
+   the rounded corners instead of protruding past them. */
 .date-separator-row td {
   font-weight: bold;
   text-align: center;
+  /* Section-label look: symmetric padding centers the text vertically and
+     leaves a clear gap to the next event row below. */
+  padding: 1.15rem 0;
+  line-height: 1.4;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color, #6c757d);
   border-bottom: 1px solid #dee2e6;
   border-top: 1px solid #dee2e6;
-  padding: 20px 0 5px 0;
-}
-
-html[data-bs-theme="dark"] .date-separator-row {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border-radius: 0.45rem;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(230, 230, 230, 0.25) 100%);
   background-repeat: no-repeat;
   background-size: 100% 100%;
   background-origin: border-box;
@@ -2350,6 +2349,10 @@ html[data-bs-theme="dark"] .date-separator-row {
 html[data-bs-theme="dark"] .date-separator-row td {
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     border-top: 1px solid rgba(255, 255, 255, 0.15);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.06) 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-origin: border-box;
 }
 
 .event-date-separator {
@@ -2461,6 +2464,12 @@ html[data-bs-theme="dark"] .date-separator-row td {
   background: var(--bs-tertiary-bg, #f8f9fa);
 }
 
+/* Manual door action on a cat event: neutral like the prey badge. */
+.kh-event-icon-badge--manual {
+  color: var(--bs-body-color, #212529);
+  background: var(--bs-tertiary-bg, #f8f9fa);
+}
+
 .event-data-row td {
   vertical-align: middle;
 }
@@ -2470,6 +2479,10 @@ html[data-bs-theme="dark"] .date-separator-row td {
    .generic-container table td centering must not apply here. */
 .kh-event-table {
   table-layout: fixed;
+  /* Separate row spacing instead of collapsed border lines: the gap is the
+     row separator, so rounded system rows need no shortened border lines. */
+  border-collapse: separate;
+  border-spacing: 0 6px;
 }
 
 .kh-event-table .kh-col-select {
@@ -2504,6 +2517,12 @@ html[data-bs-theme="dark"] .date-separator-row td {
   text-align: center;
 }
 
+/* Row separation comes from the 3px spacing gap, not from border lines.
+   !important beats the dark-theme generic border rule. */
+.generic-container table.kh-event-table tr.event-data-row td {
+  border-bottom: none !important;
+}
+
 .event-cat-cell {
   white-space: nowrap;
   overflow: hidden;
@@ -2520,33 +2539,54 @@ html[data-bs-theme="dark"] .date-separator-row td {
   vertical-align: middle;
 }
 
-/* Small displays: show only the avatar (photo or initial), centered in the
-   freed name area. The name stays in the DOM for screen readers and
-   find-in-page, just visually hidden. */
-@media (max-width: 767.98px) {
-  .generic-container table.kh-event-table td.event-cat-cell {
-    text-align: center;
-  }
+/* System-event rows: slightly tinted background + one-line description
+   instead of avatar/name. Like cat names, the label stays visible on small
+   displays and is ellipsized by the column width. */
+.event-system-cell {
+  white-space: nowrap;
+  overflow: hidden;
+}
 
-  .kh-event-cat-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
+.kh-event-system-label {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.event-data-row.event-system-row td {
+  background-color: color-mix(in srgb, var(--bs-secondary-bg, #e9ecef) 65%, transparent) !important;
+}
+
+.event-data-row.event-system-row:hover td {
+  background-color: color-mix(in srgb, var(--bs-secondary-bg, #e9ecef) 85%, transparent) !important;
+}
+
+/* Cat rows: same rounded card look, but in a faint primary tint so they stay
+   clearly distinguishable from the neutral-grey system rows above. */
+.event-data-row:not(.event-system-row) td {
+  background-color: color-mix(in srgb, var(--bs-primary, #0d6efd) 7%, transparent) !important;
+}
+
+.event-data-row:not(.event-system-row):hover td {
+  background-color: color-mix(in srgb, var(--bs-primary, #0d6efd) 12%, transparent) !important;
+}
+
+/* Rounded corners on all data rows (first/last cell carry the radius). */
+.event-data-row td:first-child {
+  border-top-left-radius: 0.45rem;
+  border-bottom-left-radius: 0.45rem;
+}
+
+.event-data-row td:last-child {
+  border-top-right-radius: 0.45rem;
+  border-bottom-right-radius: 0.45rem;
 }
 
 .event-data-row {
   cursor: pointer;
-}
-
-.event-data-row:hover {
-  background-color: var(--bs-tertiary-bg, rgba(0, 0, 0, 0.03));
 }
 
 .event-data-row:focus-visible {
@@ -2563,6 +2603,13 @@ html[data-bs-theme="dark"] .date-separator-row td {
   overflow: visible;
 }
 
+/* No full-width header rule: it would stick out past the rounded select bar
+   and date bars below it. The header blends into the card instead. */
+.generic-container.kh-event-list-card .card-header {
+  border-bottom: none;
+  background-color: transparent;
+}
+
 .kh-event-list {
   text-align: left;
 }
@@ -2577,7 +2624,7 @@ html[data-bs-theme="dark"] .date-separator-row td {
   margin: 0 0 0.65rem;
   padding: 0.35rem 0.55rem;
   border: 1px solid var(--bs-border-color, #dee2e6);
-  border-radius: 0.65rem;
+  border-radius: 0.45rem;
   background: var(--bs-body-bg, #fff);
 }
 
@@ -2665,6 +2712,12 @@ html[data-bs-theme="dark"] .date-separator-row td {
 
 .event-timeline-row .event-timeline-panel {
     margin-top: 0;
+}
+
+/* Fully collapsed timeline rows must not consume border-spacing: with the
+   row display:none, event-to-event gaps equal the date-bar gap (one spacing). */
+.kh-event-table tr.event-timeline-row:not(:has(.event-timeline-panel.show)):not(:has(.event-timeline-panel.collapsing)) {
+    display: none;
 }
 
 .event-timeline-list {

@@ -11,6 +11,44 @@ from src.paths import kittyhack_root
 
 reload_trigger_wlan = reactive.Value(0)
 reload_trigger_photos = reactive.Value(0)
+
+# Process-wide "already reloaded for this last_imgblock_ts" stand. The DB
+# poll in session_setup runs once per browser session, but
+# reload_trigger_photos is global: without this shared stand, every session
+# would bump (and re-render) once per new event, staggered by poll phase.
+_photos_imgblock_seen: list = [None]
+
+
+def photos_imgblock_seen_ts():
+    """Last last_imgblock_ts value already turned into a reload (or None)."""
+    return _photos_imgblock_seen[0]
+
+
+def mark_photos_imgblock_seen(ts) -> None:
+    """Record ``ts`` as already handled, without bumping the trigger."""
+    if ts is not None:
+        _photos_imgblock_seen[0] = float(ts)
+
+
+def take_photos_imgblock_reload(ts) -> bool:
+    """True exactly once per new ``ts`` process-wide (first call = baseline)."""
+    if ts is None:
+        return False
+    ts = float(ts)
+    if _photos_imgblock_seen[0] is None:
+        _photos_imgblock_seen[0] = ts
+        return False
+    if ts == _photos_imgblock_seen[0]:
+        return False
+    _photos_imgblock_seen[0] = ts
+    return True
+
+
+def bump_reload_trigger_photos(seen_ts=None) -> None:
+    """Bump the photos reload trigger, optionally marking ``seen_ts`` handled."""
+    if seen_ts is not None:
+        mark_photos_imgblock_seen(seen_ts)
+    reload_trigger_photos.set(reload_trigger_photos.get() + 1)
 event_subject_mode_revision = reactive.Value(0)
 reload_trigger_ai = reactive.Value(0)
 reload_trigger_config = reactive.Value(0)

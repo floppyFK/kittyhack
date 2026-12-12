@@ -254,6 +254,9 @@ def _current_mode() -> dict[str, Any]:
 def _apply_mode(entry: str | None, exit_: str | None) -> dict[str, Any]:
     """Persist new entry/exit modes and mirror to MQTT. Returns new mode dict."""
     from src.baseconfig import CONFIG, AllowedToEnter, AllowedToExit, save_config
+
+    _old_entry = CONFIG.get("ALLOWED_TO_ENTER")
+    _old_exit = CONFIG.get("ALLOWED_TO_EXIT")
     changed = []
     if entry is not None:
         try:
@@ -273,10 +276,31 @@ def _apply_mode(entry: str | None, exit_: str | None) -> dict[str, Any]:
         save_config()
         try:
             from src import backend
+
             for k in changed:
                 backend.update_mqtt_config(k)
         except Exception as e:
             logging.debug(f"[API] mqtt mirror failed: {e}")
+        try:
+            from src.database import EventsRepo, last_imgblock_ts
+
+            _mode_recorded = EventsRepo.record_allowed_mode_change(
+                CONFIG["KITTYHACK_DATABASE_PATH"],
+                "entry",
+                _old_entry,
+                CONFIG.get("ALLOWED_TO_ENTER"),
+            ) or EventsRepo.record_allowed_mode_change(
+                CONFIG["KITTYHACK_DATABASE_PATH"],
+                "exit",
+                _old_exit,
+                CONFIG.get("ALLOWED_TO_EXIT"),
+            )
+            if _mode_recorded:
+                from src.server_ui.state import bump_reload_trigger_photos
+
+                bump_reload_trigger_photos(seen_ts=last_imgblock_ts.get_timestamp())
+        except Exception as e:
+            logging.debug(f"[API] mode-change event failed: {e}")
     return _current_mode()
 
 

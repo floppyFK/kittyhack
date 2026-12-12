@@ -39,7 +39,17 @@ class TimelineAction:
     INSIDE_CLOSED_MAX_TIME = "inside_closed_max_time"
     INSIDE_CLOSED_MANUAL = "inside_closed_manual"
     OUTSIDE_OPENED = "outside_opened"
+    OUTSIDE_OPENED_MANUAL = "outside_opened_manual"
     OUTSIDE_CLOSED = "outside_closed"
+    OUTSIDE_CLOSED_MANUAL = "outside_closed_manual"
+    OUTSIDE_CLOSED_MAX_TIME = "outside_closed_max_time"
+    # Standalone system events (see EventsRepo.write_standalone_event)
+    INSIDE_UNLOCK_SAFETY_COOLDOWN = "inside_unlock_safety_cooldown"
+    MODE_CHANGED = "mode_changed"
+    PREY_COOLDOWN_RESET = "prey_cooldown_reset"
+    PREY_COOLDOWN_EXPIRED = "prey_cooldown_expired"
+    CAMERA_CONNECTION_LOST = "camera_connection_lost"
+    CAMERA_CONNECTION_RESTORED = "camera_connection_restored"
     EVENT_CONCLUSION = "event_conclusion"
     EXIT_SKIPPED_ENTRY = "exit_skipped_entry"
     FAST_IN_OUT_CROSSING = "fast_in_out_crossing"
@@ -58,7 +68,10 @@ _DOOR_ACTION_KINDS = {
     TimelineAction.INSIDE_CLOSED_MANUAL: "inside-close",
     TimelineAction.INSIDE_CLOSED_FAST_IN_OUT: "inside-close",
     TimelineAction.OUTSIDE_OPENED: "outside-open",
+    TimelineAction.OUTSIDE_OPENED_MANUAL: "outside-open",
     TimelineAction.OUTSIDE_CLOSED: "outside-close",
+    TimelineAction.OUTSIDE_CLOSED_MANUAL: "outside-close",
+    TimelineAction.OUTSIDE_CLOSED_MAX_TIME: "outside-close",
     TimelineAction.OUTSIDE_CLOSED_FAST_IN_OUT: "outside-close",
 }
 
@@ -178,12 +191,34 @@ def timeline_format_message(entry: dict) -> str:
         TimelineAction.INSIDE_CLOSED_MAX_TIME: _("Inside locked after the maximum unlock time"),
         TimelineAction.INSIDE_CLOSED_MANUAL: _("Inside locked manually"),
         TimelineAction.OUTSIDE_OPENED: _("Outside unlocked"),
+        TimelineAction.OUTSIDE_OPENED_MANUAL: _("Outside unlocked manually"),
         TimelineAction.OUTSIDE_CLOSED: _("Outside locked"),
+        TimelineAction.OUTSIDE_CLOSED_MANUAL: _("Outside locked manually"),
+        TimelineAction.OUTSIDE_CLOSED_MAX_TIME: _("Outside locked after the maximum unlock time"),
+        TimelineAction.INSIDE_UNLOCK_SAFETY_COOLDOWN: _(
+            "Inside unlock safety cooldown started (repeated maximum unlock "
+            "times without a passage)"
+        ),
+        TimelineAction.PREY_COOLDOWN_RESET: _("Prey detection cooldown reset manually"),
+        TimelineAction.PREY_COOLDOWN_EXPIRED: _("Prey detection cooldown expired automatically"),
+        TimelineAction.CAMERA_CONNECTION_LOST: _("Connection to the camera lost"),
+        TimelineAction.CAMERA_CONNECTION_RESTORED: _("Connection to the camera restored"),
         TimelineAction.EXIT_SKIPPED_ENTRY: _("Entry decision skipped (exit in progress)"),
         TimelineAction.FAST_IN_OUT_CROSSING: _("Cat crossed the flap"),
         TimelineAction.INSIDE_CLOSED_FAST_IN_OUT: _("Inside locked after passage"),
         TimelineAction.OUTSIDE_CLOSED_FAST_IN_OUT: _("Outside locked after passage"),
     }
+
+    if action == TimelineAction.MODE_CHANGED:
+        mode = entry.get("mode")
+        if mode == "entry":
+            base = _("Entry mode changed")
+        elif mode == "exit":
+            base = _("Exit mode changed")
+        else:
+            base = _("Mode changed")
+        detail = entry.get("detail") or ""
+        return base + (f" ({detail})" if detail else "")
 
     if action == TimelineAction.EVENT_CONCLUSION and conclusion:
         return EventType.to_pretty_string(conclusion)

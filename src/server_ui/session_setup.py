@@ -34,11 +34,13 @@ from src.model import RemoteModelTrainer
 from src.backend import backend_main, model_handler
 import src.startup as startup
 from src.server_ui.state import (
+    bump_reload_trigger_photos,
     reload_trigger_photos,
     reload_trigger_ai,
     reload_trigger_config,
     live_view_refresh_nonce,
     live_view_aspect,
+    take_photos_imgblock_reload,
     update_dialog_is_open,
 )
 from src.server_ui.context import SessionContext
@@ -1021,8 +1023,8 @@ def register_session_setup(input, output, session, ctx: SessionContext):
             type="warning",
         )
 
-        # Monitor updates of the database
-    sess_last_imgblock_ts = [last_imgblock_ts.get_timestamp()]
+    # Monitor updates of the database via the process-wide seen stand in
+    # server_ui.state (per-session stands would bump once per session).
 
     # Auto-refresh AI Training view while a finalized model is being downloaded/installed.
     # This keeps the UI responsive and updates the progress text without requiring manual reload.
@@ -1088,9 +1090,10 @@ def register_session_setup(input, output, session, ctx: SessionContext):
     @reactive.effect
     def ext_trigger_reload_photos():
         reactive.invalidate_later(3)
-        if last_imgblock_ts.get_timestamp() != sess_last_imgblock_ts[0]:
-            sess_last_imgblock_ts[0] = last_imgblock_ts.get_timestamp()
-            reload_trigger_photos.set(reload_trigger_photos.get() + 1)
+        # Shared process-wide stand: exactly one bump per new event, no matter
+        # how many browser sessions poll (each bump re-renders all sessions).
+        if take_photos_imgblock_reload(last_imgblock_ts.get_timestamp()):
+            bump_reload_trigger_photos()
             logging.info("Reloading photos due to external trigger.")
 
     @reactive.effect

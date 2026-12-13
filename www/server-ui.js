@@ -323,6 +323,14 @@
             if (sw) sw.disabled = !cameraOn;
             wrap.classList.toggle('kh-control-disabled', !cameraOn);
             if (hint) hint.style.display = cameraOn ? 'none' : '';
+            var pauseWrap = q('#camera_unlock_miss_pause_container');
+            if (pauseWrap) {
+                pauseWrap.classList.toggle('kh-control-disabled', !cameraOn);
+                ['#btnCameraUnlockMissPause', '#numCameraUnlockMissCount', '#numCameraUnlockMissPauseMinutes'].forEach(function (sel) {
+                    var el = q(sel);
+                    if (el) el.disabled = !cameraOn;
+                });
+            }
         }
 
         apply();

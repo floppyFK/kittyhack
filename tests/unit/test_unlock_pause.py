@@ -57,3 +57,22 @@ def test_pause_and_window_are_capped_and_non_finite_disables():
     assert register_unlock_miss([1.0, 2.0], 3.0, pause_s=float("inf")) == ([], 0.0)
     assert register_unlock_miss([1.0, 2.0], 3.0, window_s=float("nan")) == ([], 0.0)
     assert register_unlock_miss(["1"], 2.0, max_misses="3") == ([1.0, 2.0], 0.0)
+
+
+def test_turning_rule_off_ends_running_pause():
+    assert camera_unlock_paused(600.0, 300.0, None, enabled=3) is True
+    assert camera_unlock_paused(600.0, 300.0, None, enabled=0) is False
+    assert camera_unlock_paused(600.0, 300.0, None, enabled="x") is False
+
+
+def test_ui_settings_round_trip():
+    from src.server_ui.configuration import camera_unlock_miss_settings_from_ui as f
+    # unchanged fields keep hand-tuned values
+    assert f(15, 90.0, True, 10, 2) == (15, 90.0)
+    assert f(1, 0.0, True, 2, 5) == (1, 0.0)
+    # empty fields keep stored values, switch off -> 0
+    assert f(4, 600.0, True, None, None) == (4, 600.0)
+    assert f(4, 600.0, False, 4, 10) == (0, 600.0)
+    # new values are clamped
+    assert f(0, 300.0, True, 99, 120) == (10, 3600.0)
+    assert f(0, 300.0, True, 3, 5) == (3, 300.0)

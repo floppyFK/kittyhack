@@ -383,12 +383,18 @@ def register_unlock_miss(miss_times, now_mono, window_s=600.0, max_misses=3, pau
     return kept, 0.0
 
 
-def camera_unlock_paused(pause_until_mono, now_mono, tag_id):
+def camera_unlock_paused(pause_until_mono, now_mono, tag_id, enabled=1):
     """True while camera-only unlocks are paused.
 
     An RFID tag always bypasses the pause (the chip is a reliable identification).
+    ``enabled`` is CAMERA_UNLOCK_MISS_COUNT: turning the rule off ends a running pause.
     """
     if tag_id:
+        return False
+    try:
+        if int(enabled or 0) <= 0:
+            return False
+    except (TypeError, ValueError):
         return False
     try:
         return float(now_mono) < float(pause_until_mono or 0.0)

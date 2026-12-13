@@ -5041,3 +5041,25 @@ msgstr "{} Ereignisse gelöscht."
 
 msgid "Events could not be deleted. Try again."
 msgstr "Die Ereignisse konnten nicht gelöscht werden. Versuche es erneut."
+
+msgid "Pause camera unlocking when nobody comes in"
+msgstr "Entriegeln per Kamera pausieren, wenn niemand hereinkommt"
+
+msgid "Explain the pause after unlocks without entry"
+msgstr "Erklärung zur Pause nach Entriegelungen ohne Durchgang"
+
+#, python-brace-format
+msgid "When enabled, Kittyhack pauses camera unlocking for a while if the camera unlocked the inside several times within {} minutes and nobody came in."
+msgstr "Wenn aktiviert, pausiert Kittyhack das Entriegeln per Kamera für eine Weile, wenn die Kamera die Klappe innerhalb von {} Minuten mehrmals zum Hereinlassen entriegelt hat und niemand hereingekommen ist."
+
+msgid "This helps when a cat sits in front of the flap and only watches, or when something outside is detected as a cat again and again."
+msgstr "Das hilft, wenn eine Katze vor der Klappe sitzt und nur schaut, oder wenn draußen immer wieder etwas als Katze erkannt wird."
+
+msgid "A detected RFID chip and manual unlocking still work during the pause. When a cat comes in, the count starts over."
+msgstr "Ein erkannter RFID-Chip und das manuelle Entriegeln funktionieren in der Pause weiter. Kommt eine Katze herein, beginnt die Zählung von vorn."
+
+msgid "Unlocks without entry before the pause"
+msgstr "Entriegelungen ohne Durchgang bis zur Pause"
+
+msgid "Pause length (minutes)"
+msgstr "Dauer der Pause (Minuten)"

@@ -1712,7 +1712,8 @@ def backend_main(
                 pir_outside == 1,
             ),
             not_in_miss_pause=not camera_unlock_paused(
-                miss_pause_until, _mono(), tag_id
+                miss_pause_until, _mono(), tag_id,
+                enabled=CONFIG.get("CAMERA_UNLOCK_MISS_COUNT", 0),
             ),
         )
 

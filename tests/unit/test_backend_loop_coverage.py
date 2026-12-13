@@ -1277,3 +1277,68 @@ def test_persists_effective_fps_to_yolo_metadata(harness, monkeypatch):
     assert captured.get("uid") == "job-a"
     assert captured["updates"]["EFFECTIVE_FPS"] == 12.5
     assert "EFFECTIVE_FPS_UPDATED_AT_UTC" in captured["updates"]
+
+
+
+def _inject_pause_cat_box(harness, cat_name, x, y, w, h, prob=95.0):
+    image_buffer.append(
+        harness.clock.wall_time(),
+        b"",
+        b"",
+        0.0,
+        100.0,
+        float(prob),
+        detected_objects=[DetectedObject(x, y, w, h, cat_name, prob)],
+        timestamp_mono=harness.clock.monotonic(),
+    )
+
+
+def _run_unlock_without_entry_scenario(harness, caplog, monkeypatch, box):
+    # Timeline entries must use the same (fake) clock as the buffered frames.
+    monkeypatch.setattr("src.event_timeline.wall_time", harness.clock.wall_time)
+    baseconfig.CONFIG["ALLOWED_TO_ENTER"] = AllowedToEnter.ALL
+    baseconfig.CONFIG["MOUSE_CHECK_ENABLED"] = False
+    baseconfig.CONFIG["USE_CAMERA_FOR_CAT_DETECTION"] = True
+    baseconfig.CONFIG["CAT_THRESHOLD"] = 50.0
+    caplog.set_level(logging.INFO)
+    harness.set_outside(True)
+    harness.pump(3)
+    assert harness.magnets.get_inside_state() is True
+    for _ in range(4):
+        _inject_pause_cat_box(harness, "Mia", *box)
+        harness.advance(0.2)
+        harness.pump(2)
+    harness.advance(2.0)
+    harness.pump(2)
+    harness.set_outside(False)
+    harness.advance(0.5)
+    harness.pump(5)
+
+def test_unlock_pause_after_unlocks_without_entry(harness, caplog, monkeypatch):
+    """two unlocks without entry -> next unlock paused."""
+    monkeypatch.setitem(baseconfig.CONFIG, "CAMERA_UNLOCK_MISS_COUNT", 2)
+    monkeypatch.setitem(baseconfig.CONFIG, "CAMERA_UNLOCK_MISS_WINDOW_S", 600.0)
+    monkeypatch.setitem(baseconfig.CONFIG, "CAMERA_UNLOCK_MISS_PAUSE_S", 300.0)
+    _run_unlock_without_entry_scenario(harness, caplog, monkeypatch, (40.0, 40.0, 10.0, 20.0))
+    assert "[PAUSE] camera unlock without entry (1 in window)" in caplog.text
+    _run_unlock_without_entry_scenario(harness, caplog, monkeypatch, (40.0, 40.0, 10.0, 20.0))
+    assert "[PAUSE] 2 camera unlocks without entry" in caplog.text
+    harness.set_outside(True)
+    harness.pump(3)
+    assert harness.magnets.get_inside_state() is False
+    assert "'not_in_miss_pause': False" in caplog.text
+    # Pause ends after the configured time.
+    harness.set_outside(False)
+    harness.pump(3)
+    harness.advance(301.0)
+    harness.set_outside(True)
+    harness.pump(3)
+    assert harness.magnets.get_inside_state() is True
+
+
+def test_unlock_pause_off_by_default(harness, caplog, monkeypatch):
+    for _ in range(4):
+        # the scenario asserts that every run unlocks the inside
+        _run_unlock_without_entry_scenario(harness, caplog, monkeypatch, (40.0, 40.0, 10.0, 20.0))
+    assert "[PAUSE]" not in caplog.text
+    assert "'not_in_miss_pause': False" not in caplog.text

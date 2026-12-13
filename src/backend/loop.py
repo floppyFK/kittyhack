@@ -47,6 +47,8 @@ from src.backend.entry_policy import (
     _set_per_cat_entry_verdict_flag,
 )
 from src.backend.decisions import (
+    camera_unlock_paused,
+    register_unlock_miss,
     resolve_per_cat_exit,
     resolve_prey_detection_enabled,
     compute_mouse_check,
@@ -218,6 +220,9 @@ def backend_main(
     cat_settings_map = CatsRepo.get_cat_settings_map(CONFIG['KITTYHACK_DATABASE_PATH'])
     unlock_inside_tm = 0.0
     unlock_inside = False
+    miss_times = []  # camera unlocks without entry (mono)
+    miss_pause_until = 0.0
+    miss_cam_unlock_mono = 0.0
     unlock_outside_tm = 0.0
     # When per-cat exit is configured and no RFID is known yet while inside motion is active,
     # keep checking for RFID until we can decide.
@@ -511,6 +516,7 @@ def backend_main(
 
     def _finalize_motion_block(trigger_source: str = "outside_motion_end", locks_already_applied: bool = False):
         """Conclude the motion block: lock if needed, classify event, persist DB/MQTT, reset state."""
+        nonlocal miss_times, miss_pause_until, miss_cam_unlock_mono
         nonlocal unlock_inside_decision_made
         nonlocal tag_id_valid
         nonlocal additional_verdict_infos
@@ -609,6 +615,42 @@ def backend_main(
             EventType.CAT_WENT_PROBABLY_INSIDE,
         ):
             _reset_inside_unlock_escalation(f"passage conclusion {event_type}")
+
+        # Camera unlocks without entry -> pause camera-only unlocks.
+        try:
+            _cam_unlock = float(miss_cam_unlock_mono or 0.0)
+            _miss_count = int(CONFIG.get("CAMERA_UNLOCK_MISS_COUNT", 0) or 0)
+            if (
+                _miss_count > 0
+                and event_type == EventType.MOTION_OUTSIDE_ONLY
+                and first_motion_outside_mono > 0.0
+                and _cam_unlock >= first_motion_outside_mono
+            ):
+                miss_times, _until = register_unlock_miss(
+                    miss_times,
+                    _mono(),
+                    float(CONFIG.get("CAMERA_UNLOCK_MISS_WINDOW_S", 600.0) or 0.0),
+                    _miss_count,
+                    float(CONFIG.get("CAMERA_UNLOCK_MISS_PAUSE_S", 300.0) or 0.0),
+                )
+                if _until > 0.0:
+                    miss_pause_until = _until
+                    logging.info(
+                        f"[BACKEND] [PAUSE] {_miss_count} camera unlocks without entry: "
+                        f"camera-only entry paused for {float(CONFIG.get('CAMERA_UNLOCK_MISS_PAUSE_S', 300.0) or 0.0):.0f} s (RFID still allowed)."
+                    )
+                else:
+                    logging.info(f"[BACKEND] [PAUSE] camera unlock without entry ({len(miss_times)} in window).")
+            elif event_type in (
+                EventType.CAT_WENT_INSIDE,
+                EventType.CAT_WENT_INSIDE_WITH_MOUSE,
+                EventType.CAT_WENT_PROBABLY_INSIDE,
+            ):
+                miss_times = []
+        except Exception as _e:
+            miss_times = []
+            logging.warning(f"[BACKEND] [PAUSE] miss counting failed: {_e}")
+        miss_cam_unlock_mono = 0.0
 
         if event_type is not None:
             timeline_append(
@@ -788,6 +830,7 @@ def backend_main(
         nonlocal motion_inside_raw, motion_inside_raw_mono, motion_outside, motion_outside_mono, motion_outside_raw, pending_exit_rfid_check, pending_fast_exit_finalize_mono, previous_use_camera_for_motion
         nonlocal rfid_thread, rfid_field_echo_warned, rfid_field_requested, rfid_field_requested_mono, remote_observer_logged, suppress_entry_decision_after_fast_exit, suppress_inside_motion_block, suppress_outside_motion_block, tag_id, tag_id_from_video, tag_id_valid, tag_seen_mono
         nonlocal tag_timestamp, timeline_no_prey_logged, timeline_prey_logged, timeline_rfid_cat_logged, timeline_video_cat_logged, unlock_inside, unlock_inside_decision_made, unlock_inside_tm
+        nonlocal miss_cam_unlock_mono
         nonlocal unlock_outside_tm, wait_for_outside_rising_after_exit
         nonlocal mouse_check_conditions, motion_source, use_camera_for_motion
         nonlocal motion_block_active, event_cooldown_until_mono, additional_verdict_infos, motion_timeline_entries
@@ -1668,6 +1711,9 @@ def backend_main(
                 bool(CONFIG.get("USE_CAMERA_FOR_CAT_DETECTION", False)),
                 pir_outside == 1,
             ),
+            not_in_miss_pause=not camera_unlock_paused(
+                miss_pause_until, _mono(), tag_id
+            ),
         )
 
         if not hasattr(backend_main, "previous_mouse_check_conditions"):
@@ -1740,6 +1786,8 @@ def backend_main(
                 magnets.empty_queue()
                 magnets.queue_command("unlock_inside")
                 unlock_inside_tm = _mono()
+                if not manual_door_override['unlock_inside'] and not tag_id:
+                    miss_cam_unlock_mono = unlock_inside_tm
                 _timeline_log_inside_open(manual=bool(manual_door_override['unlock_inside']))
                 if manual_door_override['unlock_inside']:
                     inside_manually_unlocked = True

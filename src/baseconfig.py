@@ -144,6 +144,10 @@ SETTINGS_SCHEMA: list[Setting] = [
     _S("CAT_THRESHOLD", 70.0, "float"),
     _S("USE_CAMERA_FOR_MOTION_DETECTION", False, "bool"),
     _S("REQUIRE_OUTSIDE_PIR_FOR_CAMERA_ENTRY", False, "bool"),
+    # Pause camera-only unlocks after repeated unlocks without entry. CAMERA_UNLOCK_MISS_COUNT = 0 -> off.
+    _S("CAMERA_UNLOCK_MISS_COUNT", 0, "int"),
+    _S("CAMERA_UNLOCK_MISS_WINDOW_S", 600.0, "float"),
+    _S("CAMERA_UNLOCK_MISS_PAUSE_S", 300.0, "float"),
     _S("CAMERA_SOURCE", "internal"),  # can be "internal" or "ip_camera"
     _S("IP_CAMERA_URL", ""),
     _S("ENABLE_IP_CAMERA_DECODE_SCALE_PIPELINE", False, "bool"),

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 
 from src.baseconfig import AllowedToExit
 from src.helper import EventType
@@ -271,6 +272,7 @@ def build_unlock_inside_conditions(
     not_held_after_max_unlock: bool = True,
     not_in_safety_cooldown: bool = True,
     pir_ok_for_camera_entry: bool = True,
+    not_in_miss_pause: bool = True,
 ) -> dict:
     """Named gates for logging / MQTT (same keys as the live loop)."""
     return {
@@ -285,6 +287,7 @@ def build_unlock_inside_conditions(
         "not_held_after_max_unlock": bool(not_held_after_max_unlock),
         "not_in_safety_cooldown": bool(not_in_safety_cooldown),
         "pir_ok_for_camera_entry": bool(pir_ok_for_camera_entry),
+        "not_in_miss_pause": bool(not_in_miss_pause),
     }
 
 
@@ -342,3 +345,58 @@ def time_in_exit_ranges(
         elif start_time <= current_hhmm <= end_time:
             return True
     return not any_configured
+
+
+def register_unlock_miss(miss_times, now_mono, window_s=600.0, max_misses=3, pause_s=300.0):
+    """record a camera unlock that ended without entry.
+
+    ``miss_times`` holds the monotonic times of earlier misses. Misses older than
+    ``window_s`` are dropped. When ``max_misses`` misses fall inside the window, a pause
+    starts: returns ``([], now_mono + pause_s)``. Otherwise returns ``(misses, 0.0)``.
+    ``max_misses <= 0`` or ``pause_s <= 0`` disables the rule; non-finite values disable it too.
+    The pause is capped at 3600 s and the window at one day.
+    """
+    now = float(now_mono)
+    try:
+        max_misses = int(max_misses)
+        window_s = float(window_s)
+        pause_s = float(pause_s)
+    except (TypeError, ValueError):
+        return [], 0.0
+    if not (math.isfinite(window_s) and math.isfinite(pause_s)):
+        return [], 0.0
+    if max_misses <= 0 or pause_s <= 0.0:
+        return [], 0.0
+    window_s = min(max(window_s, 0.0), 86400.0)
+    pause_s = min(pause_s, 3600.0)  # never lock camera-only entry for more than one hour
+    kept = []
+    for t in list(miss_times or []):
+        try:
+            t = float(t)
+        except (TypeError, ValueError):
+            continue
+        if 0.0 <= now - t <= window_s:
+            kept.append(t)
+    kept.append(now)
+    if len(kept) >= max_misses:
+        return [], now + pause_s
+    return kept, 0.0
+
+
+def camera_unlock_paused(pause_until_mono, now_mono, tag_id, enabled=1):
+    """True while camera-only unlocks are paused.
+
+    An RFID tag always bypasses the pause (the chip is a reliable identification).
+    ``enabled`` is CAMERA_UNLOCK_MISS_COUNT: turning the rule off ends a running pause.
+    """
+    if tag_id:
+        return False
+    try:
+        if int(enabled or 0) <= 0:
+            return False
+    except (TypeError, ValueError):
+        return False
+    try:
+        return float(now_mono) < float(pause_until_mono or 0.0)
+    except (TypeError, ValueError):
+        return False

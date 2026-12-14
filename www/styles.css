@@ -1269,7 +1269,9 @@ html[data-bs-theme="dark"] .kh-setting-warning {
     overflow-wrap: anywhere;
 }
 
-#require_pir_for_camera_entry_container.kh-control-disabled .form-check {
+#require_pir_for_camera_entry_container.kh-control-disabled .form-check,
+#camera_unlock_miss_pause_container.kh-control-disabled .form-check,
+#camera_unlock_miss_pause_container.kh-control-disabled .form-group {
     opacity: 0.55;
 }
 

@@ -62,6 +62,48 @@ else:
     from src.pir import Pir
 
 
+
+def _miss_count_for_ui(value) -> int:
+    """Count shown in the UI for CAMERA_UNLOCK_MISS_COUNT (2..10, 3 when the rule is off)."""
+    try:
+        count = int(value or 0)
+    except (TypeError, ValueError):
+        return 3
+    return 3 if count <= 0 else max(2, min(10, count))
+
+
+def _miss_pause_minutes_for_ui(value) -> int:
+    """Minutes shown in the UI for CAMERA_UNLOCK_MISS_PAUSE_S (1..60, 5 when unset)."""
+    try:
+        seconds = float(value or 0.0)
+    except (TypeError, ValueError):
+        return 5
+    if seconds <= 0:
+        return 5
+    return max(1, min(60, int(seconds // 60 + (1 if seconds % 60 >= 30 else 0))))
+
+
+def camera_unlock_miss_settings_from_ui(prev_count, prev_pause_s, enabled, count_input, minutes_input):
+    """Return the new (count, pause_s) from the UI inputs.
+
+    A field left empty or unchanged keeps the stored value, so saving never alters
+    hand-tuned values the user did not touch.
+    """
+    new_count = 0
+    if enabled:
+        try:
+            prev = int(prev_count or 0)
+        except (TypeError, ValueError):
+            prev = 0
+        if count_input is None or (prev > 0 and int(count_input) == _miss_count_for_ui(prev)):
+            new_count = prev if prev > 0 else 3
+        else:
+            new_count = max(2, min(10, int(count_input)))
+    new_pause = float(prev_pause_s if prev_pause_s is not None else 300.0)
+    if minutes_input is not None and int(minutes_input) != _miss_pause_minutes_for_ui(prev_pause_s):
+        new_pause = float(max(1, min(60, int(minutes_input))) * 60)
+    return new_count, new_pause
+
 def register_configuration(input, output, session, ctx: SessionContext):
     """Register Configuration tab UI and save handlers."""
 
@@ -201,6 +243,24 @@ def register_configuration(input, output, session, ctx: SessionContext):
         )
         if not camera_based_entry:
             pir_for_camera_entry_switch = _disable_switch(pir_for_camera_entry_switch)
+
+        try:
+            _miss_count_cfg = int(CONFIG.get("CAMERA_UNLOCK_MISS_COUNT", 0) or 0)
+        except (TypeError, ValueError):
+            _miss_count_cfg = 0
+        _miss_pause_min_cfg = _miss_pause_minutes_for_ui(CONFIG.get("CAMERA_UNLOCK_MISS_PAUSE_S", 300.0))
+        try:
+            _miss_window_min_cfg = max(1, int(round(float(CONFIG.get("CAMERA_UNLOCK_MISS_WINDOW_S", 600.0) or 600.0) / 60.0)))
+        except (TypeError, ValueError):
+            _miss_window_min_cfg = 10
+        unlock_miss_pause_switch = ui.input_switch(
+            "btnCameraUnlockMissPause",
+            _("Pause camera unlocking when nobody comes in"),
+            _miss_count_cfg > 0,
+            width="90%",
+        )
+        if not camera_based_entry:
+            unlock_miss_pause_switch = _disable_switch(unlock_miss_pause_switch)
 
         ui_config = ui.div(
             ui.div(
@@ -1082,6 +1142,56 @@ def register_configuration(input, output, session, ctx: SessionContext):
                                 ),
                             ),
                             id="require_pir_for_camera_entry_container",
+                            class_="" if camera_based_entry else "kh-control-disabled",
+                        ),
+                        ui.hr(),
+                        ui.div(
+                            ui.row(
+                                ui.column(
+                                    12,
+                                    field_with_info(
+                                        unlock_miss_pause_switch,
+                                        "camera_unlock_miss_pause_info",
+                                        _("Explain the pause after unlocks without entry"),
+                                        _(
+                                            "When enabled, Kittyhack pauses camera unlocking for a while if the camera unlocked the inside several times within {} minutes and nobody came in."
+                                        ).format(_miss_window_min_cfg)
+                                        + "  \n\n"
+                                        + _(
+                                            "This helps when a cat sits in front of the flap and only watches, or when something outside is detected as a cat again and again."
+                                        )
+                                        + "  \n\n"
+                                        + _(
+                                            "A detected RFID chip and manual unlocking still work during the pause. When a cat comes in, the count starts over."
+                                        ),
+                                    ),
+                                ),
+                            ),
+                            ui.row(
+                                ui.column(
+                                    6,
+                                    ui.input_numeric(
+                                        "numCameraUnlockMissCount",
+                                        _("Unlocks without entry before the pause"),
+                                        _miss_count_for_ui(_miss_count_cfg),
+                                        min=2,
+                                        max=10,
+                                        step=1,
+                                    ),
+                                ),
+                                ui.column(
+                                    6,
+                                    ui.input_numeric(
+                                        "numCameraUnlockMissPauseMinutes",
+                                        _("Pause length (minutes)"),
+                                        _miss_pause_min_cfg,
+                                        min=1,
+                                        max=60,
+                                        step=1,
+                                    ),
+                                ),
+                            ),
+                            id="camera_unlock_miss_pause_container",
                             class_="" if camera_based_entry else "kh-control-disabled",
                         ),
                         ui.hr(),
@@ -2596,6 +2706,19 @@ def register_configuration(input, output, session, ctx: SessionContext):
             )
         except Exception:
             CONFIG["REQUIRE_OUTSIDE_PIR_FOR_CAMERA_ENTRY"] = False
+        try:
+            _new_miss_count, _new_miss_pause = camera_unlock_miss_settings_from_ui(
+                CONFIG.get("CAMERA_UNLOCK_MISS_COUNT", 0),
+                CONFIG.get("CAMERA_UNLOCK_MISS_PAUSE_S", 300.0),
+                bool(input.btnCameraUnlockMissPause()),
+                input.numCameraUnlockMissCount(),
+                input.numCameraUnlockMissPauseMinutes(),
+            )
+            CONFIG["CAMERA_UNLOCK_MISS_COUNT"] = _new_miss_count
+            CONFIG["CAMERA_UNLOCK_MISS_PAUSE_S"] = _new_miss_pause
+        except Exception as e:
+            # Keep the previous values if the inputs are missing or invalid.
+            logging.warning(f"[CONFIG] Unlock pause settings not saved: {e}")
         CONFIG["ALLOWED_TO_ENTER"] = AllowedToEnter(input.txtAllowedToEnter())
         CONFIG["LIVE_VIEW_REFRESH_INTERVAL"] = float(input.numLiveViewUpdateInterval())
         from src.baseconfig import AllowedToExit as ATE

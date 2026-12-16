@@ -511,6 +511,22 @@ def test_event_list_css_separate_rows_and_truncated_cat_names():
     assert ".event-data-row:hover {" not in css
     assert ".event-system-row:hover td" in css
     assert ":not(.event-system-row):hover td" in css
+    # Portrait phones: shrink fixed columns so the cat name keeps more characters.
+    # The select column stays at its touch-target width (not overridden here).
+    _narrow_idx = css.index(
+        "@media (max-width: 576px) {\n  .kh-event-table .kh-col-time {"
+    )
+    _narrow_block = css[_narrow_idx : _narrow_idx + 900]
+    assert "width: 4.5rem" in _narrow_block
+    assert ".kh-event-table .kh-col-icon" in _narrow_block
+    assert "width: 2.6rem" in _narrow_block
+    assert ".kh-event-table .kh-col-action" in _narrow_block
+    assert "width: 3.55rem" in _narrow_block
+    # Must outrank Shiny's ".table.shiny-table > tbody > tr > td" (12px).
+    assert ".kh-event-table.shiny-table > tbody > tr > td" in _narrow_block
+    assert "padding-left: 0.15rem" in _narrow_block
+    assert "padding-right: 0.35rem" in _narrow_block
+    assert "kh-col-select" not in _narrow_block
 
 
 def test_serviceops_systemcmd_simulate(monkeypatch):

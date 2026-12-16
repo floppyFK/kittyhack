@@ -2510,6 +2510,36 @@ html[data-bs-theme="dark"] .date-separator-row td {
   padding-right: 0.75rem;
 }
 
+/* Portrait phones: shrink the fixed columns so the flexible cat-name column
+   keeps a few more characters. The select column stays at 3.2rem (touch
+   target). 4.5rem still fits HH:MM:SS (~4rem) plus the cell padding; 2.6rem
+   still covers the 1.75rem icon slot, the 0.5rem badge overhang, and a small
+   gap before the avatar. */
+@media (max-width: 576px) {
+  .kh-event-table .kh-col-time {
+    width: 4.5rem;
+  }
+
+  .kh-event-table .kh-col-icon {
+    width: 2.6rem;
+  }
+
+  .kh-event-table .kh-col-action {
+    width: 3.55rem;
+  }
+
+  /* Beat Shiny's ".table.shiny-table > tbody > tr > td" (12px). The select
+     cell keeps its own !important padding, so its touch target stays. */
+  .generic-container table.kh-event-table.shiny-table > tbody > tr > td {
+    padding-left: 0.15rem;
+    padding-right: 0.15rem;
+  }
+
+  .generic-container table.kh-event-table.shiny-table > tbody > tr > td.event-action-cell {
+    padding-right: 0.35rem;
+  }
+}
+
 /* More specific than ".generic-container table td" (center) above. */
 .generic-container table.kh-event-table td {
   text-align: left;

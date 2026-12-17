@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from faicons import icon_svg
 import asyncio
 from src.baseconfig import CONFIG, set_language, update_single_config_parameter
-from src.helper import DateTimeUtil
+from src.helper import DateTimeUtil, EventType
 from src.system import LabelStudioInstall
 from src.database import (
     CatsRepo,
@@ -32,6 +32,57 @@ if is_remote_mode():
 else:
     from src.magnets_rfid import Magnets
     from src.pir import Pir
+
+
+def _primary_photo_event_type(event_type_value) -> str:
+    """First non-flag type of a comma-separated event_type, else the first."""
+    type_list = [
+        et.strip() for et in str(event_type_value or "").split(",") if et.strip()
+    ]
+    return next(
+        (t for t in type_list if t not in EventType.VERDICT_FLAG_TYPES),
+        type_list[0] if type_list else "",
+    )
+
+
+def _photo_row_is_system_event(event_type_value) -> bool:
+    """True for picture-less standalone system events (no cat passage).
+
+    Same criterion as the grouped/live event list: the primary event type
+    is a system type. A cat event with a manual-action flag appended
+    (e.g. ``cat_went_inside,manually_unlocked``) stays a cat event.
+    """
+    return EventType.is_system_event_type(
+        _primary_photo_event_type(event_type_value)
+    )
+
+
+def _safe_probability(value) -> float:
+    """Probability as float; NULL/NaN (picture-less rows) reads as 0.0."""
+    if value is None:
+        return 0.0
+    try:
+        prob = float(value)
+    except (TypeError, ValueError):
+        return 0.0
+    return 0.0 if pd.isna(prob) else prob
+
+
+def _system_photo_label_html(event_type_value, event_text="") -> str:
+    """Description label for a system-event entry in the pictures grid.
+
+    Mirrors ``live_view._system_event_label_html`` (kept local here because
+    ``server_ui/__init__`` imports this module before ``live_view``).
+    """
+    text = EventType.to_pretty_string(_primary_photo_event_type(event_type_value))
+    detail = str(event_text or "").strip()
+    if detail and detail not in text and not detail.startswith("{"):
+        text = f"{text} ({detail})"
+    escaped = html.escape(text, quote=True)
+    return (
+        f'<span class="kh-event-system-label" title="{escaped}">'
+        f"{html.escape(text)}</span>"
+    )
 
 
 def register_photos(input, output, session, ctx: SessionContext):
@@ -349,13 +400,23 @@ def register_photos(input, output, session, ctx: SessionContext):
                 block_id = int(row["block_id"])
             except Exception:
                 block_id = None
+            try:
+                is_system = _photo_row_is_system_event(row["event_type"])
+            except Exception:
+                is_system = False
             if block_id is not None and block_id != last_block_id:
                 last_block_id = block_id
-                btn_id = f"photo_event_{block_id}"
-                if block_id not in _event_modal_registered_ids:
-                    show_event_server(btn_id, block_id)
-                    _event_modal_registered_ids.add(block_id)
+                if not is_system:
+                    # Picture-less system events have no details modal.
+                    btn_id = f"photo_event_{block_id}"
+                    if block_id not in _event_modal_registered_ids:
+                        show_event_server(btn_id, block_id)
+                        _event_modal_registered_ids.add(block_id)
                 ui_items.append(_build_event_header(block_id, row))
+            if is_system:
+                # Labeled text entry only (header above): no photo card
+                # for standalone system events without any picture.
+                continue
             ui_items.append(
                 _build_photo_card(row, cat_name_dict, show_overlay, extra_class)
             )
@@ -484,8 +545,13 @@ def register_photos(input, output, session, ctx: SessionContext):
             ui.insert_ui(
                 ui.TagList(*ui_items), "#photos_grid", where="beforeEnd"
             )
-            for pid in df_photos["id"].tolist():
-                pid_int = int(pid)
+            for _idx, _row in df_photos.iterrows():
+                try:
+                    if _photo_row_is_system_event(_row["event_type"]):
+                        continue
+                except Exception:
+                    pass
+                pid_int = int(_row["id"])
                 if pid_int not in _photo_action_registered_ids:
                     _photo_action_registered_ids.add(pid_int)
                     _register_single_photo_delete(pid_int)
@@ -495,6 +561,16 @@ def register_photos(input, output, session, ctx: SessionContext):
             ui.insert_ui(_photos_footer_ui(), "#photos_cards_root", where="beforeEnd")
         except Exception:
             logging.exception("Failed to load more pictures")
+            # Never leave the stale footer/sentinel behind: the JS infinite
+            # scroll waits for a fresh #photos_infinite_wrap (its spinner
+            # would otherwise hang until the client-side timeout).
+            try:
+                ui.remove_ui("#photos_infinite_wrap")
+                ui.insert_ui(
+                    _photos_footer_ui(), "#photos_cards_root", where="beforeEnd"
+                )
+            except Exception:
+                logging.exception("Failed to restore photos footer after load error")
         finally:
             _photos_loading[0] = False
 
@@ -502,7 +578,13 @@ def register_photos(input, output, session, ctx: SessionContext):
         data_row, cat_name_dict, show_overlay: bool, extra_class: str = ""
     ):
         """Build a single photo card UI element."""
-        mouse_probability = data_row["mouse_probability"]
+        # Picture-less/legacy rows can carry NULL probabilities; a batch of
+        # only those rows used to crash here (None >= float) and stall the
+        # infinite scroll.
+        try:
+            mouse_probability = _safe_probability(data_row["mouse_probability"])
+        except Exception:
+            mouse_probability = 0.0
 
         event_text = data_row["event_text"]
         if event_text:
@@ -650,6 +732,35 @@ def register_photos(input, output, session, ctx: SessionContext):
             ).strftime("%H:%M:%S")
         except Exception:
             event_time = ""
+        try:
+            is_system = _photo_row_is_system_event(data_row["event_type"])
+        except Exception:
+            is_system = False
+        if is_system:
+            # Picture-less system event: description instead of the cat
+            # event header, and no event-details button (no pictures
+            # to show in the modal).
+            try:
+                event_text = data_row.get("event_text", "")
+            except Exception:
+                event_text = ""
+            head_main = [
+                ui.span(
+                    ui.HTML(
+                        _system_photo_label_html(data_row["event_type"], event_text)
+                    ),
+                    class_="kh-photo-event-id",
+                )
+            ]
+            if event_time:
+                head_main.append(ui.span(event_time, class_="kh-photo-event-time"))
+            head_main.append(
+                ui.span(f"#{int(block_id)}", class_="kh-photo-event-time")
+            )
+            return ui.div(
+                ui.div(*head_main, class_="kh-photo-event-head-main"),
+                class_="kh-photo-event-head kh-photo-event-head--system",
+            )
         btn_id = f"photo_event_{int(block_id)}"
         head_main = [
             ui.span(_("Event {}").format(int(block_id)), class_="kh-photo-event-id")

@@ -32,6 +32,8 @@ class SessionContext:
     live_view_warning_html: Any
     live_view_warning_dismissed: Any
     live_view_warning_signature: Any
+    # Overlay clock: rewritten by the image renderer each cycle (no own timer).
+    live_view_clock_state: Any
     _remote_synced_marker_path: Callable[[], str]
     _remote_restart_pending_marker_path: Callable[[], str]
     _remote_connection_state: Callable[[], tuple[str, bool, bool]]
@@ -109,6 +111,9 @@ def create_session_context() -> SessionContext:
         live_view_warning_html=reactive.Value(""),
         live_view_warning_dismissed=reactive.Value(False),
         live_view_warning_signature=reactive.Value(""),
+        live_view_clock_state=reactive.Value(
+            {"visible": False, "ts": "", "interval_s": 5.0, "cycle": 0}
+        ),
         _remote_synced_marker_path=_remote_synced_marker_path,
         _remote_restart_pending_marker_path=_remote_restart_pending_marker_path,
         _remote_connection_state=_remote_connection_state,

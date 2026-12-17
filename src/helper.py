@@ -73,13 +73,67 @@ class EventType:
     CAT_WENT_OUTSIDE = "cat_went_outside"
     MANUALLY_UNLOCKED = "manually_unlocked"
     MANUALLY_LOCKED = "manually_locked"
+    MANUALLY_UNLOCKED_OUTSIDE = "manually_unlocked_outside"
+    MANUALLY_LOCKED_OUTSIDE = "manually_locked_outside"
     MAX_UNLOCK_TIME_EXCEEDED = "max_unlock_time_exceeded"
+    MAX_UNLOCK_TIME_EXCEEDED_OUTSIDE = "max_unlock_time_exceeded_outside"
+    # System events tracked as standalone entries in the event list (no cat
+    # passage involved, hence no visit_stats classification).
+    INSIDE_UNLOCK_SAFETY_COOLDOWN = "inside_unlock_safety_cooldown"
+    ALLOWED_TO_ENTER_CHANGED = "allowed_to_enter_changed"
+    ALLOWED_TO_EXIT_CHANGED = "allowed_to_exit_changed"
+    PREY_COOLDOWN_STARTED = "prey_cooldown_started"
+    PREY_COOLDOWN_RESET = "prey_cooldown_reset"
+    PREY_COOLDOWN_EXPIRED = "prey_cooldown_expired"
+    CAMERA_CONNECTION_LOST = "camera_connection_lost"
+    CAMERA_CONNECTION_RESTORED = "camera_connection_restored"
     # Per-cat mode informational flags (appended as additional verdict infos)
     PER_CAT_PREY_DISABLED = "per_cat_prey_detection_disabled"
     ENTRY_PER_CAT_ALLOWED = "entry_per_cat_allowed"
     ENTRY_PER_CAT_DENIED = "entry_per_cat_denied"
     EXIT_PER_CAT_ALLOWED = "exit_per_cat_allowed"
     EXIT_PER_CAT_DENIED = "exit_per_cat_denied"
+
+    # Types that describe a system/operator action rather than a cat passage.
+    # As primary type they mark the whole event-list row as a system row
+    # (no cat/avatar, no picture button).
+    SYSTEM_EVENT_TYPES = frozenset({
+        MANUALLY_UNLOCKED,
+        MANUALLY_LOCKED,
+        MANUALLY_UNLOCKED_OUTSIDE,
+        MANUALLY_LOCKED_OUTSIDE,
+        MAX_UNLOCK_TIME_EXCEEDED,
+        MAX_UNLOCK_TIME_EXCEEDED_OUTSIDE,
+        INSIDE_UNLOCK_SAFETY_COOLDOWN,
+        ALLOWED_TO_ENTER_CHANGED,
+        ALLOWED_TO_EXIT_CHANGED,
+        PREY_COOLDOWN_STARTED,
+        PREY_COOLDOWN_RESET,
+        PREY_COOLDOWN_EXPIRED,
+        CAMERA_CONNECTION_LOST,
+        CAMERA_CONNECTION_RESTORED,
+    })
+
+    @staticmethod
+    def is_system_event_type(event_type) -> bool:
+        """True when ``event_type`` is a system/operator event type."""
+        return str(event_type or "").strip() in EventType.SYSTEM_EVENT_TYPES
+
+    # Informational verdict flags appended to a primary event type. In the
+    # event list they never get their own icon slot, only a small badge.
+    VERDICT_FLAG_TYPES = frozenset({
+        PER_CAT_PREY_DISABLED,
+        ENTRY_PER_CAT_ALLOWED,
+        ENTRY_PER_CAT_DENIED,
+        EXIT_PER_CAT_ALLOWED,
+        EXIT_PER_CAT_DENIED,
+        # Manual door actions: appended to an active cat block when one is
+        # running, standalone entries otherwise (see backend loop).
+        MANUALLY_UNLOCKED,
+        MANUALLY_LOCKED,
+        MANUALLY_UNLOCKED_OUTSIDE,
+        MANUALLY_LOCKED_OUTSIDE,
+    })
 
     @staticmethod
     def to_pretty_string(event_type):
@@ -95,7 +149,33 @@ class EventType:
             EventType.CAT_WENT_OUTSIDE: _("Your cat went outside."),
             EventType.MANUALLY_UNLOCKED: _("The flap was unlocked manually."),
             EventType.MANUALLY_LOCKED: _("The flap was locked manually."),
+            EventType.MANUALLY_UNLOCKED_OUTSIDE: _("The outside door was unlocked manually."),
+            EventType.MANUALLY_LOCKED_OUTSIDE: _("The outside door was locked manually."),
             EventType.MAX_UNLOCK_TIME_EXCEEDED: _("The maximum unlock time was reached."),
+            EventType.MAX_UNLOCK_TIME_EXCEEDED_OUTSIDE: _(
+                "The maximum unlock time was reached for the outside door."
+            ),
+            EventType.INSIDE_UNLOCK_SAFETY_COOLDOWN: _(
+                "Inside unlock safety cooldown started after repeated maximum "
+                "unlock times without a passage."
+            ),
+            EventType.ALLOWED_TO_ENTER_CHANGED: _("The entry mode was changed."),
+            EventType.ALLOWED_TO_EXIT_CHANGED: _("The exit mode was changed."),
+            EventType.PREY_COOLDOWN_STARTED: _(
+                "The entry was locked because prey was detected."
+            ),
+            EventType.PREY_COOLDOWN_RESET: _(
+                "The entry was released again because the prey cooldown was reset manually."
+            ),
+            EventType.PREY_COOLDOWN_EXPIRED: _(
+                "The entry was released again because the prey lock duration elapsed."
+            ),
+            EventType.CAMERA_CONNECTION_LOST: _(
+                "The connection to the camera was lost."
+            ),
+            EventType.CAMERA_CONNECTION_RESTORED: _(
+                "The connection to the camera was restored."
+            ),
             EventType.PER_CAT_PREY_DISABLED: _("Prey detection is disabled for this cat."),
             EventType.ENTRY_PER_CAT_ALLOWED: _("This cat may enter."),
             EventType.ENTRY_PER_CAT_DENIED: _("This cat may not enter."),
@@ -104,25 +184,94 @@ class EventType:
         }.get(event_type, _("Unknown event"))
 
     @staticmethod
+    def to_main_icon(event_type):
+        """Return the single main icon markup for an event type.
+
+        Flag-only types (see ``VERDICT_FLAG_TYPES``) map to their circle
+        glyph so a lone flag still renders meaningfully; when a primary
+        type is present the flags become badges instead (``to_badges``).
+        """
+        name = {
+            EventType.MOTION_OUTSIDE_ONLY: "eye",
+            EventType.MOTION_OUTSIDE_WITH_MOUSE: "hand",
+            EventType.CAT_WENT_INSIDE: "circle-down",
+            EventType.CAT_WENT_PROBABLY_INSIDE: "circle-down",
+            EventType.CAT_WENT_INSIDE_WITH_MOUSE: "circle-down",
+            EventType.CAT_WENT_OUTSIDE: "circle-up",
+            EventType.MANUALLY_UNLOCKED: "lock-open",
+            EventType.MANUALLY_LOCKED: "lock",
+            EventType.MANUALLY_UNLOCKED_OUTSIDE: "lock-open",
+            EventType.MANUALLY_LOCKED_OUTSIDE: "lock",
+            EventType.MAX_UNLOCK_TIME_EXCEEDED: "clock",
+            EventType.MAX_UNLOCK_TIME_EXCEEDED_OUTSIDE: "clock",
+            EventType.INSIDE_UNLOCK_SAFETY_COOLDOWN: "shield-halved",
+            EventType.ALLOWED_TO_ENTER_CHANGED: "gear",
+            EventType.ALLOWED_TO_EXIT_CHANGED: "gear",
+            EventType.PREY_COOLDOWN_STARTED: "lock",
+            EventType.PREY_COOLDOWN_RESET: "clock-rotate-left",
+            EventType.PREY_COOLDOWN_EXPIRED: "hourglass-half",
+            EventType.CAMERA_CONNECTION_LOST: "video-slash",
+            EventType.CAMERA_CONNECTION_RESTORED: "video",
+            EventType.PER_CAT_PREY_DISABLED: "circle-info",
+            EventType.ENTRY_PER_CAT_ALLOWED: "circle-check",
+            EventType.ENTRY_PER_CAT_DENIED: "circle-xmark",
+            EventType.EXIT_PER_CAT_ALLOWED: "circle-check",
+            EventType.EXIT_PER_CAT_DENIED: "circle-xmark",
+        }.get(event_type, "circle-question")
+        return str(icon_svg(name, margin_left="0", margin_right="0"))
+
+    @staticmethod
+    def to_badges(event_types):
+        """Return badge descriptors for a primary type plus its flags.
+
+        Each badge is ``(slot, modifier, html)`` where ``slot`` is ``"top"``
+        (top-right, at most one decision badge) or ``"bottom"`` (bottom-right
+        prey marker). Decision priority: uncertain "?" > denied > manual
+        door action > allowed > prey-disabled info — anything dropped here
+        stays in the tooltip and the expanded event timeline.
+        """
+        types = [str(t).strip() for t in (event_types or [])]
+        badges = []
+        if any(t in (EventType.MOTION_OUTSIDE_WITH_MOUSE,
+                     EventType.CAT_WENT_INSIDE_WITH_MOUSE) for t in types):
+            badges.append((
+                "bottom",
+                "kh-event-icon-badge--prey",
+                str(icon_svg_local("mouse", margin_left="0", margin_right="0")),
+            ))
+        denied = (EventType.ENTRY_PER_CAT_DENIED, EventType.EXIT_PER_CAT_DENIED)
+        allowed = (EventType.ENTRY_PER_CAT_ALLOWED, EventType.EXIT_PER_CAT_ALLOWED)
+        if EventType.CAT_WENT_PROBABLY_INSIDE in types:
+            badges.append(("top", "kh-event-icon-badge--uncertain",
+                           str(icon_svg("question", margin_left="0", margin_right="0"))))
+        elif any(t in denied for t in types):
+            badges.append(("top", "kh-event-icon-badge--denied",
+                           str(icon_svg("xmark", margin_left="0", margin_right="0"))))
+        elif any(t in (EventType.MANUALLY_LOCKED, EventType.MANUALLY_LOCKED_OUTSIDE) for t in types):
+            badges.append(("top", "kh-event-icon-badge--manual",
+                           str(icon_svg("lock", margin_left="0", margin_right="0"))))
+        elif any(t in (EventType.MANUALLY_UNLOCKED, EventType.MANUALLY_UNLOCKED_OUTSIDE) for t in types):
+            badges.append(("top", "kh-event-icon-badge--manual",
+                           str(icon_svg("lock-open", margin_left="0", margin_right="0"))))
+        elif any(t in allowed for t in types):
+            badges.append(("top", "kh-event-icon-badge--allowed",
+                           str(icon_svg("check", margin_left="0", margin_right="0"))))
+        elif EventType.PER_CAT_PREY_DISABLED in types:
+            badges.append(("top", "kh-event-icon-badge--info",
+                           str(icon_svg("info", margin_left="0", margin_right="0"))))
+        return badges
+
+    @staticmethod
     def to_icons(event_type):
-        """Return Font Awesome / local SVG icon markup for an event type."""
-        return {
-            EventType.MOTION_OUTSIDE_ONLY: [str(icon_svg("eye"))],
-            EventType.MOTION_OUTSIDE_WITH_MOUSE: [str(icon_svg("hand")), icon_svg_local("mouse")],
-            EventType.CAT_WENT_INSIDE: [str(icon_svg("circle-down"))],
-            EventType.CAT_WENT_PROBABLY_INSIDE: [str(icon_svg("circle-down")), str(icon_svg("circle-question"))],
-            EventType.CAT_WENT_INSIDE_WITH_MOUSE: [str(icon_svg("circle-down"))],
-            EventType.CAT_WENT_OUTSIDE: [str(icon_svg("circle-up"))],
-            EventType.MANUALLY_UNLOCKED: [str(icon_svg("lock-open"))],
-            EventType.MANUALLY_LOCKED: [str(icon_svg("lock"))],
-            EventType.MAX_UNLOCK_TIME_EXCEEDED: [str(icon_svg("clock"))],
-            # Use information icons for per-cat notes
-            EventType.PER_CAT_PREY_DISABLED: [str(icon_svg("circle-info"))],
-            EventType.ENTRY_PER_CAT_ALLOWED: [str(icon_svg("circle-check"))],
-            EventType.ENTRY_PER_CAT_DENIED: [str(icon_svg("circle-xmark"))],
-            EventType.EXIT_PER_CAT_ALLOWED: [str(icon_svg("circle-check"))],
-            EventType.EXIT_PER_CAT_DENIED: [str(icon_svg("circle-xmark"))],
-        }.get(event_type, [str(icon_svg("circle-question"))])
+        """Backward-compatible icon list for a single event type.
+
+        Deprecated: the event list uses ``to_main_icon`` + ``to_badges`` so
+        each row keeps exactly one fixed-width icon slot.
+        """
+        icons = [EventType.to_main_icon(event_type)]
+        if event_type not in EventType.VERDICT_FLAG_TYPES:
+            icons.extend(html for _slot, _mod, html in EventType.to_badges([event_type]))
+        return icons
 
 class GracefulKiller:
     """SIGINT/SIGTERM handler that waits for registered backend tasks before exit."""

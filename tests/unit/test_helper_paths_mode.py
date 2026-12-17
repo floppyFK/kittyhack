@@ -387,6 +387,148 @@ def test_event_type_pretty_and_uuid():
     assert is_valid_uuid4("not-a-uuid") is False
 
 
+def test_event_type_single_main_icon_and_badges():
+    primaries = [
+        EventType.MOTION_OUTSIDE_ONLY,
+        EventType.MOTION_OUTSIDE_WITH_MOUSE,
+        EventType.CAT_WENT_INSIDE,
+        EventType.CAT_WENT_PROBABLY_INSIDE,
+        EventType.CAT_WENT_INSIDE_WITH_MOUSE,
+        EventType.CAT_WENT_OUTSIDE,
+        EventType.MANUALLY_UNLOCKED,
+        EventType.MANUALLY_LOCKED,
+        EventType.MAX_UNLOCK_TIME_EXCEEDED,
+    ]
+    for event_type in primaries:
+        assert "<svg" in EventType.to_main_icon(event_type)
+
+    def modifiers(types):
+        return {(slot, mod) for slot, mod, _html in EventType.to_badges(types)}
+
+    prey = ("bottom", "kh-event-icon-badge--prey")
+    assert modifiers([EventType.CAT_WENT_PROBABLY_INSIDE]) == {
+        ("top", "kh-event-icon-badge--uncertain")
+    }
+    assert modifiers([EventType.CAT_WENT_INSIDE_WITH_MOUSE]) == {prey}
+    assert modifiers(
+        [EventType.MOTION_OUTSIDE_WITH_MOUSE, EventType.ENTRY_PER_CAT_DENIED]
+    ) == {prey, ("top", "kh-event-icon-badge--denied")}
+    assert modifiers(
+        [EventType.CAT_WENT_INSIDE, EventType.PER_CAT_PREY_DISABLED]
+    ) == {("top", "kh-event-icon-badge--info")}
+    # The uncertain "?" wins the shared top slot over allowed/info flags.
+    assert modifiers(
+        [
+            EventType.CAT_WENT_PROBABLY_INSIDE,
+            EventType.ENTRY_PER_CAT_ALLOWED,
+            EventType.PER_CAT_PREY_DISABLED,
+        ]
+    ) == {("top", "kh-event-icon-badge--uncertain")}
+
+    # Backward-compatible single-type list: main + its badge, flags alone stay single.
+    assert len(EventType.to_icons(EventType.CAT_WENT_PROBABLY_INSIDE)) == 2
+    assert len(EventType.to_icons(EventType.ENTRY_PER_CAT_DENIED)) == 1
+
+
+def test_event_icon_html_one_slot_and_cat_subject_span():
+    from src.server_ui import live_view
+
+    combined = (
+        f"{EventType.CAT_WENT_INSIDE_WITH_MOUSE},"
+        f"{EventType.ENTRY_PER_CAT_DENIED},"
+        f"{EventType.PER_CAT_PREY_DISABLED}"
+    )
+    html = live_view._event_icon_html(combined)
+    assert html.count('class="kh-event-icon"') == 1
+    assert "kh-event-icon-badge--prey" in html
+    assert "kh-event-icon-badge--denied" in html
+    assert 'role="img"' in html
+    for event_type in combined.split(","):
+        assert EventType.to_pretty_string(event_type.strip()) in html
+
+    subject = live_view._cat_subject_html("Sir <Longname>", None)
+    assert "kh-cat-avatar" in subject
+    assert '<span class="kh-event-cat-name">Sir &lt;Longname&gt;</span>' in subject
+
+
+def test_event_list_css_separate_rows_and_truncated_cat_names():
+    from pathlib import Path
+
+    css = (Path(__file__).resolve().parents[2] / "www" / "styles.css").read_text(
+        encoding="utf-8"
+    )
+    assert ".kh-event-icon {" in css
+    assert ".kh-event-icon-badge--top" in css
+    assert ".kh-event-cat-name" in css
+    # Fixed columns + left-aligned cells keep icons/avatars in one vertical line.
+    assert ".kh-event-table {" in css and "table-layout: fixed" in css
+    assert ".kh-event-table .kh-col-icon" in css
+    assert ".generic-container table.kh-event-table td {" in css
+    assert "td.event-date-separator" in css
+    # Row separation via spacing gaps (no border lines to protrude past the
+    # rounded corners of system rows).
+    assert "border-collapse: separate" in css
+    assert "border-spacing: 0 6px" in css
+    # Collapsed timeline rows must not consume spacing (double gaps).
+    assert "tr.event-timeline-row:not(:has(.event-timeline-panel.show))" in css
+    assert ".generic-container table.kh-event-table tr.event-data-row td" in css
+    # Rounded corners on all data rows (first/last cell carry the radius).
+    assert ".event-data-row td:first-child" in css
+    assert "border-top-left-radius" in css
+    assert ".event-data-row td:last-child" in css
+    assert ".event-system-row td:first-child" not in css
+    # Cat rows get their own faint primary tint, system rows stay neutral grey.
+    assert ".event-data-row:not(.event-system-row) td" in css
+    assert "var(--bs-primary, #0d6efd) 7%" in css
+    assert ".event-data-row:not(.event-system-row):hover td" in css
+    assert "var(--bs-secondary-bg, #e9ecef) 65%" in css
+    # Cat names stay visible on small displays (ellipsized like system labels):
+    # no visually-hidden rule and no avatar-centering rule any more.
+    assert "clip: rect(0, 0, 0, 0)" not in css
+    assert "td.event-cat-cell" not in css
+    # Date separator: gradient + radius on the cell, not the <tr>.
+    assert ".date-separator-row {" not in css
+    _date_td_idx = css.index(".date-separator-row td {")
+    _date_td_block = css[_date_td_idx : _date_td_idx + 600]
+    assert "border-radius: 0.45rem" in _date_td_block
+    assert "linear-gradient(to bottom" in _date_td_block
+    # Separator look: symmetric padding (text centered) + label typography.
+    assert "padding: 1.15rem 0" in _date_td_block
+    assert "20px 0 5px" not in _date_td_block
+    assert "line-height: 1.4" in _date_td_block
+    assert "text-transform: uppercase" in _date_td_block
+    assert "letter-spacing: 0.08em" in _date_td_block
+    assert "font-size: 0.85rem" in _date_td_block
+    # Select bar shares the data-row radius.
+    _select_bar_block = css[css.index(".kh-event-select-bar {") :][:600]
+    assert "border-radius: 0.45rem" in _select_bar_block
+    # Event-list card header: no full-width rule sticking out past the bars.
+    _card_header_block = css[
+        css.index(".kh-event-list-card .card-header {") :
+    ][:300]
+    assert "border-bottom: none" in _card_header_block
+    # Hover happens on the cells (following the radius), not rectangular on tr.
+    assert ".event-data-row:hover {" not in css
+    assert ".event-system-row:hover td" in css
+    assert ":not(.event-system-row):hover td" in css
+    # Portrait phones: shrink fixed columns so the cat name keeps more characters.
+    # The select column stays at its touch-target width (not overridden here).
+    _narrow_idx = css.index(
+        "@media (max-width: 576px) {\n  .kh-event-table .kh-col-time {"
+    )
+    _narrow_block = css[_narrow_idx : _narrow_idx + 900]
+    assert "width: 4.5rem" in _narrow_block
+    assert ".kh-event-table .kh-col-icon" in _narrow_block
+    assert "width: 2.6rem" in _narrow_block
+    assert ".kh-event-table .kh-col-action" in _narrow_block
+    assert "width: 3.55rem" in _narrow_block
+    # Must outrank Shiny's ".table.shiny-table > tbody > tr > td" (12px).
+    assert ".kh-event-table.shiny-table > tbody > tr > td" in _narrow_block
+    assert "padding-left: 0.15rem" in _narrow_block
+    assert "padding-right: 0.35rem" in _narrow_block
+    assert "kh-col-select" not in _narrow_block
+
+
 def test_serviceops_systemcmd_simulate(monkeypatch):
     monkeypatch.setenv("KITTYHACK_SIMULATE", "1")
     from src import runtime_flags

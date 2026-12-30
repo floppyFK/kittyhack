@@ -52,7 +52,6 @@ from src.server_ui.helpers import (
     snapshot_model_selection,
 )
 from src.server_ui.unlock_logic import entry_logic_ui, exit_logic_ui
-from src.server_ui.webhooks import webhooks_section
 from src.mqtt import ha_discovery_prefix
 from src.server_ui.webhooks import webhooks_section
 from src.server_ui.context import SessionContext

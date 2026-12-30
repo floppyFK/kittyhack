@@ -1,13 +1,13 @@
-# German translations for PACKAGE package.
-# Copyright (C) 2024 THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# Automatically generated, 2024.
+# German translations for kittyhack.
+# Copyright (C) 2026 FloppyFK
+# This file is distributed under the same license as kittyhack.
+# Automatically generated, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-29 20:20+0000\n"
+"POT-Creation-Date: 2026-10-15 00:46+0200\n"
 "PO-Revision-Date: 2024-11-14 20:14+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,655 +17,5126 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/server.py:238
+msgid "Second factor for opening inward"
+msgstr "Zweiter Faktor zum Öffnen nach innen"
+
+msgid "You are using the camera to detect cats."
+msgstr "Du verwendest die Kamera zur Katzenerkennung."
+
 msgid ""
-"A new version of Kittyhack is available: {}. Go to the 'Info' section for "
-"update instructions."
+"To cut down on false detections, for example from sunlight reflections, you "
+"can require the outside motion sensor as a second factor. The flap then "
+"opens inward only when the camera sees a cat and the motion sensor triggers "
+"at the same time. Every other condition still has to be met."
 msgstr ""
-"Eine neue Version von Kittyhack ist verfügbar: {}. Gehe zur 'Info' Sektion "
-"für Update-Anweisungen."
+"Um falsche Erkennungen zu reduzieren, etwa durch Sonnenreflexionen, kannst "
+"du den äußeren Bewegungsmelder als zweiten Faktor einschalten. Die Klappe "
+"öffnet dann nach innen nur, wenn die Kamera eine Katze erkennt und der "
+"Bewegungsmelder gleichzeitig auslöst. Alle übrigen Bedingungen müssen "
+"zusätzlich erfüllt sein."
 
-#: src/server.py:248
 msgid ""
-" or consider deleting pictures from the original kittyflap database file. "
-"For more details, see the 'Info' section."
+"Turn it on under **Settings**, in the **Flap** section: **Additionally "
+"require the outside PIR for camera-based entry**."
 msgstr ""
-" oder lösche die Bilder aus der alten Kittyflap Datenbank. Weitere Details "
-"findest du in der 'Info' Sektion."
+"Schalte ihn ein unter **Einstellungen**, Abschnitt **Klappe**: **Äußeren PIR "
+"zusätzlich bei kamera-basiertem Eingang verlangen**."
 
-#: src/server.py:251
+msgid "Kittyhack is using an original Kittyflap model."
+msgstr "Kittyhack verwendet ein originales Kittyflap-Modell."
+
 msgid ""
-"Remaining disk space is low: {:.1f} MB. Please free up some space (e.g. "
-"reduce the max amount of pictures in the database{})."
+"The included models (v1 and v2) are extremely inaccurate, and not all "
+"Kittyhack features work with them. Camera-based cat detection is one example."
 msgstr ""
-"Verfügbarer Speicherplatz ist niedrig: {:.1f} MB. Bitte gib Speicherplatz "
-"frei (z.B. durch Reduzierung der maximalen Anzahl an Bildern in der "
-"Datenbank{})."
+"Die mitgelieferten Modelle (v1 und v2) sind extrem ungenau, und nicht alle "
+"Funktionen von Kittyhack sind damit nutzbar. Die kamerabasierte "
+"Katzenerkennung ist ein Beispiel."
 
-#: src/server.py:263
-msgid "Close inside now"
-msgstr "Eingangsrichtung schließen"
-
-#: src/server.py:265
-msgid "Open inside now"
-msgstr "Eingangsrichtung öffnen"
-
-#: src/server.py:271
 msgid ""
-"<b>Locks:</b> Inside {} | Outside {}<br><b>Motion:</b> Inside {} | Outside {}"
+"A model you trained yourself is much more accurate. Select it under "
+"**Settings**, in the **Flap** section, as the **Detection model**."
 msgstr ""
-"<b>Verriegelung:</b> Innen {} | Außen {}<br><b>Bewegungsmelder:</b> Innen {} "
-"| Außen {}"
+"Ein selbst trainiertes Modell ist deutlich genauer. Wähle es unter "
+"**Einstellungen** im Abschnitt **Klappe** als **Erkennungsmodell** aus."
 
-#: src/server.py:273
-msgid "Failed to fetch the current status of the locks and motion sensors."
+msgid ""
+"The flap still works with the microchip reader. You do not need to change "
+"anything right now."
 msgstr ""
-"Aktuellen Status der Verriegelung und Bewegungsmelder konnte nicht abgerufen "
-"werden."
+"Die Klappe funktioniert weiter mit dem Mikrochip-Leser. Du musst jetzt "
+"nichts ändern."
 
-#: src/server.py:288
-msgid "Connection to the camera failed."
-msgstr "Verbindung zur Kamera fehlgeschlagen."
+msgid ""
+"Later, under **AI Training**, you can train a model for your own cats and "
+"camera. That model is much more accurate."
+msgstr ""
+"Später kannst du unter **KI Training** ein Modell für deine eigenen Katzen "
+"und deine Kamera trainieren. Dieses Modell ist deutlich genauer."
 
-#: src/server.py:295
-msgid "Could not read the picture from the camera."
-msgstr "Bild konnte nicht von der Kamera gelesen werden."
+msgid "Original detection model"
+msgstr "Originales Erkennungsmodell"
 
-#: src/server.py:298
-msgid "An error occured while fetching the live view image."
-msgstr "Fehler beim Abrufen des Live-Bildes."
+msgid "Kittyhack is using currently the model that came with the Kittyflap (v1 or v2)."
+msgstr ""
+"Kittyhack verwendet derzeit das Modell, das mit der Kittyflap mitgeliefert wurde (v1 "
+"oder v2)."
 
-#: src/server.py:343
-msgid "Today"
-msgstr "Heute"
+msgid ""
+"This model is extremely inaccurate, because it was not trained for your "
+"cats. Not all Kittyhack features work with it. The camera cannot identify "
+"your cat with this model, for example."
+msgstr ""
+"Dieses Modell ist extrem ungenau, weil es nicht für deine Katzen trainiert "
+"wurde. Nicht alle Funktionen von Kittyhack funktionieren damit. Die Kamera "
+"kann deine Katze mit diesem Modell zum Beispiel nicht erkennen."
 
-#: src/server.py:349
-msgid "Show detected cats only"
-msgstr "Nur erkannte Katzen anzeigen"
+msgid ""
+"You already have a trained model. It is much more accurate. Select it under "
+"**Settings**, in the **Flap** section, as the **Detection model**."
+msgstr ""
+"Du hast bereits ein trainiertes Modell. Das ist deutlich genauer. Wähle es "
+"unter **Einstellungen** im Abschnitt **Klappe** als **Erkennungsmodell** aus."
 
-#: src/server.py:350
-msgid "Show detected mice only"
-msgstr "Nur erkannte Mäuse anzeigen"
+msgid "model training guide"
+msgstr "Anleitung zum Modelltraining"
 
-#: src/server.py:351
-msgid "Show detection overlay"
-msgstr "Overlay in Bildern anzeigen"
+#, python-brace-format
+msgid ""
+"However, a model you train yourself is much more accurate. Kittyhack needs pictures "
+"of your cats first. You can create that model later under **AI Training**. "
+"The steps are explained in the [{guide}]({url})."
+msgstr ""
+"Allerdings ist ein selbst trainiertes Modell deutlich genauer. Dafür braucht Kittyhack "
+"zuerst Bilder deiner Katzen. Du kannst es später unter **KI Training** "
+"erstellen. Die Schritte stehen in der [{guide}]({url})."
 
-#: src/server.py:447
-msgid "No pictures for the selected filter criteria found."
-msgstr "Keine Bilder für die ausgewählten Filter gefunden."
+msgid "Unknown RFID"
+msgstr "Unbekannte RFID"
 
-#: src/server.py:494
-msgid "Unknown RFID: {}"
-msgstr "Unbekannte RFID: {}"
-
-#: src/server.py:496
 msgid "No RFID found"
 msgstr "Keine RFID gefunden"
 
-#: src/server.py:508 src/server.py:692
-msgid "No picture found!"
-msgstr "Kein Bild gefunden!"
+msgid "Unknown cat"
+msgstr "Unbekannte Katze"
 
-#: src/server.py:522
-msgid "Mouse probability"
-msgstr "Maus-Wahrscheinlichkeit"
+msgid "RFID"
+msgstr "RFID"
 
-#: src/server.py:535
-msgid "Delete selected photos"
-msgstr "Ausgewählte Bilder löschen"
+msgid "video"
+msgstr "Video"
 
-#: src/server.py:562
-msgid "Photo {} deleted successfully."
-msgstr "Bild {} erfolgreich gelöscht."
+msgid "Persistent outside detection"
+msgstr "Anhaltende Erkennung außen"
 
-#: src/server.py:564
-msgid "An error occurred while deleting the photo: {}"
-msgstr "Beim löschen des Bildes trat ein Fehler auf: {}"
+msgid ""
+"The inside lock stayed unlocked for the maximum time without a cat passing "
+"through. Kittyhack protected the magnets: camera detection alone will not "
+"keep the inside open."
+msgstr ""
+"Die Innenseite blieb die maximale Zeit entriegelt, ohne dass eine Katze "
+"durchgegangen ist. Kittyhack hat die Magnete geschützt: Eine reine "
+"Kameraerkennung hält die Innenseite nicht weiter offen."
 
-#: src/server.py:570
-msgid "No photos selected for deletion."
-msgstr "Kein(e) Bild(er) zum löschen ausgewählt."
+msgid ""
+"If this continues, a 60 second lock cooldown is applied. A detected RFID "
+"chip or a manual unlock still works during the cooldown."
+msgstr ""
+"Wenn das weiter anhält, gilt eine 60-Sekunden-Sperrzeit. Ein erkannter RFID-"
+"Chip oder ein manuelles Öffnen funktionieren während der Sperrzeit weiter."
 
-#: src/server.py:591
-msgid "Manual unlock not yet initialized..."
-msgstr "Manuelles Entsperren noch nicht initialisiert..."
+msgid "What you can do:"
+msgstr "Was du tun kannst:"
 
-#: src/server.py:612
-msgid "Kittyflap System Actions"
-msgstr "Kittyflap Systemverwaltung"
+msgid ""
+"- Optionally require the outside PIR as a second factor for camera-based "
+"entry (Configuration)"
+msgstr ""
+"- Optional den äußeren PIR als zweiten Faktor für den kamerabasierten "
+"Eingang verlangen (Einstellungen)"
 
-#: src/server.py:613
-msgid "Start tasks/actions on the Kittyflap"
-msgstr "Verwaltung des Betriebssystems"
+msgid "- Check the outside camera for sun glare or reflections"
+msgstr "- Prüfe die Außenkamera auf Sonnenblendung oder Reflexionen"
 
-#: src/server.py:616 src/server.py:635 src/server.py:643
+msgid "- Raise the cat detection threshold"
+msgstr "- Erhöhe den Schwellwert für die Katzenerkennung"
+
+msgid "- Train the model with typical false-detection frames"
+msgstr "- Trainiere das Modell mit typischen Fehl-Erkennungsbildern"
+
+msgid "Motion detected outside"
+msgstr "Bewegung außen erkannt"
+
+msgid "Motion outside ended"
+msgstr "Bewegung außen beendet"
+
+msgid "Motion detected inside"
+msgstr "Bewegung innen erkannt"
+
+#, python-brace-format
+msgid "{cat} detected via video"
+msgstr "{cat} per Video erkannt"
+
+#, python-brace-format
+msgid "{cat} detected via RFID"
+msgstr "{cat} per RFID erkannt"
+
+#, python-brace-format
+msgid "RFID identification ({rfid_cat}) overrides video ({video_cat})"
+msgstr "RFID-Identifikation ({rfid_cat}) überschreibt Video ({video_cat})"
+
+#, python-brace-format
+msgid "Entry allowed for {cat}"
+msgstr "Eintritt erlaubt für {cat}"
+
+#, python-brace-format
+msgid "Entry denied for {cat}"
+msgstr "Eintritt verweigert für {cat}"
+
+msgid "Prey detected"
+msgstr "Beute erkannt"
+
+msgid "No prey detected"
+msgstr "Keine Beute erkannt"
+
+#, python-brace-format
+msgid "Prey detection disabled for {cat}"
+msgstr "Beuteerkennung deaktiviert für {cat}"
+
+msgid "Inside unlocked"
+msgstr "Innen entriegelt"
+
+msgid "Inside unlocked manually"
+msgstr "Innen manuell entriegelt"
+
+msgid "Inside locked"
+msgstr "Innen verriegelt"
+
+msgid "Inside locked after detecting prey"
+msgstr "Innen nach erkannter Beute verriegelt"
+
+msgid "Inside locked because entry was denied"
+msgstr "Innen verriegelt, weil der Eintritt verweigert wurde"
+
+msgid "Inside locked after movement ended"
+msgstr "Innen nach Ende der Bewegung verriegelt"
+
+msgid "Inside locked after the maximum unlock time"
+msgstr "Innen nach der maximalen Entriegelungszeit verriegelt"
+
+msgid "Inside locked manually"
+msgstr "Innen manuell verriegelt"
+
+msgid "Outside unlocked"
+msgstr "Außen entriegelt"
+
+msgid "Outside locked"
+msgstr "Außen verriegelt"
+
+msgid "Entry decision skipped (exit in progress)"
+msgstr "Eintrittsentscheidung übersprungen (Ausgang läuft)"
+
+msgid "Cat crossed the flap"
+msgstr "Katze hat die Klappe passiert"
+
+msgid "Inside locked after passage"
+msgstr "Innen verriegelt (nach Durchgang)"
+
+msgid "Outside locked after passage"
+msgstr "Außen verriegelt (nach Durchgang)"
+
+msgid "No detailed timeline recorded for this event."
+msgstr "Für dieses Ereignis wurde keine detaillierte Zeitleiste aufgezeichnet."
+
+msgid "There was movement outside."
+msgstr "Außen wurde eine Bewegung erkannt."
+
+msgid "Prey was detected outside."
+msgstr "Außen wurde Beute erkannt."
+
+msgid "Your cat went inside."
+msgstr "Deine Katze ist nach innen gegangen."
+
+msgid ""
+"Your cat probably went inside. No movement was detected inside, but the flap "
+"was unlocked."
+msgstr ""
+"Deine Katze ist wahrscheinlich nach innen gegangen. Innen wurde keine "
+"Bewegung erkannt, aber die Klappe war entriegelt."
+
+msgid "Your cat went inside with prey."
+msgstr "Deine Katze ist mit Beute nach innen gegangen."
+
+msgid "Your cat went outside."
+msgstr "Deine Katze ist nach außen gegangen."
+
+msgid "The flap was unlocked manually."
+msgstr "Die Klappe wurde manuell entriegelt."
+
+msgid "The flap was locked manually."
+msgstr "Die Klappe wurde manuell verriegelt."
+
+msgid "The maximum unlock time was reached."
+msgstr "Die maximale Entriegelungszeit wurde erreicht."
+
+msgid "Prey detection is disabled for this cat."
+msgstr "Die Beuteerkennung ist für diese Katze deaktiviert."
+
+msgid "This cat may enter."
+msgstr "Diese Katze darf nach innen."
+
+msgid "This cat may not enter."
+msgstr "Diese Katze darf nicht nach innen."
+
+msgid "This cat may go outside."
+msgstr "Diese Katze darf nach außen."
+
+msgid "This cat may not go outside."
+msgstr "Diese Katze darf nicht nach außen."
+
+msgid "Unknown event"
+msgstr "Unbekanntes Ereignis"
+
+msgid "Model download failed"
+msgstr "Modell konnte nicht heruntergeladen werden"
+
+msgid ""
+"Training finished, but Kittyhack could not download the model. Check the "
+"connection and try again later."
+msgstr ""
+"Das Training ist abgeschlossen, aber Kittyhack konnte das Modell nicht "
+"herunterladen. Prüfe die Verbindung und versuche es später erneut."
+
+msgid "Model ready"
+msgstr "Modell bereit"
+
+msgid "The new model is ready. You can select it in Settings."
+msgstr ""
+"Das neue Modell ist bereit. Du kannst es unter Einstellungen auswählen."
+
+msgid "Model training stopped"
+msgstr "Modelltraining abgebrochen"
+
+msgid ""
+"The training data could not be used. Export it from Label Studio as **'YOLO "
+"with Images'**, check the image labels, then try again."
+msgstr ""
+"Die Trainingsdaten konnten nicht verwendet werden. Exportiere sie aus Label "
+"Studio als **'YOLO with Images'**, prüfe die Bildklassen und versuche es "
+"erneut."
+
+msgid "Model training is in progress… Check again later."
+msgstr "Das Modelltraining läuft… Prüfe den Status später erneut."
+
+msgid "Training will start soon…"
+msgstr "Das Training startet in Kürze…"
+
+msgid "Training is waiting for resources…"
+msgstr "Das Training wartet auf verfügbare Ressourcen…"
+
+msgid "Training complete."
+msgstr "Training abgeschlossen."
+
+msgid "Training complete. Downloading the model…"
+msgstr "Modelltraining abgeschlossen. Lade das Modell herunter…"
+
+msgid "Training complete. Installing the model…"
+msgstr "Modelltraining abgeschlossen. Installiere das Modell…"
+
+msgid "Model ready."
+msgstr "Modell bereit."
+
+msgid ""
+"Could not download the trained model. Check the connection and try again "
+"later."
+msgstr ""
+"Das trainierte Modell konnte nicht heruntergeladen werden. Prüfe die "
+"Verbindung und versuche es später erneut."
+
+msgid "Training stopped. Check the training data, then try again."
+msgstr ""
+"Das Modelltraining wurde abgebrochen. Prüfe deine Trainingsdaten und "
+"versuche es erneut."
+
+msgid "Training status unavailable. Check again later."
+msgstr "Der Trainingsstatus ist nicht verfügbar. Prüfe ihn später erneut."
+
+msgid "No model training in progress."
+msgstr "Es läuft kein Modelltraining."
+
+msgid "unknown"
+msgstr "Unbekannt"
+
+msgid "Stop Label Studio"
+msgstr "Stoppe Label Studio"
+
+msgid "Open Label Studio"
+msgstr "Label Studio öffnen"
+
+#, python-brace-format
+msgid "Label Studio version: {}"
+msgstr "Label Studio Version: {}"
+
+#, python-brace-format
+msgid "Latest version: {}"
+msgstr "Neueste Version: {}"
+
+msgid "Start Label Studio"
+msgstr "Label Studio starten"
+
+msgid "Label Studio is not running."
+msgstr "Label Studio läuft nicht."
+
+#, python-brace-format
+msgid "Installed version: {}"
+msgstr "Installierte Version: {}"
+
+msgid "Update Label Studio"
+msgstr "Label Studio aktualisieren"
+
+msgid "#### API token"
+msgstr "#### API-Token"
+
+msgid "Required to access Label Studio projects from this page."
+msgstr ""
+"Erforderlich, um auf Label Studio-Projekte von dieser Seite aus zuzugreifen."
+
+msgid "Create an API token"
+msgstr "API-Token erstellen"
+
+msgid "**Option 1: Legacy Token (recommended)**"
+msgstr "**Option 1: Legacy Token (empfohlen)**"
+
+msgid "1. Open Label Studio in your browser with the button above."
+msgstr "1. Öffne Label Studio mit der Schaltfläche oben in deinem Browser."
+
+msgid "2. In Label Studio, open the menu and select 'Organization'."
+msgstr "2. Öffne in Label Studio das Menü und wähle 'Organization'."
+
+msgid "3. Select 'API Tokens Settings' and enable 'Legacy Tokens'."
+msgstr "3. Wähle 'API Tokens Settings' und aktiviere 'Legacy Tokens'."
+
+msgid "4. Select your user icon → Account & Settings."
+msgstr "4. Wähle dein Benutzersymbol → Account & Settings."
+
+msgid "5. Find the 'Legacy Token' section and copy the 'Access Token'."
+msgstr "5. Suche den Abschnitt 'Legacy Token' und kopiere den 'Access Token'."
+
+msgid ""
+"6. The 'Copy token' button in Label Studio does not work. Copy the token "
+"manually."
+msgstr ""
+"6. Die Schaltfläche 'Copy token' in Label Studio funktioniert nicht. Kopiere "
+"den Token manuell."
+
+msgid "7. Paste the token below and select 'Save token'."
+msgstr "7. Füge den Token unten ein und wähle 'Token speichern'."
+
+msgid "**Option 2: Personal Access Token**"
+msgstr "**Option 2: Personal Access Token**"
+
+msgid "2. Select your user icon in the top-right corner → Account & Settings."
+msgstr "2. Wähle oben rechts dein Benutzersymbol → Account & Settings."
+
+msgid "3. Go to the 'Personal Access Tokens' section."
+msgstr "3. Öffne den Abschnitt 'Personal Access Tokens'."
+
+msgid "4. Select 'Create new token'."
+msgstr "4. Wähle 'Create new token'."
+
+msgid ""
+"5. The 'Copy token' button in Label Studio does not work. Copy the token "
+"manually."
+msgstr ""
+"5. Die Schaltfläche 'Copy token' in Label Studio funktioniert nicht. Kopiere "
+"den Token manuell."
+
+msgid "6. Paste the token below and select 'Save token'."
+msgstr "6. Füge den Token unten ein und wähle 'Token speichern'."
+
+msgid "Label Studio API token"
+msgstr "Label Studio API-Token"
+
+msgid "Paste a Personal Access Token or Legacy Token here"
+msgstr "Füge hier den Personal Access Token oder Legacy Token ein"
+
+msgid "Save token"
+msgstr "Token speichern"
+
+msgid "#### Project"
+msgstr "#### Projekt"
+
+msgid "Remove Label Studio"
+msgstr "Label Studio entfernen"
+
+msgid "Your project data will not be deleted."
+msgstr "Deine Projektdaten werden nicht gelöscht."
+
+msgid ""
+"**Option 1** – Install on the Kittyflap (simple, but resources are limited)"
+msgstr ""
+"**Option 1** – Auf der Kittyflap installieren (einfach, begrenzte Ressourcen)"
+
+msgid ""
+"**Option 2** – Install on your own computer ([labelstud.io](https://"
+"labelstud.io/))"
+msgstr ""
+"**Option 2** – Auf deinem eigenen Computer installieren ([labelstud.io]"
+"(https://labelstud.io/))"
+
+msgid ""
+"> Some Kittyflaps have only 1 GB of RAM. Stop Label Studio when you are not "
+"using it."
+msgstr ""
+"> Einige Kittyflaps haben nur 1 GB RAM. Stoppe Label Studio, wenn es nicht "
+"verwendet wird."
+
+msgid "Install Label Studio on the Kittyflap"
+msgstr "Label Studio auf der Kittyflap installieren"
+
+msgid ""
+"Installation takes 5–10 minutes. The Kittyflap may be unavailable during "
+"this time."
+msgstr ""
+"Dies wird 5–10 Minuten dauern. Die Kittyflap ist während der Installation "
+"möglicherweise nicht erreichbar."
+
+msgid "Model training is in progress."
+msgstr "Ein Modelltraining ist im Gange."
+
+msgid "You will receive an email when training is complete."
+msgstr ""
+"Du wirst per E-Mail benachrichtigt, wenn das Training abgeschlossen ist."
+
+#, python-brace-format
+msgid "Current status: {}"
+msgstr "Aktueller Status: {}"
+
+msgid "Refresh training status"
+msgstr "Trainingsstatus aktualisieren"
+
+msgid "Your training ID:"
+msgstr "Deine Trainings-ID:"
+
+msgid "Use this ID for support requests."
+msgstr "Verwende diese ID für Support-Anfragen."
+
+msgid "Cancel training"
+msgstr "Training abbrechen"
+
+msgid ""
+"Could not reach the model training server. Check your network connection and "
+"try again."
+msgstr ""
+"Der Modelltrainingsserver ist nicht erreichbar. Prüfe deine "
+"Netzwerkverbindung und versuche es erneut."
+
+msgid "If it still does not work, the server may be temporarily unavailable."
+msgstr ""
+"Wenn das Problem weiterhin besteht, ist der Server möglicherweise "
+"vorübergehend nicht verfügbar."
+
+msgid "The model training server is under maintenance. Try again later."
+msgstr ""
+"Der Modelltrainingsserver wird derzeit gewartet. Versuche es später erneut."
+
+msgid "YOLOv8 model"
+msgstr "YOLOv8-Modell"
+
+msgid "Image size"
+msgstr "Bildgröße"
+
+msgid "Export from Label Studio project"
+msgstr "Aus Label-Studio-Projekt exportieren"
+
+msgid "Upload project ZIP manually"
+msgstr "Projekt-ZIP manuell hochladen"
+
+msgid "### Training data"
+msgstr "### Trainingsdaten"
+
+msgid "Training data"
+msgstr "Trainingsdaten"
+
+msgid "Training data source"
+msgstr "Quelle der Trainingsdaten"
+
+msgid "Model name (optional)"
+msgstr "Modellname (optional)"
+
+msgid "Enter a name for your model"
+msgstr "Gib deinem Modell einen Namen"
+
+msgid "Your name (optional)"
+msgstr "Benutzername (optional)"
+
+msgid "Enter your name"
+msgstr "Gib deinen Namen ein"
+
+msgid "Email for notification (optional)"
+msgstr "E-Mail für Benachrichtigung (optional)"
+
+msgid "Enter your email address"
+msgstr "Gib deine E-Mail-Adresse ein"
+
+msgid "Add an email address to receive a message when training is complete."
+msgstr ""
+"Füge eine E-Mail-Adresse hinzu, um nach Abschluss des Trainings eine "
+"Nachricht zu erhalten."
+
+msgid "Show advanced options"
+msgstr "Erweiterte Optionen anzeigen"
+
+msgid ""
+"Base model (YOLOv8n/s/m/l/x): larger variants are usually more accurate, but "
+"run more slowly and need more CPU and RAM. Choose a smaller variant, such as "
+"'n', if your computer cannot keep up in real time."
+msgstr ""
+"Basis-Modell (YOLOv8n/s/m/l/x): Größere Varianten sind in der Regel genauer, "
+"laufen aber langsamer und benötigen mehr CPU/RAM. Wähle kleinere Varianten "
+"(z.B. 'n'), wenn dein Gerät Schwierigkeiten hat, in Echtzeit Schritt zu "
+"halten."
+
+msgid ""
+"Image size (imgsz): higher values may improve detection of small objects, "
+"but need more processing power and may reduce FPS."
+msgstr ""
+"Bildgröße (imgsz): Höhere Werte können die Erkennung von kleinen Objekten "
+"verbessern, erhöhen aber die Rechenzeit und können die FPS reduzieren."
+
+msgid "Defaults: YOLOv8n and image size 320."
+msgstr "Standard: YOLOv8n und Bildgröße 320."
+
+msgid ""
+"Advanced model options are available when Kittyhack runs on a separate "
+"server in remote mode."
+msgstr ""
+"Erweiterte Modelloptionen sind nur verfügbar, wenn du Kittyhack auf einem "
+"separaten Server (Remote-Modus) betreibst."
+
+msgid "Start model training"
+msgstr "Modelltraining starten"
+
+msgid ""
+"Train your own AI model by labeling images in Label Studio and sending them "
+"for training."
+msgstr ""
+"Trainiere dein eigenes KI-Modell, indem du Bilder in Label Studio "
+"beschriftest und zum Training sendest."
+
+msgid "Read the instructions before you start:"
+msgstr "Lies die Anweisungen, bevor du beginnst:"
+
+msgid "View model training instructions"
+msgstr "Anleitung zum Modelltraining anzeigen"
+
+msgid "Manage Label Studio, configure API access, and select a project."
+msgstr ""
+"Verwalte Label Studio, konfiguriere den API-Zugriff und wähle ein Projekt "
+"aus."
+
+msgid "Install Label Studio to start labeling your images."
+msgstr "Installiere Label Studio, um mit dem Labeln deiner Bilder zu beginnen."
+
+msgid "Model training"
+msgstr "Modelltraining"
+
+msgid "Upload labeled data and start model training."
+msgstr ""
+"Lade die gelabelten Daten hoch und reiche sie für das Modelltraining ein."
+
+msgid "Model management"
+msgstr "Modellverwaltung"
+
+msgid "Rename, activate, or remove your trained models."
+msgstr "Benenne, aktiviere oder entferne deine trainierten Modelle."
+
+msgid "No trained models yet. Train a model to see it here."
+msgstr ""
+"Noch keine trainierten Modelle vorhanden. Trainiere ein Modell, damit es "
+"hier angezeigt wird."
+
+msgid "YOLO v8 Nano"
+msgstr "YOLO v8 Nano"
+
+msgid "YOLO v8 Small"
+msgstr "YOLO v8 Small"
+
+msgid "YOLO v8 Medium"
+msgstr "YOLO v8 Medium"
+
+msgid "YOLO v8 Large"
+msgstr "YOLO v8 Large"
+
+msgid "YOLO v8 Extra Large"
+msgstr "YOLO v8 Extra Large"
+
+msgid "YOLO v8 model"
+msgstr "YOLO v8 Modell"
+
+#, python-brace-format
+msgid "Model image size: {}px"
+msgstr "Modellbildgröße: {}px"
+
+msgid "Average FPS with this model"
+msgstr "Durchschnittliche FPS mit diesem Modell"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Currently active model"
+msgstr "Derzeit aktives Modell"
+
+msgid "Use this model now"
+msgstr "Modell jetzt verwenden"
+
+msgid "Edit or delete this model"
+msgstr "Dieses Modell ändern oder löschen"
+
+msgid "No model training is in progress."
+msgstr "Kein Modelltraining ist im Gange."
+
+msgid "Cancel this model training?"
+msgstr "Dieses Modelltraining abbrechen?"
+
+msgid "Keep training"
+msgstr "Training fortsetzen"
+
+msgid "Model training canceled."
+msgstr "Modelltraining abgebrochen."
+
+msgid "Upload Label Studio training data (ZIP file)"
+msgstr "Label-Studio Trainingsdaten hochladen (ZIP-Datei)"
+
+msgid ""
+"Add a Label Studio API token above to train directly from a Label Studio "
+"project."
+msgstr ""
+"Füge oben ein Label-Studio-API-Token hinzu, um direkt aus einem Label-Studio-"
+"Projekt zu trainieren."
+
+msgid "Select a Label Studio project above before starting training."
+msgstr ""
+"Wähle oben ein Label-Studio-Projekt aus, bevor du das Training startest."
+
+msgid "Start Label Studio above before training from a project."
+msgstr ""
+"Starte oben Label Studio, bevor du das Training aus einem Projekt beginnst."
+
+msgid ""
+"Could not load images from the selected project. Check Label Studio and try "
+"again."
+msgstr ""
+"Die Bilder aus dem ausgewählten Projekt konnten nicht geladen werden. Prüfe "
+"Label Studio und versuche es erneut."
+
+msgid ""
+"The selected project has no images. Add and label images in Label Studio "
+"first."
+msgstr ""
+"Das ausgewählte Projekt hat keine Bilder. Füge zuerst Bilder in Label Studio "
+"hinzu und versehe sie mit Labels."
+
+#, python-brace-format
+msgid ""
+"The selected project has {unlabeled} of {total} images without labels. Label "
+"every image before training."
+msgstr ""
+"Das ausgewählte Projekt hat {unlabeled} von {total} Bildern ohne Labels. "
+"Vervollständige alle Labels, bevor du mit dem Training beginnst."
+
+#, python-brace-format
+msgid "Project ready: {labeled} labeled images."
+msgstr "Projekt bereit: {labeled} Bilder mit Labels."
+
+msgid "Exporting Label Studio project…"
+msgstr "Label Studio Projekt wird exportiert..."
+
+msgid "Downloading project data…"
+msgstr "Projektdaten werden heruntergeladen..."
+
+msgid ""
+"Could not export the Label Studio project. Check that it is configured for "
+"'YOLO with Images' and try again."
+msgstr ""
+"Das Label-Studio-Projekt konnte nicht exportiert werden. Prüfe, ob es für "
+"'YOLO with Images' konfiguriert ist, und versuche es erneut."
+
+msgid "Project exported"
+msgstr "Projekt exportiert"
+
+#, python-brace-format
+msgid "Could not export the Label Studio project: {}"
+msgstr "Fehler beim Exportieren des Label Studio Projekts: {}"
+
+msgid "Select a Label Studio project or upload a ZIP file with training data."
+msgstr ""
+"Wähle ein Label-Studio-Projekt aus oder lade eine ZIP-Datei mit "
+"Trainingsdaten hoch."
+
+msgid "This file is not a ZIP file. Choose a valid ZIP file and try again."
+msgstr ""
+"Diese Datei ist keine ZIP-Datei. Wähle eine gültige ZIP-Datei aus und "
+"versuche es erneut."
+
+msgid "Choose a valid YOLOv8 model."
+msgstr "Wähle ein gültiges YOLOv8-Modell."
+
+msgid "Choose a valid image size."
+msgstr "Wähle eine gültige Bildgröße."
+
+msgid "Choose a supported image size."
+msgstr "Wähle eine unterstützte Bildgröße."
+
+msgid "Enter a valid email address."
+msgstr "Gib eine gültige E-Mail-Adresse ein."
+
+msgid ""
+"This version of Kittyhack cannot start model training. Update Kittyhack and "
+"try again."
+msgstr ""
+"Diese Version von Kittyhack kann das Modelltraining nicht starten. "
+"Aktualisiere Kittyhack und versuche es erneut."
+
+msgid ""
+"This is not a valid Label Studio training data ZIP file. Export the project "
+"as 'YOLO with Images' and try again."
+msgstr ""
+"Dies ist keine gültige ZIP-Datei mit Label-Studio-Trainingsdaten. Exportiere "
+"das Projekt als 'YOLO with Images' und versuche es erneut."
+
+#, python-brace-format
+msgid "Could not start model training: {}"
+msgstr "Bei dem Start des Modelltrainings ist ein Fehler aufgetreten: {}"
+
+msgid "The training file is too large. Maximum allowed upload size is 150MB."
+msgstr "Die Trainingsdatei ist zu groß. Die maximal erlaubte Upload-Größe beträgt 150 MB."
+
+msgid ""
+"Label Studio needs at least 1.5 GB of free space. Free some space and try "
+"again."
+msgstr ""
+"Label Studio benötigt mindestens 1,5 GB freien Speicherplatz. Gib "
+"Speicherplatz frei und versuche es erneut."
+
+msgid "Label Studio installed. You can start it now."
+msgstr "Label Studio wurde installiert. Du kannst es jetzt starten."
+
+msgid "Label Studio is already installed."
+msgstr "Label Studio ist bereits installiert."
+
+msgid "Label Studio is already up to date."
+msgstr "Label Studio ist bereits auf dem neuesten Stand."
+
+msgid "A Label Studio install or update is already running. Wait for it to finish."
+msgstr ""
+"Eine Installation oder Aktualisierung von Label Studio läuft bereits. "
+"Warte, bis sie fertig ist."
+
+msgid "Could not install Label Studio. Check the logs for details."
+msgstr "Label Studio konnte nicht installiert werden. Prüfe die Protokolle."
+
+msgid "Label Studio updated. You can start it now."
+msgstr "Label Studio wurde aktualisiert. Du kannst es jetzt starten."
+
+msgid "Could not update Label Studio. Check the logs for details."
+msgstr "Label Studio konnte nicht aktualisiert werden. Prüfe die Protokolle."
+
+msgid "Remove Label Studio? Your project data will not be deleted."
+msgstr "Label Studio entfernen? Deine Projektdaten werden nicht gelöscht."
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Removing Label Studio"
+msgstr "Label Studio wird entfernt"
+
+msgid "Please wait…"
+msgstr "Bitte warten..."
+
+msgid "Label Studio removed."
+msgstr "Label Studio entfernt."
+
+msgid "Could not remove Label Studio. Check the logs for details."
+msgstr "Label Studio konnte nicht entfernt werden. Prüfe die Protokolle."
+
+msgid "Stopping Label Studio…"
+msgstr "Label Studio wird beendet …"
+
+msgid "Label Studio stopped."
+msgstr "Label Studio wurde beendet."
+
+msgid "Label Studio may still be running. Check the logs for details."
+msgstr "Label Studio läuft möglicherweise noch. Prüfe die Protokolle."
+
+msgid "Starting Label Studio…"
+msgstr "Label Studio wird gestartet …"
+
+msgid "The first start may take several minutes."
+msgstr "Der erste Start kann mehrere Minuten dauern."
+
+msgid "Label Studio started."
+msgstr "Label Studio wurde gestartet."
+
+msgid "Label Studio may not have started. Check the logs for details."
+msgstr ""
+"Label Studio wurde möglicherweise nicht gestartet. Prüfe die Protokolle."
+
+msgid "Label Studio API token saved."
+msgstr "Label-Studio-API-Token gespeichert."
+
+msgid "Label Studio API token cleared."
+msgstr "Label-Studio-API-Token gelöscht."
+
+msgid "Could not save the token. Check the logs for details."
+msgstr "Das Token konnte nicht gespeichert werden. Prüfe die Protokolle."
+
+msgid "Add an API token above to select a project."
+msgstr "Füge oben ein API-Token hinzu, um ein Projekt auszuwählen."
+
+msgid "Start Label Studio to select a project."
+msgstr "Starte Label Studio, um ein Projekt auszuwählen."
+
+msgid "Could not load projects. Check your API token and try again."
+msgstr ""
+"Die Projekte konnten nicht geladen werden. Prüfe dein API-Token und versuche "
+"es erneut."
+
+msgid "No projects found in Label Studio."
+msgstr "Keine Projekte in Label Studio gefunden."
+
+msgid "— Select a project —"
+msgstr "— Wähle ein Projekt —"
+
+msgid "Select a Label Studio project"
+msgstr "Wähle ein Label Studio Projekt aus"
+
+msgid "Label Studio project saved."
+msgstr "Label-Studio-Projekt gespeichert."
+
+msgid "Could not save the project selection. Check the logs for details."
+msgstr ""
+"Die Projektauswahl konnte nicht gespeichert werden. Prüfe die Protokolle."
+
+msgid "No picture yet"
+msgstr "Noch kein Bild"
+
+msgid "##### Cat-specific settings"
+msgstr "##### Katzenspezifische Einstellungen"
+
+msgid "Enable prey detection"
+msgstr "Beuteerkennung aktivieren"
+
+msgid ""
+"Prey detection is turned off in Settings. Turn on `Detect prey` to set it "
+"for each cat."
+msgstr ""
+"Die Beuteerkennung ist unter Einstellungen ausgeschaltet. Aktiviere `Beute "
+"erkennen`, um sie für jede Katze festzulegen."
+
+msgid "Allow entry"
+msgstr "Eingang erlauben"
+
+msgid ""
+"To set entry for each cat, choose `Set rules for each cat` in the entry "
+"settings."
+msgstr ""
+"Wähle in den Einstellungen für den Eingang `Regeln für jede Katze "
+"festlegen`, um den Eingang je Katze einzustellen."
+
+msgid "Allow exit"
+msgstr "Ausgang erlauben"
+
+msgid ""
+"This cat has no microchip ID. Exit rules for each cat need a microchip ID."
+msgstr ""
+"Diese Katze hat keine Mikrochip-ID. Regeln für den Ausgang je Katze "
+"benötigen eine Mikrochip-ID."
+
+msgid ""
+"To set exit for each cat, choose `Set rules for each cat` in the exit "
+"settings."
+msgstr ""
+"Wähle in den Einstellungen für den Ausgang `Regeln für jede Katze "
+"festlegen`, um den Ausgang je Katze einzustellen."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Microchip ID"
+msgstr "Mikrochip-ID"
+
+msgid ""
+"Use the 16-character ID read by the Kittyflap, not the number in your vet "
+"booklet. It contains numbers 0–9 and letters A–F."
+msgstr ""
+"Verwende die 16-stellige ID, die die Kittyflap liest, nicht die Nummer im "
+"Impfpass. Sie besteht aus den Ziffern 0–9 und den Buchstaben A–F."
+
+msgid ""
+"When the microchip ID matches, the cat's name appears with its pictures."
+msgstr ""
+"Wenn die Mikrochip-ID übereinstimmt, erscheint der Name der Katze bei ihren "
+"Bildern."
+
+msgid "Change picture"
+msgstr "Bild ändern"
+
+#, python-brace-format
+msgid "Delete {}"
+msgstr "{} löschen"
+
+msgid ""
+"No microchip ID entered. Kittyhack will use the camera to identify this cat "
+"when camera identification is enabled."
+msgstr ""
+"Keine Mikrochip-ID eingegeben. Wenn die Kameraerkennung aktiviert ist, "
+"identifiziert Kittyhack diese Katze über die Kamera."
+
+msgid "Microchip ID is valid"
+msgstr "Mikrochip-ID ist gültig"
+
+msgid "Enter a 16-character microchip ID using numbers 0–9 and letters A–F."
+msgstr ""
+"Gib eine 16-stellige Mikrochip-ID aus den Ziffern 0–9 und den Buchstaben A–F "
+"ein."
+
+msgid "Save all changes"
+msgstr "Alle Änderungen speichern"
+
+msgid "No cats yet. Add one below."
+msgstr "Noch keine Katzen in der Datenbank. Füge unten eine hinzu."
+
+#, python-brace-format
+msgid "Changes for {} saved."
+msgstr "Änderungen für {} gespeichert."
+
+#, python-brace-format
+msgid "Changes for this cat could not be saved: {} Try again."
+msgstr ""
+"Die Änderungen für diese Katze konnten nicht gespeichert werden: {} Versuche "
+"es erneut."
+
+msgid "No changes to save."
+msgstr "Keine Änderungen zu speichern."
+
+msgid ""
+"Entry and exit switches apply only when the matching flap setting is `Set "
+"rules for each cat`."
+msgstr ""
+"Die Schalter für Eingang und Ausgang gelten nur, wenn die entsprechende "
+"Klappeneinstellung `Regeln für jede Katze festlegen` lautet."
+
+msgid "Add new cat"
+msgstr "Neue Katze hinzufügen"
+
+msgid ""
+"To find the microchip ID, set entry to `All cats` and let your cat pass "
+"through the Kittyflap. The ID will appear with the picture."
+msgstr ""
+"Um die Mikrochip-ID zu finden, stelle den Eingang auf `Alle Katzen` und "
+"lasse deine Katze durch die Kittyflap gehen. Die ID erscheint beim Bild."
+
+msgid "Upload picture"
+msgstr "Bild hochladen"
+
+msgid "Add cat"
+msgstr "Katze hinzufügen"
+
+#, python-brace-format
+msgid "{} added."
+msgstr "{} hinzugefügt."
+
+#, python-brace-format
+msgid "This cat could not be added: {} Check the details and try again."
+msgstr ""
+"Diese Katze konnte nicht hinzugefügt werden: {} Prüfe die Angaben und "
+"versuche es erneut."
+
+#, python-brace-format
+msgid "Delete {}?"
+msgstr "{} löschen?"
+
+msgid "Delete cat"
+msgstr "Katze löschen"
+
+msgid "Delete"
+msgstr "Löschen"
+
+#, python-brace-format
+msgid "{} deleted."
+msgstr "{} gelöscht."
+
+#, python-brace-format
+msgid "{} could not be deleted: {} Try again."
+msgstr "{} konnte nicht gelöscht werden: {} Versuche es erneut."
+
+msgid "Show decision logic"
+msgstr "Entscheidungslogik anzeigen"
+
+msgid "Hide decision logic"
+msgstr "Entscheidungslogik ausblenden"
+
+msgid "The steps follow the option selected above."
+msgstr "Die Schritte folgen der oben gewählten Option."
+
+msgid "The remote mode guide could not be loaded."
+msgstr "Die Remote-Modus-Dokumentation konnte nicht geladen werden."
+
+msgid "Additionally require the outside PIR for camera-based entry"
+msgstr "Äußeren PIR zusätzlich bei kamera-basiertem Eingang verlangen"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Choose the language, time zone, and display options for Kittyhack."
+msgstr "Grundlegende Sprache, Zeitzone und Anzeigeoptionen für Kittyhack."
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Timezone"
+msgstr "Zeitzone"
+
+msgid "See"
+msgstr "Siehe"
+
+msgid "for valid timezone strings"
+msgstr "für gültige Zeitzonen Strings"
+
+msgid "Date format"
+msgstr "Datumsformat"
+
+msgid "Valid placeholders: `yyyy`, `mm`, `dd`"
+msgstr "Gültige Platzhalter: `yyyy`, `mm`, `dd`"
+
+msgid "Example:"
+msgstr "Beispiel:"
+
+msgid "for"
+msgstr "für"
+
+msgid "Check for updates automatically"
+msgstr "Automatisch nach Updates suchen"
+
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+msgid "Kittyhack will regularly check whether a new version is available."
+msgstr "Kittyhack prüft regelmäßig, ob eine neue Version verfügbar ist."
+
+msgid ""
+"Automatic update checks are turned off. Use this button to look for a new "
+"version."
+msgstr ""
+"Die automatische Update-Suche ist ausgeschaltet. Mit dieser Schaltfläche "
+"suchst du selbst nach einer neuen Version."
+
+msgid "Update source"
+msgstr "Update-Quelle"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Beta"
+msgstr "Beta"
+
+msgid "Custom"
+msgstr "Benutzerdefiniert"
+
+msgid "Custom update source"
+msgstr "Benutzerdefinierte Update-Quelle"
+
+msgid "For example: owner/repo@branch or owner:branch"
+msgstr "z. B. owner/repo@branch oder owner:branch"
+
+msgid ""
+"Beta builds may be unstable. Back up your database before switching between "
+"**Standard** and **Beta**. Switching from beta back to the latest release "
+"may work, but it is not recommended."
+msgstr ""
+"**Warnung:** Beta-Builds können instabil sein. Erstelle eine Sicherung der "
+"Datenbank, bevor du zwischen **Standard** und **Beta** wechselst. Ein "
+"Wechsel von Beta zurück zum aktuellen Release kann funktionieren, wird aber "
+"nicht empfohlen."
+
+msgid "**Standard** uses the officially released versions."
+msgstr "**Standard** verwendet die offiziell freigegebenen Releases."
+
+msgid ""
+"Accepted custom formats:\n"
+"\n"
+"- `owner/repo` — latest stable release tag from that fork\n"
+"- `owner/repo@branch-or-tag` — track the specified ref\n"
+"- `owner:branch` — GitHub PR head-ref shorthand; you can copy it straight "
+"from a pull request header, the repo name defaults to `kittyhack`"
+msgstr ""
+"Zulässige Formate:\n"
+"\n"
+"- `owner/repo` — neuester stabiler Release-Tag des angegebenen Forks\n"
+"- `owner/repo@branch-oder-tag` — HEAD des angegebenen Refs verfolgen\n"
+"- `owner:branch` — GitHub-PR-Kurzform; direkt aus dem Kopf einer Pull-"
+"Request-Seite kopierbar, der Repo-Name ist implizit `kittyhack`"
+
+msgid "WLAN settings are not available in remote mode."
+msgstr "WLAN-Einstellungen sind im Remote-Modus nicht verfügbar."
+
+msgid "WLAN transmit power (dBm)"
+msgstr "WLAN Sendeleistung (in dBm)"
+
+msgid ""
+"Keep the transmit power as low as possible to avoid interference with the "
+"motion sensors. Increase it only if the WLAN connection is unreliable."
+msgstr ""
+"Halte die Sendeleistung so niedrig wie möglich, um Störungen der "
+"Bewegungssensoren zu vermeiden. Erhöhe sie nur, wenn die WLAN-Verbindung "
+"unzuverlässig ist."
+
+#, python-brace-format
+msgid "Default value: {}"
+msgstr "Standardwert: {}"
+
+msgid "Show silenced notifications again"
+msgstr "Stummgeschaltete Benachrichtigungen wieder anzeigen"
+
+msgid ""
+"Some warnings can be hidden with **Do not notify again**. This restores all "
+"of them."
+msgstr ""
+"Einige Warnungen können mit **Nicht mehr benachrichtigen** ausgeblendet "
+"werden. Damit werden alle wieder angezeigt."
+
+#, python-brace-format
+msgid "Currently silenced: {n}"
+msgstr "Aktuell unterdrückt: {n}"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Choose and configure the camera Kittyhack uses."
+msgstr "Wähle und konfiguriere die Kamera, die Kittyhack verwendet."
+
+msgid "Camera source"
+msgstr "Kameraquelle"
+
+msgid "Kittyflap camera"
+msgstr "Kittyflap"
+
+msgid "External IP camera"
+msgstr "Externe IP-Kamera"
+
+msgid "Show IP camera tips"
+msgstr "Tipps zur Verwendung von IP-Kameras anzeigen"
+
+msgid ""
+"You can use an **external IP camera** instead of the Kittyflap camera for a "
+"better viewing angle or clearer night vision.\n"
+"\n"
+"- The Kittyflap and IP camera both need a stable network connection. "
+"Ethernet is recommended for the camera.\n"
+"- Use a **static IP** for the camera.\n"
+"- Ensure a compatible stream (RTSP / HTTP MJPEG / RTMP / UDP / TCP).\n"
+"- A maximum of 1280x720 at 15 FPS is recommended. Higher settings may reduce "
+"performance.\n"
+"- Set the resolution in the camera settings or use another stream URL.\n"
+"\n"
+"If the stream is interrupted, check the WLAN signal and network settings."
+msgstr ""
+"Du kannst statt der Kittyflap-Kamera eine **externe IP-Kamera** verwenden, "
+"um einen besseren Blickwinkel oder eine klarere Nachtsicht zu erhalten.\n"
+"\n"
+"- Die Kittyflap und die IP-Kamera benötigen eine stabile Netzwerkverbindung. "
+"Für die Kamera wird Ethernet empfohlen.\n"
+"- Verwende eine **statische IP-Adresse** für die Kamera.\n"
+"- Stelle einen kompatiblen Stream bereit (RTSP / HTTP MJPEG / RTMP / UDP / "
+"TCP).\n"
+"- Empfohlen werden höchstens 1280x720 bei 15 FPS. Höhere Einstellungen "
+"können die Leistung beeinträchtigen.\n"
+"- Lege die Auflösung in den Kameraeinstellungen fest oder verwende eine "
+"andere Stream-URL.\n"
+"\n"
+"Prüfe bei Unterbrechungen des Streams das WLAN-Signal und die "
+"Netzwerkeinstellungen."
+
+msgid "External IP camera URL"
+msgstr "URL der externen IP Kamera"
+
+msgid "e.g. rtsp://user:pass@192.168.1.100:554/stream"
+msgstr "z.B. rtsp://user:pass@192.168.1.100:554/stream"
+
+msgid "Show stream URL examples"
+msgstr "Beispiele für Stream-URLs anzeigen"
+
+msgid "**Examples of supported stream URLs:**"
+msgstr "**Beispiele für unterstützte Stream-URLs:**"
+
+msgid "Advanced IP camera settings"
+msgstr "Erweiterte IP-Kameraeinstellungen"
+
+msgid "Reduce IP camera resolution"
+msgstr "Auflösung der IP-Kamera reduzieren"
+
+msgid ""
+"Kittyhack can reduce the IP camera resolution before processing each picture."
+msgstr ""
+"Kittyhack kann die Auflösung der IP-Kamera vor der Verarbeitung jedes Bildes "
+"reduzieren."
+
+msgid ""
+"This may lower CPU use and process high-resolution streams more smoothly."
+msgstr ""
+"Dies kann die CPU-Auslastung reduzieren und die Inferenz-FPS für "
+"hochauflösende Streams verbessern."
+
+msgid "Target resolution for IP camera stream"
+msgstr "Zielauflösung für den IP-Kamera-Stream"
+
+msgid ""
+"For a good balance of speed and image quality, choose `640x360` or "
+"`1280x720`."
+msgstr ""
+"Wähle `640x360` oder `1280x720` für ein gutes Verhältnis zwischen "
+"Geschwindigkeit und Bildqualität."
+
+msgid "IP camera frame rate limit"
+msgstr "Bildratenlimit der IP-Kamera"
+
+msgid "Unlimited"
+msgstr "Unbegrenzt"
+
+msgid ""
+"The default is `10 FPS`. Choose `Unlimited` to remove the limit; this may "
+"increase CPU use."
+msgstr ""
+"Standard ist `10 FPS`. Setze auf `Unbegrenzt`, um die FPS-Begrenzung beim "
+"Herunterskalieren zu deaktivieren (kann zu höherer CPU-Auslastung führen)."
+
+msgid "IP camera hardware decode"
+msgstr "Hardware-Decodierung für IP-Kamera"
+
+msgid "Auto (detect GPU)"
+msgstr "Automatisch (GPU erkennen)"
+
+msgid "Software only"
+msgstr "Nur Software"
+
+msgid "NVIDIA CUDA"
+msgstr "NVIDIA CUDA"
+
+msgid "VAAPI (Intel/AMD)"
+msgstr "VAAPI (Intel/AMD)"
+
+msgid "Intel Quick Sync"
+msgstr "Intel Quick Sync"
+
+msgid ""
+"Hardware decode offloads H.264/H.265 decoding from the CPU when using the "
+"downscale pipeline. Requires FFmpeg with the matching hardware support. "
+"Falls back to software decode automatically."
+msgstr ""
+"Hardware-Decodierung entlastet die CPU bei H.264/H.265-Streams, wenn die "
+"Herunterskalierungs-Pipeline aktiv ist. Erfordert FFmpeg mit passender "
+"Hardware-Unterstützung. Fällt bei Problemen automatisch auf Software-"
+"Decodierung zurück."
+
+msgid "Flap"
+msgstr "Klappe"
+
+msgid "Choose when the Kittyflap unlocks and how it responds to cats and prey."
+msgstr ""
+"Lege fest, wann die Kittyflap entriegelt und wie sie auf Katzen und Beute "
+"reagiert."
+
+msgid "Minimum detection threshold"
+msgstr "Minimale Erkennungsschwelle"
+
+msgid "Explain the minimum detection threshold"
+msgstr "Minimale Erkennungsschwelle erklären"
+
+#, python-brace-format
+msgid ""
+"Used to decide if an outside motion event is logged. At least one picture "
+"must exceed this probability or the event is discarded.\n"
+"*(Default value: {})*"
+msgstr ""
+"Wird verwendet, um zu entscheiden, ob ein Bewegungsereignis auf der "
+"Außenseite protokolliert werden soll oder nicht. Mindestens ein Bild muss "
+"diese Wahrscheinlichkeit überschreiten, sonst wird das Ereignis verworfen.\n"
+"*(Standardwert: {})*"
+
+msgid "Threshold for prey detection"
+msgstr "Schwellwert für die Beuteerkennung"
+
+msgid "Explain the prey detection threshold"
+msgstr "Schwellwert für die Beuteerkennung erklären"
+
+#, python-brace-format
+msgid ""
+"Kittyhack uses this value to decide whether a picture contains prey. If the "
+"detected probability is above this threshold, the flap stays locked.\n"
+"*(Default value: {})*\n"
+"\n"
+"The minimum follows the **Minimum detection threshold**."
+msgstr ""
+"Anhand dieses Werts entscheidet Kittyhack, ob ein Bild Beute enthält. Liegt "
+"die erkannte Wahrscheinlichkeit über diesem Schwellwert, bleibt die Klappe "
+"verriegelt.\n"
+"*(Standardwert: {})*\n"
+"\n"
+"Der Mindestwert richtet sich nach der Einstellung **Minimale "
+"Erkennungsschwelle**."
+
+msgid "Threshold for cat detection"
+msgstr "Schwellwert für die Katzenerkennung"
+
+msgid "Explain the cat detection threshold"
+msgstr "Schwellwert für die Katzenerkennung erklären"
+
+msgid ""
+"Kittyhack uses this value to decide whether a picture contains your cat."
+msgstr ""
+"Kittyhack entscheidet basierend auf diesem Wert, ob ein Bild deine Katze "
+"enthält."
+
+msgid ""
+"When the detected probability is above this threshold and **Use camera for "
+"cat detection** is enabled, the flap unlocks."
+msgstr ""
+"Wenn die erkannte Wahrscheinlichkeit deiner Katze in einem Bild diesen "
+"Schwellwert überschreitet und **Kamera für die Katzenerkennung verwenden** "
+"aktiviert ist, wird die Klappe entriegelt."
+
+msgid "The minimum follows the **Minimum detection threshold** above."
+msgstr ""
+"Der Mindestwert richtet sich nach der obigen Einstellung **Minimale "
+"Erkennungsschwelle**."
+
+msgid "Wait before deciding to unlock (seconds)"
+msgstr "Wartezeit vor der Entscheidung zum Entriegeln (Sekunden)"
+
+msgid "Explain the unlock delay"
+msgstr "Verzögerung vor dem Entriegeln erklären"
+
+msgid ""
+"After motion is detected outside, Kittyhack waits this long before it may "
+"unlock."
+msgstr ""
+"Nachdem außen eine Bewegung erkannt wurde, wartet Kittyhack so lange, bevor "
+"die Klappe entriegelt werden darf."
+
+msgid "The flap unlocks only if no prey is detected during this time."
+msgstr ""
+"Die Freigabe ist nur möglich, wenn während dieses anfänglichen "
+"Analysefensters keine Beute erkannt wurde."
+
+msgid ""
+"After unlocking, the flap locks again if a later picture reaches the prey "
+"detection threshold."
+msgstr ""
+"Nach dem Entriegeln wird die Klappe wieder verriegelt, wenn ein späteres "
+"Bild den Schwellwert für die Beuteerkennung erreicht."
+
+msgid "Keep locked after detecting prey (seconds)"
+msgstr "Nach erkannter Beute verriegelt lassen (Sekunden)"
+
+msgid "Explain the lock duration"
+msgstr "Verriegelungsdauer erklären"
+
+msgid "The flap stays locked for this long after Kittyhack detects prey."
+msgstr ""
+"Die Klappe bleibt nach einer Beuteerkennung für diese Zeit geschlossen."
+
+msgid "Detect prey"
+msgstr "Beute erkennen"
+
+msgid "Explain prey detection"
+msgstr "Beuteerkennung erklären"
+
+msgid ""
+"When prey detection is enabled and a picture exceeds the prey detection "
+"threshold, the flap stays locked.\n"
+"\n"
+"This setting applies to all cats. You can also choose it for each cat under "
+"**Cats**."
+msgstr ""
+"Wenn die Beuteerkennung aktiviert ist und ein Bild den Schwellwert für die "
+"Beuteerkennung überschreitet, bleibt die Klappe verriegelt.\n"
+"\n"
+"Diese Einstellung gilt für alle Katzen. Unter **Katzen** kannst du sie auch "
+"für jede Katze einzeln festlegen."
+
+msgid "Detection model"
+msgstr "Erkennungsmodell"
+
+msgid "Show model details"
+msgstr "Modelldetails anzeigen"
+
+msgid "Original Kittyflap model v1:"
+msgstr "Original Kittyflap Modell v1:"
+
+msgid ""
+"Always tries to detect objects `Mouse` and `No Mouse`, even if there is no "
+"such object in the picture."
+msgstr ""
+"Versucht immer, die Objekte `Maus` und `Keine Maus` zu erkennen, auch wenn "
+"kein solches Objekt im Bild ist."
+
+msgid "Original Kittyflap model v2:"
+msgstr "Original Kittyflap Modell v2:"
+
+msgid ""
+"Only tries to detect objects `Mouse` and `No Mouse` if there is a cat in the "
+"picture."
+msgstr ""
+"Versucht nur, Objekte `Maus` und `Keine Maus` zu erkennen, wenn eine Katze "
+"im Bild erkannt wird."
+
+msgid "Custom models:"
+msgstr "Benutzerdefinierte Modelle:"
+
+msgid ""
+"These are your own trained models, which you have created in the **AI "
+"Training** section."
+msgstr ""
+"Dies sind deine eigenen trainierten Modelle, die du im Abschnitt **KI "
+"Training** erstellt hast."
+
+msgid "Restart the Kittyflap after changing the model."
+msgstr "Starte die Kittyflap nach einem Modellwechsel neu."
+
+msgid ""
+"The original models (v1 and v2) are strongly discouraged: they are extremely "
+"inaccurate, and not all Kittyhack features work with them. A model you train "
+"yourself is much more accurate."
+msgstr ""
+"Von den originalen Modellen (v1 und v2) wird stark abgeraten: Sie arbeiten "
+"extrem ungenau, und nicht alle Funktionen von Kittyhack sind damit nutzbar. "
+"Ein selbst trainiertes Modell ist deutlich genauer."
+
+msgid "Use camera for cat detection"
+msgstr "Kamera für die Katzenerkennung verwenden"
+
+msgid "Explain camera cat detection"
+msgstr "Erklärung für die Kamera-Katzenerkennung"
+
+msgid "The camera can identify your cat alongside the RFID reader."
+msgstr "Die Kamera kann deine Katze zusätzlich zum RFID-Leser identifizieren."
+
+msgid "Set the threshold with **Threshold for cat detection**."
+msgstr "Lege den Schwellwert mit **Schwellwert für die Katzenerkennung** fest."
+
+msgid "When Kittyhack identifies your cat, it unlocks the flap for entry."
+msgstr ""
+"Wenn Kittyhack deine Katze identifiziert, entriegelt es die Klappe für den "
+"Eingang."
+
+msgid ""
+"This feature needs a custom model trained for your cats. It does not work "
+"with the original Kittyflap models."
+msgstr ""
+"**HINWEIS:** Diese Funktion erfordert ein benutzerdefiniertes trainiertes "
+"Modell für deine Katze(n). Sie funktioniert nicht mit den Standard-Kittyflap-"
+"Modellen."
+
+msgid "Reliable identification needs a good model and enough light."
+msgstr ""
+"Eine zuverlässige Identifizierung benötigt ein gutes Modell und ausreichend "
+"Licht."
+
+msgid ""
+"Otherwise, Kittyhack may miss your cat or identify a similar-looking cat as "
+"yours."
+msgstr ""
+"Andernfalls erkennt Kittyhack deine Katze möglicherweise nicht oder "
+"verwechselt eine ähnlich aussehende Katze mit deiner."
+
+msgid "Use camera for motion detection"
+msgstr "Kamera für die Bewegungserkennung verwenden"
+
+msgid "Explain camera motion detection"
+msgstr "Erklärung für die Kamera-Bewegungserkennung"
+
+msgid "Kittyhack can use the camera instead of the outside motion sensor."
+msgstr ""
+"Kittyhack kann statt des äußeren Bewegungssensors die Kamera verwenden."
+
+msgid "**How it works:**"
+msgstr "**So funktioniert es:**"
+
+msgid ""
+"- Normally, Kittyhack waits for the outside motion sensor before checking "
+"camera pictures."
+msgstr ""
+"- Normalerweise wartet Kittyhack auf einen Auslöser vom äußeren PIR-Sensor, "
+"bevor die Kameraanalyse gestartet wird."
+
+msgid "- When enabled, Kittyhack continuously checks camera pictures instead."
+msgstr ""
+"- Wenn diese Option aktiviert ist, prüft Kittyhack stattdessen fortlaufend "
+"die Kamerabilder."
+
+msgid "- A cat in the camera picture is treated like motion outside."
+msgstr ""
+"- Wenn eine Katze im Kamerabild erkannt wird, wird dies als äquivalent zu "
+"einer Bewegungserkennung außen behandelt"
+
+msgid ""
+"This can help when moving trees or people often trigger the outside motion "
+"sensor."
+msgstr ""
+"Das kann helfen, wenn bewegte Bäume oder Personen den äußeren "
+"Bewegungssensor häufig auslösen."
+
+msgid "Reliable detection needs a good model and enough light."
+msgstr ""
+"Eine zuverlässige Erkennung benötigt ein gutes Modell und ausreichend Licht."
+
+msgid "Otherwise, Kittyhack may trigger unexpectedly or miss your cat."
+msgstr ""
+"Andernfalls reagiert Kittyhack möglicherweise unerwartet oder erkennt deine "
+"Katze nicht."
+
+msgid ""
+"To protect the lock magnets, camera detection alone keeps the inside "
+"unlocked for no more than 60 seconds unless a cat passes through."
+msgstr ""
+"Zum Schutz der Verriegelungsmagnete hält eine reine Kameraerkennung die "
+"Innenseite nicht länger als 60 Sekunden offen, wenn keine Katze durchgeht."
+
+msgid ""
+"A detected RFID chip or a new outside motion trigger can unlock the inside "
+"again. If it stays unlocked for another 60 seconds, Kittyhack pauses camera "
+"unlocking for 60 seconds (RFID and manual unlock still work during the "
+"cooldown)."
+msgstr ""
+"Ein erkannter RFID-Chip oder ein neuer Auslöser des äußeren PIR kann die "
+"Innenseite erneut öffnen. Bleibt die Verriegelung dann erneut 60 Sekunden "
+"offen, gilt eine 60-Sekunden-Sperrzeit (RFID und manuelles Öffnen "
+"funktionieren während der Sperrzeit weiter)."
+
+msgid "Explain outside motion confirmation"
+msgstr "Bestätigung durch äußere Bewegung erklären"
+
+msgid ""
+"When enabled, Kittyhack unlocks the inside for camera entry only while the "
+"outside motion sensor is active."
+msgstr ""
+"Wenn diese Option aktiviert ist, entriegelt Kittyhack innen für einen "
+"kamerabasierten Eingang nur, solange der äußere Bewegungssensor aktiv ist."
+
+msgid ""
+"Use this if the camera sometimes detects a cat when none is at the flap, for "
+"example because of sun glare."
+msgstr ""
+"Verwende dies, wenn die Kamera manchmal eine Katze erkennt, obwohl keine an "
+"der Klappe ist (z. B. durch Sonnenblendung)."
+
+msgid ""
+"Leave this off if the camera alone should be enough to unlock the inside."
+msgstr ""
+"Lass dies deaktiviert, wenn die Kamera allein ausreichen soll, um die "
+"Innenseite zu entriegeln."
+
+msgid ""
+"Kittyhack always asks for a new confirmation after the inside has been "
+"unlocked for 60 seconds without a cat passing through. If this happens twice "
+"in a row, camera unlocking pauses for 60 seconds."
+msgstr ""
+"**HINWEIS:** Unabhängig von dieser Einstellung verlangt Kittyhack nach 60 "
+"Sekunden offener Innenseite ohne Durchgang immer eine neue Bestätigung und "
+"wendet eine 60-Sekunden-Sperrzeit an, wenn das zweimal hintereinander "
+"passiert."
+
+msgid ""
+"This switch is available only when camera cat detection or camera motion "
+"detection is turned on."
+msgstr ""
+"Dieser Schalter ist nur verfügbar, wenn die Kamera für die Katzenerkennung "
+"oder die Bewegungserkennung eingeschaltet ist."
+
+msgid "Unlock inside for"
+msgstr "Innen entriegeln für"
+
+msgid "All cats (unlock for any detected motion)"
+msgstr "Alle Katzen (bei jeder erkannten Bewegung entriegeln)"
+
+msgid "All cats with an RFID chip"
+msgstr "Alle Katzen mit RFID-Chip"
+
+msgid "Only registered cats"
+msgstr "Nur registrierte Katzen"
+
+msgid "No cats"
+msgstr "Keine Katzen"
+
+msgid "Individual configuration per cat"
+msgstr "Individuelle Einstellungen pro Katze"
+
+msgid "Explain entry options"
+msgstr "Eingangsoptionen erklären"
+
+msgid "- **All cats:** Any detected motion outside unlocks the flap."
+msgstr ""
+"- **Alle Katzen:** *Jede* erkannte Bewegung auf der Außenseite wird die "
+"Klappe öffnen."
+
+msgid ""
+"- **All cats with an RFID chip:** Any detected RFID chip unlocks the flap."
+msgstr ""
+"- **Alle Katzen mit RFID Chip:** Jede erfolgreiche RFID-Erkennung wird die "
+"Klappe öffnen."
+
+msgid ""
+"- **Only registered cats:** Only cats registered in Kittyhack unlock the "
+"flap, by RFID or camera identification when enabled."
+msgstr ""
+"- **Nur registrierte Katzen:** Nur die Katzen, die in der Datenbank "
+"registriert sind, werden die Klappe öffnen können (entweder per RFID oder "
+"per Kameraerkennung, wenn aktiviert)."
+
+msgid ""
+"- **Individual settings per cat:** Choose which cats may enter under "
+"**Cats**."
+msgstr ""
+"- **Individuelle Einstellungen pro Katze:** Lege unter **Katzen** fest, "
+"welche Katzen hereinkommen dürfen."
+
+msgid "- **No cats:** The inside stays locked."
+msgstr "- **Keine Katzen:** Innen bleibt verriegelt."
+
+msgid "Outside"
+msgstr "Außen"
+
+msgid "Do not allow exit"
+msgstr "Ausgang nicht erlauben"
+
+msgid "Explain exit options"
+msgstr "Ausgangsoptionen erklären"
+
+msgid ""
+"- **Allow exit:** Cats may leave at any time unless you set time ranges "
+"below."
+msgstr ""
+"- **Ausgang erlauben:** Katzen dürfen jederzeit nach außen, sofern du unten "
+"keine Zeiträume festlegst."
+
+msgid "- **Do not allow exit:** The outside stays locked."
+msgstr ""
+"- **Ausgang nicht erlauben:** Die Ausgangsrichtung ist immer geschlossen."
+
+msgid ""
+"- **Individual settings per cat:** Choose which cats may leave under "
+"**Cats**. The time ranges below also apply."
+msgstr ""
+"- **Individuelle Einstellungen pro Katze:** Lege unter **Katzen** fest, "
+"welche Katzen nach außen gehen dürfen. Die Zeiträume unten gelten ebenfalls."
+
+msgid ""
+"To use this option, register every cat with an **RFID chip**. Cats without "
+"RFID cannot leave."
+msgstr ""
+"Registriere für diese Option jede Katze mit einem **RFID-Chip**. Katzen ohne "
+"RFID können nicht nach außen."
+
+msgid "Show exit time rules"
+msgstr "Regeln für Ausgangszeitbereiche anzeigen"
+
+msgid "You can set up to three time ranges when your cats may leave."
+msgstr ""
+"Du kannst bis zu 3 Zeitbereiche angeben, in denen deine Katzen nach außen "
+"gehen dürfen."
+
+msgid "Rules:"
+msgstr "Regeln:"
+
+msgid "The time ranges are global and apply to all cats."
+msgstr "Die Zeitbereiche sind global und gelten für alle Katzen."
+
+msgid ""
+"If no range is enabled, cats may exit at any time (subject to other "
+"settings)."
+msgstr ""
+"Wenn kein Bereich aktiviert ist, können Katzen jederzeit nach außen gehen "
+"(vorbehaltlich anderer Einstellungen)."
+
+msgid ""
+"If any range is enabled, cats may exit only during the configured time "
+"windows."
+msgstr ""
+"Wenn ein Bereich aktiviert ist, können Katzen nur während der konfigurierten "
+"Zeitfenster nach außen gehen."
+
+msgid ""
+"Outside these windows, no cat may exit, even if the per‑cat setting under "
+"'Cats' allows exit."
+msgstr ""
+"Außerhalb dieser Zeitfenster darf keine Katze nach außen gehen, auch wenn "
+"die Einstellung für diese Katze unter 'Katzen' den Ausgang erlaubt."
+
+msgid "See the decision steps above for details."
+msgstr "Die Schritte oben zeigen die Einzelheiten."
+
+msgid "Enter times in 24-hour format, such as 13:00."
+msgstr "Gib die Zeiten im 24-Stunden-Format HH:MM ein (z.B. 13:00)."
+
+msgid ""
+"Example: If ranges are 10:00–18:00 and it is 20:00, no cat may exit, even if "
+"that cat is allowed under 'Cats'."
+msgstr ""
+"Beispiel: Wenn ein Zeitraum von 10:00–18:00 eingestellt ist und es 20:00 Uhr "
+"ist, darf keine Katze nach außen gehen, auch wenn der Ausgang für diese "
+"Katze unter 'Katzen' erlaubt ist."
+
+msgid "Time range 1"
+msgstr "Zeitbereich 1"
+
+msgid "From"
+msgstr "Von"
+
+msgid "To"
+msgstr "Bis"
+
+msgid "Time range 2"
+msgstr "Zeitbereich 2"
+
+msgid "Time range 3"
+msgstr "Zeitbereich 3"
+
+msgid "Inside motion sensor delay (seconds)"
+msgstr "Verzögerung des inneren Bewegungssensors (Sekunden)"
+
+msgid "Explain the inside motion sensor delay"
+msgstr "Verzögerung des inneren Bewegungssensors erklären"
+
+msgid ""
+"A lower value reacts faster but may trigger by mistake more often. A higher "
+"value reacts more slowly but is less likely to trigger by mistake."
+msgstr ""
+"Ein niedrigerer Wert reagiert schneller, kann aber häufiger versehentlich "
+"auslösen. Ein höherer Wert reagiert langsamer, löst dafür seltener "
+"versehentlich aus."
+
+msgid "The default works well for most homes."
+msgstr ""
+"Die Standardeinstellung sollte für die meisten Fälle ein guter Wert sein."
+
+msgid "Lock immediately after passage"
+msgstr "Sofortige Verriegelung nach Durchgang"
+
+msgid "Explain immediate locking"
+msgstr "Sofortiges Verriegeln erklären"
+
+msgid ""
+"The flap locks and finishes the event as soon as motion is detected on the "
+"other side, showing that the cat has passed through."
+msgstr ""
+"Wenn aktiviert, wird die Klappe wieder verriegelt und das Bewegungsereignis "
+"abgeschlossen, sobald auf der gegenüberliegenden Seite der Klappe eine "
+"Bewegung erkannt wird (Katze hat die Klappe passiert)."
+
+msgid ""
+"This can help with fast cats and makes it harder for several cats to use the "
+"flap one after another."
+msgstr ""
+"Das kann bei schnellen Katzen helfen und erschwert es mehreren Katzen, die "
+"Klappe direkt nacheinander zu benutzen."
+
+msgid ""
+"Leave this off if your cat is cautious or needs several attempts. The flap "
+"could otherwise lock while your cat is still trying to pass."
+msgstr ""
+"Wenn deine Katze schüchtern ist oder mehrere Versuche benötigt, um die "
+"Klappe zu passieren, solltest du dieses Feature nicht aktivieren. "
+"Andernfalls könnte die Klappe versehentlich verriegelt werden, während deine "
+"Katze noch versucht, sie zu passieren."
+
+msgid "Live view"
+msgstr "Live-Ansicht"
+
+msgid "Choose how often the live camera picture refreshes."
+msgstr "Lege fest, wie oft das Live-Kamerabild aktualisiert wird."
+
+msgid "Live view refresh interval"
+msgstr "Aktualisierungsintervall der Live-Ansicht"
+
+msgid "Refresh the live view every"
+msgstr "Live-Ansicht aktualisieren alle"
+
+msgid ""
+"Frequent updates may slow Kittyhack, especially when several people are "
+"connected. Intervals below one second need a fast, stable WLAN connection."
+msgstr ""
+"HINWEIS: Eine hohe Aktualisierungsrate kann die Leistung reduzieren, "
+"insbesondere wenn mehrere Benutzer gleichzeitig verbunden sind. Werte unter "
+"1s erfordern eine schnelle und stabile WLAN-Verbindung."
+
+msgid "This changes only the live view and does not affect detection."
+msgstr ""
+"Diese Einstellung betrifft nur die Ansicht in der WebUI und hat keinen "
+"Einfluss auf den Erkennungsprozess und die Auswertung der Bilder."
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Choose how many pictures Kittyhack keeps and shows for each event."
+msgstr ""
+"Lege fest, wie viele Bilder Kittyhack je Ereignis speichert und anzeigt."
+
+msgid "Maximum pictures to keep"
+msgstr "Maximale Anzahl gespeicherter Bilder"
+
+msgid "When the limit is reached, Kittyhack deletes the oldest pictures."
+msgstr "Wenn das Limit erreicht ist, löscht Kittyhack die ältesten Bilder."
+
+msgid "The suitable limit depends on the Kittyflap storage size."
+msgstr "Das passende Limit hängt von der Speichergröße der Kittyflap ab."
+
+msgid ""
+"As a guide, 1,000 pictures use about 200 MB. Check the available space under "
+"**Info**."
+msgstr ""
+"Als Richtwert benötigen 1.000 Bilder etwa 200 MB. Prüfe den verfügbaren "
+"Speicher unter **Info**."
+
+msgid "Maximum pictures per event with RFID"
+msgstr "Maximale Anzahl an Bildern pro Ereignis mit RFID"
+
+msgid ""
+"Maximum number of pictures kept for an event when an RFID chip is detected."
+msgstr ""
+"Maximale Anzahl an Bildern, die für ein Bewegungsereignis in der Datenbank "
+"gespeichert werden, wenn eine Katze mit einem RFID-Chip erkannt wird."
+
+msgid ""
+"Prey detection still checks every picture in the event. This setting only "
+"limits how many pictures are kept."
+msgstr ""
+"Die Beuteerkennung prüft weiterhin jedes Bild des Ereignisses. Diese "
+"Einstellung begrenzt nur die Anzahl der gespeicherten Bilder."
+
+msgid ""
+"Set this to 0 to keep no event. Keeping many pictures may slow Kittyhack."
+msgstr ""
+"Setze den Wert auf 0, um keine Ereignisse zu speichern. Viele gespeicherte "
+"Bilder können Kittyhack verlangsamen."
+
+msgid "Maximum pictures per event without RFID"
+msgstr "Maximale Anzahl an Bildern pro Ereignis ohne RFID"
+
+msgid ""
+"Maximum number of pictures kept for an event when no RFID chip is detected."
+msgstr ""
+"Maximale Anzahl an Bildern, die für ein Bewegungsereignis in der Datenbank "
+"gespeichert werden, wenn kein RFID-Chip erkannt wird."
+
+msgid "Home Assistant"
+msgstr "Home Assistant"
+
+msgid "Connect Kittyhack to Home Assistant with MQTT."
+msgstr "Verbinde Kittyhack über MQTT mit Home Assistant."
+
+msgid "Enable MQTT"
+msgstr "MQTT aktivieren"
+
+msgid "MQTT broker address"
+msgstr "MQTT Broker Adresse"
+
+msgid "e.g. 192.168.1.10"
+msgstr "z.B. 192.168.1.10"
+
+msgid "MQTT broker port"
+msgstr "MQTT Broker Port"
+
+msgid "MQTT username"
+msgstr "MQTT Benutzername"
+
+msgid "MQTT password"
+msgstr "MQTT Passwort"
+
+msgid "Camera update interval"
+msgstr "Kamera Aktualisierungsintervall"
+
+msgid ""
+"The interval in seconds between publishing camera images to the MQTT broker."
+msgstr ""
+"Das Intervall in Sekunden, in dem Kamerabilder an den MQTT Broker übertragen "
+"werden."
+
+msgid "Home Assistant card example"
+msgstr "Beispiel für Home Assistant Dashboard Karte"
+
+msgid "Copy this configuration to add a dashboard card in Home Assistant:"
+msgstr ""
+"Kopiere diese Konfiguration, um eine Dashboard-Karte in Home Assistant zu "
+"erstellen:"
+
+msgid "Home Assistant dashboard card"
+msgstr "Home Assistant Dashboard Karte"
+
+msgid "Kittyhack cat flap"
+msgstr "KittyHack Katzenklappe"
+
+msgid "Last event"
+msgstr "Letztes Ereignis"
+
+msgid "Inside"
+msgstr "Innen"
+
+msgid "Flap locks"
+msgstr "Klappenverriegelungen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Allow cats to exit"
+msgstr "Ausgang für Katzen erlauben"
+
+msgid "Motion outside"
+msgstr "Bewegung außen"
+
+msgid "Motion inside"
+msgstr "Bewegung innen"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Advanced"
+msgstr "Erweiterte Optionen"
+
+msgid "Configure network identity, logging, and performance."
+msgstr "Konfiguriere Netzwerkidentität, Protokollierung und Leistung."
+
+msgid "Hostname"
+msgstr "Hostname"
+
+msgid ""
+"The hostname identifies your Kittyflap on the network. Choose a unique name "
+"for easier access. Your router must support mDNS or Avahi."
+msgstr ""
+"Der Hostname identifiziert deine Kittyflap im Netzwerk. Wähle einen "
+"eindeutigen Namen, damit du sie leichter erreichst. Dein Router muss mDNS "
+"oder Avahi unterstützen."
+
+msgid "Allowed characters: `a-z`, `A-Z`, `0-9` and `-`."
+msgstr "Erlaubte Zeichen: `a-z`, `A-Z`, `0-9` und `-`."
+
+msgid "Restart the Kittyflap after changing the hostname."
+msgstr "Starte die Kittyflap nach einer Änderung des Hostnamens neu."
+
+msgid "Open the Kittyflap in your browser at:"
+msgstr ""
+"Du kannst auf die Kittyflap über den Hostnamen in deinem Browser zugreifen:"
+
+msgid ""
+"`INFO` is the default log level for everyday use. Use `DEBUG` only while "
+"troubleshooting."
+msgstr ""
+"`INFO` ist die Standard-Protokollstufe für den täglichen Betrieb. Verwende "
+"`DEBUG` nur bei der Fehlersuche."
+
+msgid "Remote inference FPS limit"
+msgstr "FPS-Begrenzung für die Inferenz im Remote-Modus"
+
+msgid ""
+"Limits how often the detection model runs to reduce CPU use in remote mode."
+msgstr ""
+"Begrenzt die Modell-Inferenzschleife, um die CPU-Auslastung im Remote-Modus "
+"zu reduzieren."
+
+msgid "You can change this setting only in remote mode."
+msgstr "Diese Einstellung ist nur im Remote-Modus konfigurierbar."
+
+msgid "Default: 10 FPS"
+msgstr "Standard: 10 FPS"
+
+msgid "Wait for remote after reboot (seconds)"
+msgstr "Wartezeit auf Remote nach Neustart (Sekunden)"
+
+msgid ""
+"After a restart, a previously remote-controlled Kittyflap waits this long "
+"for the remote device before starting Kittyhack locally."
+msgstr ""
+"Wenn die Kittyflap zuvor remote gesteuert wurde, wartet sie nach einem "
+"Neustart so lange auf eine Übernahme der Fernsteuerung, bevor Kittyhack "
+"lokal gestartet wird."
+
+msgid "Restart interrupted IP camera streams"
+msgstr "Unterbrochene IP-Kamerastreams neu starten"
+
+msgid ""
+"Kittyhack restarts the external camera stream when it detects damaged "
+"pictures."
+msgstr ""
+"Kittyhack startet den externen Kamerastream neu, wenn beschädigte Bilder "
+"erkannt werden."
+
+msgid "WLAN monitoring is not available in remote mode."
+msgstr "Der WLAN Watchdog ist im Remote-Modus nicht verfügbar."
+
+msgid "Monitor the WLAN connection"
+msgstr "WLAN-Verbindung überwachen"
+
+msgid ""
+"Kittyhack reconnects the WLAN if the connection fails. If it cannot "
+"reconnect, the Kittyflap restarts."
+msgstr ""
+"Kittyhack verbindet das WLAN bei einem Verbindungsfehler neu. Wenn die "
+"Verbindung nicht wiederhergestellt werden kann, startet die Kittyflap neu."
+
+msgid "Detection device (experimental)"
+msgstr "Erkennungsgerät (experimentell)"
+
+msgid "CPU (default)"
+msgstr "CPU (Standard)"
+
+msgid "NVIDIA GPU (CUDA)"
+msgstr "NVIDIA GPU (CUDA)"
+
+msgid "Intel GPU (OpenVINO)"
+msgstr "Intel GPU (OpenVINO)"
+
+msgid "Show detection device details"
+msgstr "Details zum Erkennungsgerät anzeigen"
+
+msgid "CPU (default):"
+msgstr "CPU (Standard):"
+
+msgid ""
+"Uses the NCNN model format, optimised for ARM/x86 without a dedicated GPU. "
+"Recommended for the Kittyflap hardware."
+msgstr ""
+"Verwendet das NCNN-Modellformat, optimiert für ARM/x86 ohne dedizierte GPU. "
+"Empfohlen für die Kittyflap-Hardware."
+
+msgid "NVIDIA GPU (CUDA):"
+msgstr "NVIDIA GPU (CUDA):"
+
+msgid ""
+"Uses the PyTorch `.pt` model with CUDA. Requires a CUDA-capable NVIDIA GPU "
+"and PyTorch built with CUDA support."
+msgstr ""
+"Verwendet das PyTorch `.pt`-Modell mit CUDA. Erfordert eine CUDA-fähige "
+"NVIDIA-GPU und PyTorch mit CUDA-Unterstützung."
+
+msgid "Intel GPU (OpenVINO):"
+msgstr "Intel GPU (OpenVINO):"
+
+msgid ""
+"Uses an exported OpenVINO model via the `openvino` runtime. Suitable for "
+"Intel Arc and Intel integrated GPUs."
+msgstr ""
+"Verwendet ein exportiertes OpenVINO-Modell über die `openvino`-Laufzeit. "
+"Geeignet für Intel Arc und integrierte Intel-GPUs."
+
+msgid ""
+"GPU inference only works with custom YOLO models, not with the original "
+"Kittyflap TFLite models."
+msgstr ""
+"GPU-Inferenz funktioniert nur mit benutzerdefinierten YOLO-Modellen, nicht "
+"mit den Original-Kittyflap-TFLite-Modellen."
+
+msgid ""
+"This is experimental. It can make detection faster and reduce CPU use, but "
+"unsupported hardware or model formats may be unstable."
+msgstr ""
+"Hinweis: Dies ist eine experimentelle Funktion. Obwohl sie die Inferenz "
+"signifikant beschleunigen und die CPU-Auslastung reduzieren kann, kann sie "
+"auf nicht unterstützter Hardware oder mit inkompatiblen Modellformaten "
+"Instabilität verursachen."
+
+msgid ""
+"Saving a different device installs the packages it needs. NVIDIA CUDA "
+"downloads a large PyTorch build. Intel GPU uses OpenVINO and exports the "
+"model once if that file is not there yet."
+msgstr ""
+"Beim Speichern eines anderen Geräts werden die dafür nötigen Pakete "
+"installiert. NVIDIA CUDA lädt einen großen PyTorch-Build herunter. Die Intel-"
+"GPU nutzt OpenVINO und exportiert das Modell einmalig, falls diese Datei "
+"noch fehlt."
+
+msgid ""
+"The Kittyflap uses the **CPU** for detection. GPU detection is available "
+"only in remote mode."
+msgstr ""
+"Die Kittyflap verwendet die **CPU** für die Erkennung. Die GPU-Erkennung ist "
+"nur im Remote-Modus verfügbar."
+
+msgid "Disable RFID reader"
+msgstr "RFID-Leser deaktivieren"
+
+msgid ""
+"When enabled, the RFID reader stays off after motion is detected. Use this "
+"only to troubleshoot hardware faults or restarts caused by low voltage. "
+"Choose **Unlock inside for: All cats** or use camera cat detection instead."
+msgstr ""
+"Wenn diese Option aktiviert ist, bleibt der RFID-Leser nach erkannter "
+"Bewegung ausgeschaltet. Verwende sie nur zur Fehlersuche bei Hardwarefehlern "
+"oder Neustarts durch Unterspannung. Wähle stattdessen **Innen entriegeln "
+"für: Alle Katzen** oder nutze die kamerabasierte Katzenerkennung."
+
+msgid "Default: Disabled"
+msgstr "Standard: Deaktiviert"
+
+msgid "Remote mode"
+msgstr "Remote-Modus"
+
+msgid "Learn how remote mode works and how to set it up."
+msgstr "Erfahre, wie der Remote-Modus funktioniert und wie du ihn einrichtest."
+
+msgid "Show diagrams"
+msgstr "Diagramme anzeigen"
+
+msgid "Hide diagrams"
+msgstr "Diagramme ausblenden"
+
+msgid "Your settings have unsaved changes. Leave without saving?"
+msgstr ""
+"Du hast ungespeicherte Konfigurationsänderungen. Seite ohne Speichern "
+"verlassen?"
+
+msgid "Silenced notifications were reset. These warnings can appear again."
+msgstr ""
+"Unterdrückte Hinweise wurden zurückgesetzt. Diese Warnungen können wieder "
+"erscheinen."
+
+msgid "There are no silenced notifications."
+msgstr "Es gibt keine unterdrückten Hinweise."
+
+msgid "Exit time ranges: "
+msgstr "Erlaubte Ausgangs-Zeitbereiche: "
+
+msgid "Enter the time in HH:MM format."
+msgstr "Gib die Uhrzeit im Format HH:MM ein."
+
+msgid "Changes were not saved."
+msgstr "Änderungen wurden nicht gespeichert."
+
+msgid "Time must be between 00:00 and 23:59."
+msgstr "Die Zeit muss zwischen 00:00 und 23:59 liegen."
+
+msgid "Enter a valid time."
+msgstr "Gib eine gültige Uhrzeit ein."
+
+msgid "Update source: "
+msgstr "Update-Quelle: "
+
+msgid "Use 'owner/repo', 'owner/repo@branch-or-tag', or 'owner:branch'."
+msgstr ""
+"Ungültiges Format. Verwende 'owner/repo', 'owner/repo@branch-oder-tag' oder "
+"'owner:branch'."
+
+#, python-brace-format
+msgid "Repository '{}' was not found on GitHub."
+msgstr "Repository '{}' wurde auf GitHub nicht gefunden."
+
+#, python-brace-format
+msgid "Branch or tag '{}' was not found on GitHub."
+msgstr "Branch oder Tag '{}' wurde auf GitHub nicht gefunden."
+
+#, python-brace-format
+msgid "Could not reach GitHub to verify the custom repository: {}"
+msgstr ""
+"GitHub konnte zur Überprüfung des benutzerdefinierten Repositories nicht "
+"erreicht werden: {}"
+
+msgid "Custom update repository could not be validated."
+msgstr "Benutzerdefiniertes Update-Repository konnte nicht validiert werden."
+
+msgid "Hostname: "
+msgstr "Hostname: "
+
+msgid "Invalid hostname. Only letters, numbers and hyphens are allowed."
+msgstr ""
+"Ungültiger Hostname. Nur Buchstaben, Zahlen und Bindestriche sind erlaubt."
+
+msgid "IP camera URL: "
+msgstr "IP Kamera URL: "
+
+msgid ""
+"Enter a valid stream URL starting with rtsp://, http://, https://, rtmp://, "
+"udp://, tcp://, or file://."
+msgstr ""
+"Gib eine gültige Stream-URL ein, die mit rtsp://, http://, https://, "
+"rtmp://, udp://, tcp:// oder file:// beginnt."
+
+msgid ""
+"FFmpeg is required for the decode+scale pipeline but could not be installed "
+"automatically."
+msgstr ""
+"FFmpeg wird für die Decode+Scale Pipeline benötigt, konnte aber nicht "
+"automatisch installiert werden."
+
+msgid "Install `ffmpeg` manually, then try again. Changes were not saved."
+msgstr ""
+"Installiere `ffmpeg` manuell und versuche es erneut. Änderungen wurden nicht "
+"gespeichert."
+
+msgid "These settings cannot be used together: "
+msgstr "Diese Einstellungen können nicht gemeinsam verwendet werden: "
+
+msgid ""
+"Camera motion detection needs a custom trained model and does not work with "
+"an original Kittyflap model."
+msgstr ""
+"**HINWEIS:** Diese Funktion erfordert ein benutzerdefiniertes trainiertes "
+"Modell für deine Katze(n). Sie funktioniert nicht mit den Standard-Kittyflap-"
+"Modellen."
+
+#, python-brace-format
+msgid "The setting \"{}\" was disabled."
+msgstr "Die Einstellung \"{}\" wurde deaktiviert."
+
+msgid ""
+"Camera cat detection needs a custom trained model and does not work with an "
+"original Kittyflap model."
+msgstr ""
+"**HINWEIS:** Diese Funktion erfordert ein benutzerdefiniertes trainiertes "
+"Modell für deine Katze(n). Sie funktioniert nicht mit den Standard-Kittyflap-"
+"Modellen."
+
+msgid "Installing the NVIDIA CUDA packages."
+msgstr "Die NVIDIA-CUDA-Pakete werden installiert."
+
+msgid "Exporting the model for this device."
+msgstr "Das Modell wird für dieses Gerät exportiert."
+
+msgid "Exporting the model for this device. This can take several minutes."
+msgstr "Das Modell wird für dieses Gerät exportiert. Das kann einige Minuten dauern."
+
+msgid "The model could not be exported for this device. The previous model stays active."
+msgstr "Das Modell konnte für dieses Gerät nicht exportiert werden. Das bisherige Modell bleibt aktiv."
+
+msgid "Removing the temporary PyTorch packages."
+msgstr "Die temporären PyTorch-Pakete werden entfernt."
+
+msgid "Installing OpenVINO."
+msgstr "OpenVINO wird installiert."
+
+msgid "Installing OpenCV."
+msgstr "OpenCV wird installiert."
+
+msgid ""
+"Installing packages for the new inference device. This can take several "
+"minutes."
+msgstr ""
+"Pakete für das neue Inferenz-Gerät werden installiert. Das kann einige "
+"Minuten dauern."
+
+msgid ""
+"The NVIDIA CUDA packages could not be installed. Changes were not saved."
+msgstr ""
+"Die NVIDIA-CUDA-Pakete konnten nicht installiert werden. Die Änderungen "
+"wurden nicht gespeichert."
+
+msgid "The OpenVINO package could not be installed. Changes were not saved."
+msgstr ""
+"Das OpenVINO-Paket konnte nicht installiert werden. Die Änderungen wurden "
+"nicht gespeichert."
+
+msgid ""
+"This model has no model.pt file, so it cannot be prepared for that device. "
+"Changes were not saved."
+msgstr ""
+"Dieses Modell hat keine model.pt-Datei und kann deshalb nicht für dieses "
+"Gerät vorbereitet werden. Die Änderungen wurden nicht gespeichert."
+
+msgid ""
+"The model could not be exported for this device. Changes were not saved."
+msgstr ""
+"Das Modell konnte nicht für dieses Gerät exportiert werden. Die Änderungen "
+"wurden nicht gespeichert."
+
+msgid "OpenCV could not be installed for this device. Changes were not saved."
+msgstr ""
+"OpenCV konnte für dieses Gerät nicht installiert werden. Die Änderungen "
+"wurden nicht gespeichert."
+
+msgid "Could not switch the inference device. Changes were not saved."
+msgstr ""
+"Das Inferenz-Gerät konnte nicht gewechselt werden. Die Änderungen wurden "
+"nicht gespeichert."
+
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#, python-brace-format
+msgid "Deleted {} oldest photos to apply the new retention limit."
+msgstr ""
+"{} älteste Fotos wurden gelöscht, um das neue Aufbewahrungslimit anzuwenden."
+
+#, python-brace-format
+msgid "Failed to apply the new photo retention limit: {}"
+msgstr "Das neue Foto-Aufbewahrungslimit konnte nicht angewendet werden: {}"
+
+msgid "Model change applied."
+msgstr "Modelländerung angewendet."
+
+msgid "Model change could not be applied live. A reboot is still required."
+msgstr ""
+"Modelländerung konnte nicht live angewendet werden. Ein Neustart ist "
+"erforderlich."
+
+msgid "Restart the Kittyflap under **System** to use the new language."
+msgstr ""
+"Starte die Kittyflap unter **System** neu, um die neue Sprache zu verwenden."
+
+msgid "Restart the Kittyflap to apply these changes. Restart now?"
+msgstr ""
+"Die Kittyflap muss neu gestartet werden, um diese Änderungen anzuwenden. "
+"Jetzt neu starten?"
+
+msgid "Restart required"
+msgstr "Neustart erforderlich"
+
+msgid "Reboot"
+msgstr "Neustart"
+
+msgid "The update source changed. Kittyhack is checking its latest version."
+msgstr ""
+"Die Update-Quelle wurde geändert. Kittyhack prüft die dort verfügbare "
+"Version."
+
+#, python-brace-format
+msgid "Latest version for the new source: **{}**"
+msgstr "Neueste Version für die neue Quelle: **{}**"
+
+msgid ""
+"The latest version for the new source could not be determined yet. You can "
+"retry the check on the **INFO** tab."
+msgstr ""
+"Die neueste Version für die neue Quelle konnte noch nicht ermittelt werden. "
+"Du kannst die Prüfung unter **Info** erneut versuchen."
+
+msgid "Back up your database before switching between Standard and Beta."
+msgstr ""
+"**Wichtig:** Erstelle eine Sicherung der Datenbank, bevor du zwischen "
+"Standard und Beta wechselst."
+
+msgid ""
+"Switching from beta back to the latest release may work, but it is not "
+"recommended."
+msgstr ""
+"Ein Wechsel von Beta zurück zum aktuellen Release kann funktionieren, wird "
+"aber nicht empfohlen."
+
+msgid "If another version is available, review and install it under **Info**."
+msgstr ""
+"Falls eine andere Version verfügbar ist, kannst du sie unter **Info** prüfen "
+"und installieren."
+
+msgid "Update source changed"
+msgstr "Update-Quelle geändert"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Failed to restart MQTT client. Check the logs for details."
+msgstr ""
+"Fehler beim Neustarten des MQTT Clients. Überprüfe die Logs für Details."
+
+msgid "Kittyhack could not save the settings."
+msgstr "Kittyhack konnte die Einstellungen nicht speichern."
+
+msgid "No picture stored"
+msgstr "Kein Bild gespeichert"
+
+msgid "Show previous frame"
+msgstr "Vorheriges Bild"
+
+msgid "Play or pause"
+msgstr "Abspielen/Pause"
+
+msgid "Show next frame"
+msgstr "Nächstes Bild"
+
+msgid "Show or hide detected objects"
+msgstr "Overlay für erkannte Objekte ein-/ausschalten"
+
+msgid "Loading…"
+msgstr "Wird geladen..."
+
+msgid "Delete all event pictures"
+msgstr "Alle Ereignisbilder löschen"
+
+msgid "Download current picture"
+msgstr "Aktuelles Bild herunterladen"
+
+msgid "Send current picture to Label Studio"
+msgstr "Aktuelles Bild an Label Studio senden"
+
+msgid "Download all event pictures"
+msgstr "Alle Ereignisbilder herunterladen"
+
+msgid ""
+"Label Studio is not set up. Add an API token and choose a project in "
+"Settings."
+msgstr ""
+"Label Studio ist nicht eingerichtet. Füge unter Einstellungen ein API-Token "
+"hinzu und wähle ein Projekt aus."
+
+msgid "Label Studio is not running. Start it and try again."
+msgstr "Label Studio läuft nicht. Starte es und versuche es erneut."
+
+msgid "The picture could not be loaded. Try again."
+msgstr "Das Bild konnte nicht geladen werden. Versuche es erneut."
+
+msgid "Sending picture to Label Studio…"
+msgstr "Bild wird an Label Studio gesendet..."
+
+msgid "Picture sent to Label Studio."
+msgstr "Bild erfolgreich an Label Studio gesendet."
+
+msgid "Picture could not be sent to Label Studio. Try again."
+msgstr ""
+"Das Bild konnte nicht an Label Studio gesendet werden. Versuche es erneut."
+
+msgid "Delete this event and all its pictures?"
+msgstr "Dieses Ereignis und alle zugehörigen Bilder löschen?"
+
+msgid "Delete event"
+msgstr "Ereignis löschen"
+
+msgid "SSID"
+msgstr "SSID"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Priority"
+msgstr "Priorität"
+
+msgid ""
+"Priority sets the order for connecting to saved WLAN networks. Higher "
+"numbers are tried first."
+msgstr ""
+"Die Priorität bestimmt die Reihenfolge, in der versucht wird, eine "
+"Verbindung zu den WLANs herzustellen. Höhere Werte werden zuerst versucht."
+
+msgid "Add WLAN network"
+msgstr "WLAN-Netzwerk hinzufügen"
+
+msgid "Save network"
+msgstr "Netzwerk speichern"
+
+msgid "Creating the log archive. This may take a moment."
+msgstr "Das Protokollarchiv wird erstellt. Das kann einen Moment dauern."
+
+msgid "Preparing download"
+msgstr "Bereite Download vor"
+
+#, python-brace-format
+msgid ""
+"The log archive could not be created. Check the logs, then try again: {}"
+msgstr ""
+"Das Protokollarchiv konnte nicht erstellt werden. Prüfe die Protokolle und "
+"versuche es erneut: {}"
+
+#, python-brace-format
+msgid ""
+"The database snapshot is unavailable while pictures are being migrated. {} "
+"pictures remain. Try again when the migration is complete."
+msgstr ""
+"Die Datenbanksicherung ist während der Datenbankmigration nicht verfügbar "
+"({} verbleibende Bilder). Versuche es nach Abschluss der Migration erneut."
+
+#, python-brace-format
+msgid ""
+"A consistent database snapshot could not be created. Check the logs, then "
+"try again: {}"
+msgstr ""
+"Es konnte kein konsistenter Datenbank-Schnappschuss erstellt werden. Prüfe "
+"die Protokolle und versuche es erneut: {}"
+
+#, python-brace-format
+msgid ""
+"The database download could not be prepared. Check the logs, then try again: "
+"{}"
+msgstr ""
+"Der Datenbank-Download konnte nicht vorbereitet werden. Prüfe die Protokolle "
+"und versuche es erneut: {}"
+
+msgid "The original Kittyflap database file was not found."
+msgstr "Die originale Kittyflap Datenbank-Datei existiert nicht mehr."
+
+msgid ""
+"The latest version could not be checked. Check the internet connection, then "
+"try again."
+msgstr ""
+"Die neueste Version konnte nicht geprüft werden. Prüfe die "
+"Internetverbindung und versuche es erneut."
+
+msgid "No internet connection is available. Check the network, then try again."
+msgstr ""
+"Es ist keine Internetverbindung verfügbar. Prüfe das Netzwerk und versuche "
+"es erneut."
+
+#, python-brace-format
+msgid ""
+"The version check failed again. Check the internet connection and logs, then "
+"try later: {}"
+msgstr ""
+"Die Versionsprüfung ist erneut fehlgeschlagen. Prüfe die Internetverbindung "
+"und die Protokolle und versuche es später erneut: {}"
+
+#, python-brace-format
+msgid ""
+"Kittyhack versions differ between this device ({}) and the Kittyflap ({}). "
+"Update one or both so they match."
+msgstr ""
+"Die Kittyhack-Versionen auf diesem Gerät ({}) und der Kittyflap ({}) "
+"unterscheiden sich. Aktualisiere eines oder beide Geräte, damit die "
+"Versionen übereinstimmen."
+
+#, python-brace-format
+msgid ""
+"The update needs at least 2 GB of free disk space, but only {:.1f} MB is "
+"available. Free some space, for example by reducing the picture limit, then "
+"reload this page."
+msgstr ""
+"Das Update ist deaktiviert, weil weniger als 2 GB freier Speicherplatz "
+"verfügbar sind ({:.1f} MB frei). Gib zuerst Speicherplatz frei (z.B. durch "
+"Reduzierung der maximalen Anzahl an Bildern in der Datenbank) und lade dann "
+"diese Seite neu."
+
+msgid ""
+"This update includes a Python runtime change and can take **up to 20 "
+"minutes**. After the reboot, finishing the update can take **another 10–20 "
+"minutes**. Do **not** power-cycle or switch off the Kittyflap during that "
+"time."
+msgstr ""
+"Dieses Update enthält eine Python-Laufzeitänderung und kann **bis zu 20 "
+"Minuten** dauern. Nach dem Neustart kann der Abschluss des Updates **weitere "
+"10–20 Minuten** dauern. **Nicht** die Stromversorgung unterbrechen und die "
+"Kittyflap in dieser Zeit **nicht** neu starten."
+
+msgid ""
+"The latest version could not be loaded from GitHub. Check the internet "
+"connection, then try again."
+msgstr ""
+"Die neueste Version konnte nicht von GitHub geladen werden. Prüfe die "
+"Internetverbindung und versuche es erneut."
+
+msgid "Check again"
+msgstr "Erneut prüfen"
+
+msgid "Kittyhack versions do not match."
+msgstr "Die Kittyhack-Versionen stimmen nicht überein."
+
+msgid "Update either the Kittyflap or this device to make the versions match."
+msgstr ""
+"Aktualisiere die Kittyflap oder dieses Gerät, damit die Versionen "
+"übereinstimmen."
+
+msgid "Update Kittyflap only"
+msgstr "Nur Kittyflap aktualisieren"
+
+msgid "Update this device only"
+msgstr "Nur dieses Gerät aktualisieren"
+
+msgid "Release notes for"
+msgstr "Release Notes für"
+
+msgid "Show more"
+msgstr "Mehr anzeigen"
+
+msgid "Show less"
+msgstr "Weniger anzeigen"
+
+#, python-brace-format
+msgid ""
+"Release notes could not be loaded. Check the internet connection, then try "
+"again: {}"
+msgstr ""
+"Die Versionshinweise konnten nicht geladen werden. Prüfe die "
+"Internetverbindung und versuche es erneut: {}"
+
+#, python-brace-format
+msgid "Automatic update to **{}**:"
+msgstr "Automatisches Update auf **{}**:"
+
+msgid "Update Kittyhack"
+msgstr "Kittyhack aktualisieren"
+
+msgid "Keep the WLAN connection stable while the update runs."
+msgstr "Halte die WLAN-Verbindung während des Updates stabil."
+
+msgid "The Kittyflap will restart when the update is complete."
+msgstr "Die Kittyflap startet nach Abschluss des Updates neu."
+
+msgid "Choose one device to update if you want to align the versions first."
+msgstr "Verwende eine der Schaltflächen unten, um die Versionen anzugleichen."
+
+msgid ""
+"This Kittyhack installation is not a Git clone, so automatic updates are "
+"unavailable. Reinstall it as a Git clone to enable them."
+msgstr ""
+"Diese Installation scheint kein git clone zu sein. Automatische Updates "
+"erfordern ein git Repository (git clone)."
+
+#, python-brace-format
+msgid "Local changes were found in the Git repository at `{}`."
+msgstr "Im Git-Repository unter `{}` wurden lokale Änderungen gefunden."
+
+msgid ""
+"Updating will discard these changes. The database and configuration will not "
+"be affected."
+msgstr ""
+"Wenn du mit dem Update fortfährst, gehen diese Änderungen verloren (die "
+"Datenbank und Konfiguration sind davon nicht betroffen)."
+
+msgid "Commit or stash the changes before updating if you want to keep them."
+msgstr ""
+"Committe oder stash deine Änderungen vor dem Update, wenn du sie behalten "
+"möchtest."
+
+msgid "Local changes:"
+msgstr "Lokale Änderungen:"
+
+#, python-brace-format
+msgid ""
+"Local Git changes could not be checked. Check the repository and logs before "
+"updating: {}"
+msgstr ""
+"Lokale Git-Änderungen konnten nicht geprüft werden. Prüfe vor dem Update das "
+"Repository und die Protokolle: {}"
+
+msgid "You are already using the latest version of Kittyhack."
+msgstr "Du verwendest bereits die neueste Version von Kittyhack."
+
+msgid ""
+"Forces a fresh install from your custom repository, even when that version "
+"is already installed. A branch is reset to its newest commit. A selected "
+"tag is checked out again."
+msgstr ""
+"Installiert den Stand deines benutzerdefinierten Repositorys erneut, auch "
+"wenn er schon installiert ist. Ein Branch wird auf den neuesten Commit "
+"gesetzt, ein ausgewählter Tag wird erneut ausgecheckt."
+
+msgid ""
+"Forces a fresh install of the newest beta (`vX.Y.Z_beta_N`), even when that "
+"version is already installed. If no newer beta exists, the newest stable "
+"release is installed."
+msgstr ""
+"Installiert die neueste Beta (`vX.Y.Z_beta_N`) erneut, auch wenn sie schon "
+"installiert ist. Gibt es keine neuere Beta, wird das neueste stabile Release "
+"installiert."
+
+msgid ""
+"Forces a fresh install of the newest stable release, even when that version "
+"is already installed. If a newer release exists, that release is installed."
+msgstr ""
+"Installiert die neueste stabile Version erneut, auch wenn sie schon "
+"installiert ist. Gibt es eine neuere Version, wird diese installiert."
+
+msgid "Force update"
+msgstr "Update erzwingen"
+
+msgid "Force update now"
+msgstr "Update jetzt erzwingen"
+
+#, python-brace-format
+msgid ""
+"The original Kittyflap database currently uses **{:.1f} MB** of disk space."
+msgstr ""
+"Die originale Kittyflap Datenbank-Datei verbraucht derzeit **{:.1f} MB** "
+"Speicherplatz."
+
+msgid ""
+"It contains pictures that could no longer be uploaded to the original "
+"Kittyflap servers."
+msgstr ""
+"Die Datei enthält viele Bilder, die nicht mehr auf die originalen Kittyflap-"
+"Server hochgeladen werden können."
+
+msgid "Remove these pictures if you want to free disk space."
+msgstr "Du könntest die Bilder daraus löschen, um Speicherplatz freizugeben."
+
+msgid "Remove original pictures"
+msgstr "Originalbilder entfernen"
+
+msgid "Download Kittyflap database"
+msgstr "Kittyflap Datenbank herunterladen"
+
+msgid "Original Kittyflap database"
+msgstr "Original Kittyflap Datenbank"
+
+msgid "Information"
+msgstr "Information"
+
+msgid ""
+"Kittyhack is open-source software that lets you use the Kittyflap cat flap "
+"locally, without an internet connection."
+msgstr ""
+"Kittyhack ist ein Open-Source-Projekt, das die Offline-Nutzung der Kittyflap-"
+"Katzenklappe ermöglicht - ganz ohne Internetzugang."
+
+msgid ""
+"It was created after the Kittyflap manufacturer filed for bankruptcy and its "
+"app stopped working."
+msgstr ""
+"Es wurde geschaffen, nachdem der Hersteller von Kittyflap Insolvenz "
+"angemeldet hat, was die zugehörige App funktionsunfähig machte."
+
+msgid "**About this project**"
+msgstr "**Über dieses Projekt**"
+
+msgid ""
+"This independent project is not connected to the Kittyflap manufacturer. I "
+"created it so I could keep using my Kittyflap."
+msgstr ""
+"Dieses unabhängige Projekt steht nicht mit dem Hersteller der Kittyflap in "
+"Verbindung. Ich habe es entwickelt, damit ich meine Kittyflap "
+"weiterverwenden kann."
+
+msgid "Report bugs or share suggestions on GitHub."
+msgstr "Melde Fehler oder teile Vorschläge auf GitHub."
+
+msgid "Open GitHub repository"
+msgstr "GitHub-Repository öffnen"
+
+msgid "**License**"
+msgstr "**Lizenz**"
+
+msgid "This project is licensed under the MIT License."
+msgstr "Dieses Projekt ist unter der MIT Lizenz lizenziert."
+
+msgid "Copyright (c) 2025 Florian Kispert."
+msgstr "Copyright (c) 2025 Florian Kispert."
+
+msgid "MIT License (full text)"
+msgstr "MIT Lizenz (vollständiger Text)"
+
+msgid ""
+"If Kittyhack is useful to you, you can support the project with a small "
+"donation."
+msgstr ""
+"Wenn dir Kittyhack gefällt, kannst du das Projekt mit einer kleinen Spende "
+"unterstützen:"
+
+msgid "Donate via PayPal"
+msgstr "Spende via PayPal"
+
+msgid "Version information"
+msgstr "Versionsinformationen"
+
+msgid "Current version"
+msgstr "Aktuelle Version"
+
+msgid "Kittyflap version"
+msgstr "Kittyflap"
+
+msgid "Latest version"
+msgstr "Neueste Version"
+
+msgid ""
+"Kittyhack versions differ between this device and the Kittyflap. Some "
+"features may not work correctly until both versions match."
+msgstr ""
+"Die Kittyhack-Versionen auf diesem Gerät und der Kittyflap unterscheiden "
+"sich. Einige Funktionen arbeiten möglicherweise erst wieder richtig, wenn "
+"beide Versionen übereinstimmen."
+
+msgid "Show all changelogs"
+msgstr "Alle Changelogs anzeigen"
+
+msgid "System information"
+msgstr "Systeminformationen"
+
+msgid "Kittyhack database"
+msgstr "Kittyhack Datenbank"
+
+msgid "Back up or restore the Kittyhack database"
+msgstr "Kittyhack Datenbank sichern und wiederherstellen"
+
+msgid "Download Kittyhack database"
+msgstr "Kittyhack Datenbank herunterladen"
+
+msgid "Choose Kittyhack database backup (.db)"
+msgstr "Kittyhack-Datenbanksicherung auswählen (.db)"
+
+msgid "Restore database"
+msgstr "Datenbank wiederherstellen"
+
+msgid "Restore configuration from before v3.0"
+msgstr "Konfiguration von vor v3.0 wiederherstellen"
+
+msgid ""
+"Kittyhack versions before v3.0 stored their configuration in `config.ini`. "
+"Upload that file here after restoring a database backup from before v3.0."
+msgstr ""
+"Kittyhack-Versionen vor v3.0 speicherten ihre Konfiguration in `config.ini`. "
+"Lade diese Datei hier hoch, nachdem du eine Datenbanksicherung von vor v3.0 "
+"wiederhergestellt hast."
+
+msgid "Choose legacy configuration backup (config.ini)"
+msgstr "Alte Konfigurationssicherung auswählen (config.ini)"
+
+msgid "Restore legacy configuration"
+msgstr "Alte Konfiguration wiederherstellen"
+
+msgid "Choose a database backup to upload."
+msgstr "Wähle eine Datenbanksicherung zum Hochladen aus."
+
+msgid "The uploaded file was not found. Choose it again, then retry."
+msgstr ""
+"Die hochgeladene Datei wurde nicht gefunden. Wähle sie erneut aus und "
+"versuche es noch einmal."
+
+msgid "This file is not a .db file. Choose a database backup."
+msgstr "Diese Datei ist keine .db-Datei. Wähle eine Datenbanksicherung aus."
+
+msgid "This file is not a valid Kittyhack database. Choose a database backup."
+msgstr ""
+"Diese Datei ist keine gültige Kittyhack-Datenbank. Wähle eine "
+"Datenbanksicherung aus."
+
+msgid "Database backup uploaded. Select Restore database to apply it."
+msgstr ""
+"Datenbank-Datei hochgeladen. Klicke auf 'Datenbank wiederherstellen', um "
+"sie anzuwenden."
+
+msgid "Choose and upload a database backup before restoring."
+msgstr ""
+"Wähle eine Datenbanksicherung aus und lade sie hoch, bevor du sie "
+"wiederherstellst."
+
+msgid "Database restored."
+msgstr "Datenbank wiederhergestellt"
+
+msgid "Restart the Kittyflap now to apply the restored database."
+msgstr ""
+"Starte die Kittyflap jetzt neu, um die wiederhergestellte Datenbank "
+"anzuwenden."
+
+msgid ""
+"The database could not be restored. Restart the Kittyflap, then try again."
+msgstr ""
+"Die Datenbank konnte nicht wiederhergestellt werden. Starte die Kittyflap "
+"neu und versuche es dann erneut."
+
+#, python-brace-format
+msgid ""
+"The database could not be restored. Check the logs, then try again: {}"
+msgstr ""
+"Die Datenbank konnte nicht wiederhergestellt werden. Prüfe die Protokolle "
+"und versuche es erneut: {}"
+
+msgid ""
+"The database was restored, but the current configuration could not be "
+"preserved. Upload the matching config.ini before restarting."
+msgstr ""
+"Die Datenbank wurde wiederhergestellt, aber die aktuelle Konfiguration "
+"konnte nicht beibehalten werden. Lade vor dem Neustart die passende "
+"config.ini hoch."
+
+msgid ""
+"This older database backup did not contain configuration settings. Kittyhack "
+"kept the current settings. You can close this dialog and upload the matching "
+"`config.ini` before restarting."
+msgstr ""
+"Diese ältere Datenbanksicherung enthielt keine Konfigurationseinstellungen. "
+"Kittyhack hat die aktuellen Einstellungen beibehalten. Du kannst diesen "
+"Dialog schließen und vor dem Neustart die passende `config.ini` hochladen."
+
+msgid "Choose a config.ini backup to upload."
+msgstr "Wähle eine config.ini-Sicherung zum Hochladen aus."
+
+msgid "This file is not an .ini file. Choose a config.ini backup."
+msgstr "Diese Datei ist keine .ini-Datei. Wähle eine Sicherung von config.ini aus."
+
+msgid ""
+"Configuration backup uploaded. Select Restore legacy configuration to apply "
+"it."
+msgstr ""
+"Konfigurationssicherung hochgeladen. Klicke auf „Alte Konfiguration "
+"wiederherstellen“, um sie anzuwenden."
+
+msgid "Choose and upload a config.ini backup before restoring."
+msgstr ""
+"Wähle eine config.ini-Sicherung aus und lade sie hoch, bevor du sie "
+"wiederherstellst."
+
+msgid ""
+"This file contains no supported Kittyhack settings. Choose a valid "
+"config.ini backup."
+msgstr ""
+"Diese Datei enthält keine unterstützten Kittyhack-Einstellungen. Wähle eine "
+"gültige config.ini-Sicherung aus."
+
+#, python-brace-format
+msgid ""
+"The configuration could not be restored. Check the logs, then try again: {}"
+msgstr ""
+"Die Konfiguration konnte nicht wiederhergestellt werden. Prüfe die "
+"Protokolle und versuche es erneut: {}"
+
+msgid "Legacy configuration restored."
+msgstr "Alte Konfiguration wiederhergestellt."
+
+msgid "Restart the Kittyflap now to apply the restored configuration."
+msgstr ""
+"Starte die Kittyflap jetzt neu, um die wiederhergestellte Konfiguration "
+"anzuwenden."
+
+msgid "After you restore the database, the Kittyflap must restart to apply it."
+msgstr ""
+"Nach der Wiederherstellung der Datenbank muss die Kittyflap neu gestartet "
+"werden, um sie anzuwenden."
+
+msgid "Progressive Web App (PWA)"
+msgstr "Progressive Web App (PWA)"
+
+msgid "You can install Kittyhack as a"
+msgstr "Du kannst Kittyhack als eine"
+
+msgid "Progressive Web App"
+msgstr "Progressive Web App"
+
+msgid "on your smartphone or computer for easier access."
+msgstr ""
+"auf deinem Smartphone oder Computer installieren, um den Zugriff zu "
+"erleichtern."
+
+msgid "You can add the PWA to your home screen and open it like an app."
+msgstr ""
+"Du kannst die PWA zum Startbildschirm hinzufügen und wie eine App öffnen."
+
+msgid "**HTTPS required**"
+msgstr "**HTTPS erforderlich**"
+
+msgid ""
+"Installing the PWA requires a secure HTTPS connection. Kittyhack is "
+"currently open over HTTP."
+msgstr ""
+"PWA-Installation erfordert eine sichere Verbindung (HTTPS). Du greifst "
+"derzeit über HTTP auf Kittyhack zu."
+
+msgid "Set up a reverse proxy with HTTPS to continue."
+msgstr "Du musst einen Reverse-Proxy mit HTTPS einrichten."
+
+msgid "For help setting up a reverse proxy on your home network, see"
+msgstr ""
+"Hilfe beim Einrichten eines Reverse-Proxys in deinem Heimnetzwerk findest du "
+"in"
+
+msgid "this guide"
+msgstr "dieser Anleitung"
+
+msgid "**App is already installed on this device.**"
+msgstr "**Die App ist bereits auf diesem Gerät installiert.**"
+
+msgid "**App installed.**"
+msgstr "**App installiert.**"
+
+msgid "Install app"
+msgstr "Als App installieren"
+
+msgid "Log files"
+msgstr "Logdateien"
+
+msgid "Download Kittyhack logs"
+msgstr "Kittyhack-Protokolle herunterladen"
+
+msgid "Not available in remote mode"
+msgstr "Nicht im Remote-Modus verfügbar"
+
+msgid "Strong signal"
+msgstr "Starkes Signal"
+
+msgid "Medium signal"
+msgstr "Ausreichendes Signal"
+
+msgid "Weak signal"
+msgstr "Schwaches Signal"
+
+#, python-brace-format
+msgid "Quality: {}, Signal: {} dBm"
+msgstr "Qualität: {}, Signal: {} dBm"
+
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "Kittyhack database size"
+msgstr "Kittyhack Datenbank Größe"
+
+msgid "Used disk space"
+msgstr "Belegter Speicherplatz"
+
+msgid "Used RAM"
+msgstr "Verwendeter RAM"
+
+msgid "WLAN status"
+msgstr "WLAN Status"
+
+msgid "Pictures folder size"
+msgstr "Größe des Bilderordners"
+
+msgid "Models folder size"
+msgstr "Größe des Modellordners"
+
+msgid "Advanced details"
+msgstr "Erweitert"
+
+msgid "No changelogs are available."
+msgstr "Keine Changelogs gefunden."
+
+msgid "No release notes are available."
+msgstr "Keine Versionshinweise verfügbar."
+
+msgid "Changelogs"
+msgstr "Changelogs"
+
+msgid "Deleting pictures…"
+msgstr "Bilder werden gelöscht…"
+
+msgid "This may take a while."
+msgstr "Dies kann eine Weile dauern..."
+
+msgid "Pictures removed from the original Kittyflap database."
+msgstr "Bilder aus der ursprünglichen Kittyflap-Datenbank entfernt."
+
+#, python-brace-format
+msgid ""
+"The pictures could not be removed from the original Kittyflap database. "
+"Check the logs, then try again: {}"
+msgstr ""
+"Die Bilder konnten nicht aus der ursprünglichen Kittyflap-Datenbank entfernt "
+"werden. Prüfe die Protokolle und versuche es erneut: {}"
+
+msgid "The original Kittyflap database file was already removed."
+msgstr "Die originale Kittyflap Datenbank-Datei existiert nicht mehr."
+
+msgid ""
+"Automatic updates require a Git repository. Reinstall Kittyhack with Git "
+"clone or the setup script, then try again."
+msgstr ""
+"Automatische Updates erfordern ein git Repository. Bitte erneut über git "
+"clone oder das Setup-Skript installieren."
+
+msgid "Nothing to update."
+msgstr "Nichts zu aktualisieren."
+
+msgid "Updating only the Kittyflap is available only in remote mode."
+msgstr "Kittyflap-Update ist nur im Remote-Modus verfügbar."
+
+msgid "Starting update"
+msgstr "Update wird gestartet"
+
+msgid "Updating the connected Kittyflap"
+msgstr "Verbundene Kittyflap wird aktualisiert"
+
+msgid "Preparing the remote update"
+msgstr "Remote-Update wird vorbereitet"
+
+msgid ""
+"The Kittyflap is not connected. Check the remote connection, then try again."
+msgstr ""
+"Die Kittyflap ist nicht verbunden. Prüfe die Remote-Verbindung und versuche "
+"es erneut."
+
+msgid ""
+"This device is already up to date. The Kittyflap is still starting or is not "
+"connected. Close this message and try again in a minute."
+msgstr ""
+"Dieses Gerät ist bereits auf dem neuesten Stand. Die Kittyflap startet noch "
+"oder ist nicht verbunden. Schließe diese Meldung und versuche es in einer "
+"Minute erneut."
+
+msgid "Update not started"
+msgstr "Update nicht gestartet"
+
+msgid ""
+"The Kittyflap update took too long. Check the connection and logs before "
+"trying again."
+msgstr ""
+"Das Update der Kittyflap hat zu lange gedauert. Prüfe die Verbindung und die "
+"Protokolle, bevor du es erneut versuchst."
+
+msgid "Unknown Kittyflap update error"
+msgstr "Unbekannter Fehler beim Update der Kittyflap."
+
+#, python-brace-format
+msgid "The Kittyflap update failed. Check the logs before trying again: {}."
+msgstr ""
+"Das Update der Kittyflap ist fehlgeschlagen. Prüfe die Protokolle, bevor du "
+"es erneut versuchst: {}."
+
+msgid "Kittyflap updated"
+msgstr "Kittyflap aktualisiert"
+
+msgid "Starting the update on this device"
+msgstr "Update auf diesem Gerät wird gestartet"
+
+msgid "Update finished"
+msgstr "Update abgeschlossen."
+
+msgid ""
+"The connection was lost while the Kittyflap restarted. Waiting for it to "
+"reconnect."
+msgstr ""
+"Die Verbindung wurde beim Neustart der Kittyflap unterbrochen. Es wird auf "
+"die erneute Verbindung gewartet."
+
+msgid ""
+"The Kittyflap did not reconnect after the update. Check its power and "
+"network connection."
+msgstr ""
+"Die Kittyflap hat sich nach dem Update nicht wieder verbunden. Prüfe ihre "
+"Strom- und Netzwerkverbindung."
+
+msgid "The Kittyflap update is running"
+msgstr "Kittyflap-Update läuft..."
+
+msgid "Waiting for the Kittyflap update to start"
+msgstr "Warte darauf, dass das Kittyflap-Update startet..."
+
+msgid "Waiting for the Kittyflap to respond"
+msgstr "Warte auf Antwort der Kittyflap..."
+
+#, python-brace-format
+msgid ""
+"The Kittyflap reconnected, but its version is still {} instead of {}. Check "
+"the update logs before trying again."
+msgstr ""
+"Die Kittyflap ist wieder verbunden, verwendet aber weiterhin Version {} "
+"statt {}. Prüfe die Update-Protokolle, bevor du es erneut versuchst."
+
+#, python-brace-format
+msgid ""
+"The Kittyflap update could not run. Check the connection and logs, then try "
+"again: {}."
+msgstr ""
+"Das Update der Kittyflap konnte nicht ausgeführt werden. Prüfe die "
+"Verbindung und die Protokolle und versuche es erneut: {}."
+
+msgid "*This step may take several minutes.*"
+msgstr "*Dieser Schritt kann mehrere Minuten dauern.*"
+
+msgid "Keep this page open until the update is complete."
+msgstr "Lass diese Seite geöffnet, bis das Update abgeschlossen ist."
+
+msgid "Updating Kittyhack"
+msgstr "Kittyhack wird aktualisiert"
+
+msgid "The update is ready. Restart the Kittyflap now to apply it."
+msgstr ""
+"Das Update ist bereit. Starte die Kittyflap jetzt neu, um es anzuwenden."
+
+msgid ""
+"After the reboot, finishing the update can take **another 10–20 minutes**. "
+"Do **not** power-cycle or switch off the Kittyflap during that time."
+msgstr ""
+"Nach dem Neustart kann der Abschluss des Updates **weitere 10–20 Minuten** "
+"dauern. **Nicht** die Stromversorgung unterbrechen und die Kittyflap in "
+"dieser Zeit **nicht** neu starten."
+
+msgid "Restart"
+msgstr "Neu starten"
+
+msgid ""
+"The update could not be completed. Review the error below, then restart the "
+"Kittyflap to recover."
+msgstr ""
+"Das Update konnte nicht abgeschlossen werden. Prüfe den Fehler unten und "
+"starte anschließend die Kittyflap neu, um den Betrieb wiederherzustellen."
+
+msgid ""
+"After the restart, check the version and logs before trying the update again."
+msgstr ""
+"Prüfe nach dem Neustart die Version und die Protokolle, bevor du das Update "
+"erneut versuchst."
+
+msgid "Dismiss"
+msgstr "Schließen"
+
+msgid "Entry through the flap"
+msgstr "Eingang durch die Klappe"
+
+msgid "All cats (unlock when motion is detected)"
+msgstr "Alle Katzen (bei erkannter Bewegung entriegeln)"
+
+msgid "All cats with a microchip"
+msgstr "Alle Katzen mit Mikrochip"
+
+msgid "Set rules for each cat"
+msgstr "Regeln für jede Katze festlegen"
+
+msgid "Exit through the flap"
+msgstr "Ausgang durch die Klappe"
+
+msgid "Block exit"
+msgstr "Ausgang sperren"
+
+msgid "You can set rules for each cat in the Cats section."
+msgstr "Im Bereich Katzen kannst du Regeln für jede Katze festlegen."
+
+msgid "Unlock inside"
+msgstr "Innen entriegeln"
+
+msgid "Resume prey detection"
+msgstr "Beuteerkennung fortsetzen"
+
+msgid "Block all cats from entering?"
+msgstr "Dadurch können keine Katzen mehr hineingehen. Fortfahren?"
+
+msgid "Change entry settings"
+msgstr "Eingangsmodus ändern"
+
+msgid "Block entry"
+msgstr "Eingang sperren"
+
+msgid "Block all cats from exiting?"
+msgstr "Dadurch können keine Katzen mehr hinausgehen. Fortfahren?"
+
+msgid "Change exit settings"
+msgstr "Ausgangsmodus ändern"
+
+msgid "Recent events"
+msgstr "Letzte Ereignisse"
+
+msgid "No events yet."
+msgstr "Noch keine Ereignisse."
+
+msgid "Today"
+msgstr "Heute"
+
+msgid "Yesterday"
+msgstr "Gestern"
+
+msgid "Unknown microchip"
+msgstr "Unbekannter Mikrochip"
+
+msgid "No microchip found"
+msgstr "Kein Mikrochip gefunden"
+
+msgid "Show event details"
+msgstr "Ereignisdetails anzeigen"
+
+msgid "Events could not be loaded. Try again."
+msgstr "Die Ereignisse konnten nicht geladen werden. Versuche es erneut."
+
+msgid "Go to today"
+msgstr "Zu heute wechseln"
+
+msgid "Filters"
+msgstr "Filter"
+
+msgid "Cats"
+msgstr "Katzen"
+
+msgid "Show only pictures where a cat was detected"
+msgstr "Nur Bilder mit erkannter Katze anzeigen"
+
+msgid "Prey"
+msgstr "Beute"
+
+msgid "Show only pictures where prey was detected"
+msgstr "Nur Bilder mit erkannter Beute anzeigen"
+
+msgid "Detection overlay"
+msgstr "Overlay in Bildern anzeigen"
+
+msgid "Show detected objects on pictures"
+msgstr "Erkannte Objekte auf Bildern anzeigen"
+
+msgid "Group by event"
+msgstr "Nach Ereignis gruppieren"
+
+msgid "Group pictures by event or show them one by one"
+msgstr "Bilder zu Ereignissen gruppieren oder einzeln anzeigen"
+
+msgid "Delete this picture?"
+msgstr "Dieses Bild löschen?"
+
+msgid "pictures"
+msgstr "Bilder"
+
+msgid "No pictures"
+msgstr "Keine Bilder"
+
+msgid "Try changing the date or filters."
+msgstr "Ändere das Datum oder die Filter."
+
+#, python-brace-format
+msgid "Unknown microchip: {}"
+msgstr "Unbekannter Mikrochip: {}"
+
+#, python-brace-format
+msgid "Event {}"
+msgstr "Ereignis {}"
+
+msgid "Prey likelihood"
+msgstr "Wahrscheinlichkeit für Beute"
+
+msgid "Download picture"
+msgstr "Bild herunterladen"
+
+msgid "Send picture to Label Studio"
+msgstr "Bild an Label Studio senden"
+
+msgid "Delete picture"
+msgstr "Bild löschen"
+
+#, python-brace-format
+msgid "Picture {} deleted."
+msgstr "Bild {} gelöscht."
+
+#, python-brace-format
+msgid "Picture could not be deleted: {} Try again."
+msgstr "Das Bild konnte nicht gelöscht werden: {} Versuche es erneut."
+
+msgid "The IP camera resolution is above the recommended maximum of 1280×720."
+msgstr ""
+"Die Auflösung deiner IP-Kamera ist höher als empfohlen (max. 1280x720)."
+
+#, python-brace-format
+msgid ""
+"The current resolution is {width}×{height}, which may slow down the live "
+"view."
+msgstr ""
+"Die aktuelle Auflösung beträgt {width}×{height} und kann die Live-Ansicht "
+"verlangsamen."
+
+msgid "Mute these notifications"
+msgstr "Diese Benachrichtigungen stummschalten"
+
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+msgid "Kittyflap address is not configured"
+msgstr "Kittyflap-Adresse ist nicht konfiguriert"
+
+msgid "Remote: not configured"
+msgstr "Remote: nicht konfiguriert"
+
+msgid "Connected to the Kittyflap"
+msgstr "Kittyflap verbunden"
+
+msgid "Remote: connected"
+msgstr "Remote: verbunden"
+
+msgid "Disconnect"
+msgstr "Trennen"
+
+msgid "Disconnected from the Kittyflap"
+msgstr "Von Kittyflap getrennt"
+
+msgid "Remote: disconnected"
+msgstr "Remote: getrennt"
+
+msgid "Connecting to the Kittyflap"
+msgstr "Kittyflap wird verbunden"
+
+msgid "Remote: connecting"
+msgstr "Remote: wird verbunden"
+
+msgid "Remote mode must be set up before Kittyhack can start."
+msgstr ""
+"Die Einrichtung des Remote-Modus ist erforderlich, bevor Kittyhack gestartet "
+"werden kann."
+
+msgid ""
+"After you save, the first sync may take several minutes, depending on the "
+"size of your pictures and models."
+msgstr ""
+"Nach dem Speichern kann eine erste Synchronisierung mehrere Minuten dauern "
+"(abhängig von der Größe der Bilder/Modelle)."
+
+msgid "Keep this browser tab open until the sync is complete."
+msgstr ""
+"Lasse diesen Browser-Tab geöffnet, bis die Synchronisierung abgeschlossen "
+"ist."
+
+msgid "Kittyhack will finish starting after the sync and service restart."
+msgstr ""
+"Der Startvorgang wird nach einer erfolgreichen Synchronisierung und einem "
+"Neustart des Dienstes fortgesetzt."
+
+msgid "Kittyflap IP address"
+msgstr "IP-Adresse der Kittyflap"
+
+msgid "Sync on first connection"
+msgstr "Synchronisierung beim ersten Verbinden"
+
+msgid "Sync Label Studio user data"
+msgstr "Label Studio Benutzerdaten synchronisieren"
+
+msgid "Remote-mode setup"
+msgstr "Remote-Modus Einrichtung"
+
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+msgid "Loading"
+msgstr "Wird geladen..."
+
+msgid "Cancel sync"
+msgstr "Synchronisierung abbrechen"
+
+msgid "The initial sync could not be completed."
+msgstr "Die erste Synchronisierung konnte nicht abgeschlossen werden."
+
+msgid "Edit settings"
+msgstr "Einstellungen bearbeiten"
+
+msgid "Initial sync"
+msgstr "Erste Synchronisierung"
+
+msgid "Initial sync has completed."
+msgstr "Die erste Synchronisierung wurde abgeschlossen."
+
+msgid "Restart the Kittyhack service now to apply all settings."
+msgstr ""
+"Starte den Kittyhack-Dienst jetzt neu, um alle Einstellungen anzuwenden."
+
+msgid "The web interface will be briefly unavailable during the restart."
+msgstr ""
+"Die Weboberfläche wird während des Neustarts vorübergehend nicht verfügbar "
+"sein."
+
+msgid "Restart Kittyhack service"
+msgstr "Kittyhack-Dienst neu starten"
+
+msgid "The connection to the Kittyflap was lost."
+msgstr "Die Verbindung zur Kittyflap wurde unterbrochen."
+
+msgid "Disconnected from the Kittyflap."
+msgstr "Von Kittyflap getrennt."
+
+msgid "You can control the Kittyflap directly from its web interface:"
+msgstr "Du kannst die Kittyflap direkt über ihre Weboberfläche steuern:"
+
+msgid "Kittyflap disconnected"
+msgstr "Verbindung zu Kittyflap ist getrennt."
+
+msgid "Reconnect"
+msgstr "Erneut verbinden"
+
+msgid "Disconnect from the Kittyflap now?"
+msgstr "Verbindung zur Kittyflap jetzt trennen?"
+
+#, python-brace-format
+msgid ""
+"The Kittyflap could not be disconnected. Check the connection, then try "
+"again: {}."
+msgstr ""
+"Die Verbindung zur Kittyflap konnte nicht getrennt werden. Prüfe die "
+"Verbindung und versuche es erneut: {}."
+
+msgid "Reconnecting to the Kittyflap."
+msgstr "Verbindung zur Kittyflap wird wiederhergestellt."
+
+#, python-brace-format
+msgid ""
+"The Kittyflap could not be reconnected. Check its address and network "
+"connection, then try again: {}."
+msgstr ""
+"Die Verbindung zur Kittyflap konnte nicht wiederhergestellt werden. Prüfe "
+"ihre Adresse und Netzwerkverbindung und versuche es erneut: {}."
+
+msgid "Waiting for sync to start"
+msgstr "Warten auf den Start der Synchronisierung..."
+
+msgid "Syncing with the Kittyflap"
+msgstr "Synchronisierung mit der Kittyflap"
+
+msgid "Initial sync completed."
+msgstr "Erste Synchronisierung abgeschlossen."
+
+#, python-brace-format
+msgid "Transferred: {:.1f} MB"
+msgstr "Übertragen: {:.1f} MB"
+
+#, python-brace-format
+msgid "Transferred ({} items): {:.1f} MB"
+msgstr "Übertragen ({} Elemente): {:.1f} MB"
+
+#, python-brace-format
+msgid "Reason: {}"
+msgstr "Grund: {} "
+
+msgid ""
+"The Kittyflap could not be reached. Check its address and network "
+"connection, then try again."
+msgstr ""
+"Die Kittyflap konnte nicht erreicht werden. Prüfe ihre Adresse und "
+"Netzwerkverbindung und versuche es erneut."
+
+msgid "The initial sync took too long. Check the connection, then try again."
+msgstr ""
+"Die erste Synchronisierung hat zu lange gedauert. Prüfe die Verbindung und "
+"versuche es erneut."
+
+#, python-brace-format
+msgid ""
+"The synced settings could not be loaded. Check the logs, then try the sync "
+"again: {}."
+msgstr ""
+"Die synchronisierten Einstellungen konnten nicht geladen werden. Prüfe die "
+"Protokolle und starte die Synchronisierung erneut: {}."
+
+msgid "Unknown error"
+msgstr "unbekannter Fehler"
+
+msgid "Enter the Kittyflap IP address."
+msgstr "Gib die IP-Adresse der Kittyflap ein."
+
+#, python-brace-format
+msgid ""
+"The remote settings could not be saved. Check file permissions, then try "
+"again: {}"
+msgstr ""
+"Die Remote-Einstellungen konnten nicht gespeichert werden. Prüfe die "
+"Dateiberechtigungen und versuche es erneut: {}"
+
+#, python-brace-format
+msgid ""
+"Remote control could not be started. Check the Kittyflap address and logs, "
+"then try again: {}."
+msgstr ""
+"Die Remote-Steuerung konnte nicht gestartet werden. Prüfe die Adresse der "
+"Kittyflap und die Protokolle und versuche es erneut: {}."
+
+msgid "Remote settings saved. Services are starting."
+msgstr "Remote-Einstellungen gespeichert. Die Dienste werden gestartet."
+
+msgid "Initial sync canceled. The Kittyflap address was cleared."
+msgstr ""
+"Erste Synchronisierung abgebrochen. Die Kittyflap-Adresse wurde gelöscht."
+
+msgid "Restarting Kittyhack service."
+msgstr "Kittyhack-Dienst wird neu gestartet."
+
+#, python-brace-format
+msgid "Kittyhack {} is available. Open Info to review and install the update."
+msgstr ""
+"Kittyhack {} ist verfügbar. Öffne Info, um das Update zu prüfen und zu "
+"installieren."
+
+#, python-brace-format
+msgid "Kittyhack {} is available."
+msgstr "Kittyhack {} ist verfügbar."
+
+msgid ""
+" You can also remove pictures from the original Kittyflap database. Open "
+"Info for details."
+msgstr ""
+" Du kannst auch Bilder aus der ursprünglichen Kittyflap-Datenbank entfernen. "
+"Weitere Informationen findest du unter Info."
+
+#, python-brace-format
+msgid ""
+"Only {:.1f} MB of disk space remains. Free some space by reducing the "
+"picture limit in the database.{}"
+msgstr ""
+"Es sind nur noch {:.1f} MB Speicherplatz verfügbar. Gib Speicherplatz frei, "
+"indem du das Bilderlimit in der Datenbank verringerst.{}"
+
+#, python-brace-format
+msgid ""
+"Database migration is in progress. Kittyhack may be slower until it "
+"finishes. {} pictures remain, about {} minutes."
+msgstr ""
+"Datenbank-Migration läuft. Die Leistung kann bis zum Abschluss etwas "
+"langsamer sein ({} Bilder verbleibend, ~{} Min.)."
+
+msgid ""
+"Label Studio is running. If you are not labeling images, stop it in AI "
+"training to free memory."
+msgstr ""
+"Label Studio läuft. Wenn du keine Bilder beschriftest, beende es unter "
+"Training, um Arbeitsspeicher freizugeben."
+
+#, python-brace-format
+msgid "RAM usage is {:.1f}%.{}"
+msgstr "Die RAM-Auslastung beträgt {:.1f} %.{}"
+
+msgid "Lock inside"
+msgstr "Innen verriegeln"
+
+msgid "Connecting to the IP camera"
+msgstr "Verbindung zur IP-Kamera wird hergestellt..."
+
+msgid "The stream may take a few seconds to start."
+msgstr "Es kann einige Sekunden dauern, bis der Stream startet."
+
+msgid "Current status: "
+msgstr "Aktueller Status: "
+
+msgid ""
+"If the stream does not recover, check the URL, network connection, and "
+"camera credentials."
+msgstr ""
+"Wenn der Stream sich nicht wiederherstellt, überprüfe die URL, die "
+"Netzwerkverbindung der Kamera und die Kamera-Zugangsdaten."
+
+msgid "Connection to the IP camera failed."
+msgstr "Verbindung zur IP-Kamera fehlgeschlagen."
+
+msgid "Check the stream URL and the IP camera's network connection."
+msgstr ""
+"Bitte überprüfe die Stream-URL und die Netzwerkverbindung deiner IP-Kamera."
+
+msgid ""
+"If you just changed the camera settings, allow a few seconds for it to "
+"reconnect."
+msgstr ""
+"Wenn du gerade die Kameraeinstellungen geändert hast, warte bitte ein paar "
+"Sekunden, bis die Kamera sich wieder verbunden hat."
+
+msgid ""
+"If this message remains for 60 seconds, use \"Reinstall camera driver\" in "
+"System."
+msgstr ""
+"Wenn diese Meldung nach 60 Sekunden weiterhin angezeigt wird, verwende unter "
+"System `Kameratreiber neu installieren`."
+
+msgid "Connection to the camera failed."
+msgstr "Verbindung zur Kamera fehlgeschlagen."
+
+msgid "Waiting for the camera"
+msgstr "Warten auf die Kamera"
+
+msgid "Camera stream appears to be frozen."
+msgstr "Kamera-Stream scheint eingefroren zu sein."
+
+msgid "Check the external IP camera connection and network settings."
+msgstr ""
+"Bitte überprüfe die Verbindung deiner externen IP-Kamera oder die "
+"Netzwerkeinstellungen."
+
+msgid "Could not read the picture from the camera."
+msgstr "Bild konnte nicht von der Kamera gelesen werden."
+
+msgid ""
+"The live view image could not be loaded. Check the camera connection, then "
+"try again."
+msgstr ""
+"Das Bild der Live-Ansicht konnte nicht geladen werden. Prüfe die "
+"Kameraverbindung und versuche es erneut."
+
+msgid "Clock"
+msgstr "Uhrzeit"
+
+msgid "Current time"
+msgstr "Aktuelle Uhrzeit"
+
+msgid "Status unavailable"
+msgstr "Status nicht verfügbar"
+
+#, python-brace-format
+msgid ""
+"Prey detected {0:.0f} seconds ago. The inside lock stays locked for {1:.0f} "
+"more seconds."
+msgstr ""
+"Beute vor {0:.0f}s erkannt. Innenverriegelung bleibt für {1:.0f}s "
+"geschlossen."
+
+msgid "Inside lock: Unlocked"
+msgstr "Verriegelung innen: Entriegelt"
+
+msgid "Inside lock: Locked"
+msgstr "Verriegelung innen: Verriegelt"
+
+msgid "Inside motion: Detected"
+msgstr "Bewegung Innen: Bewegung erkannt"
+
+msgid "Inside motion: No motion"
+msgstr "Bewegung Innen: Keine Bewegung"
+
+msgid "Outside lock: Unlocked"
+msgstr "Verriegelung außen: Entriegelt"
+
+msgid "Outside lock: Locked"
+msgstr "Verriegelung außen: Verriegelt"
+
+msgid "Outside motion: Detected"
+msgstr "Bewegung Außen: Bewegung erkannt"
+
+msgid "Outside motion: No motion"
+msgstr "Bewegung Außen: Keine Bewegung"
+
+msgid "Remote control is not connected"
+msgstr "Remote-Steuerung nicht verbunden"
+
+msgid "Entries"
+msgstr "Eingänge"
+
+msgid "Exits"
+msgstr "Ausgänge"
+
+msgid "Entered with prey"
+msgstr "Mit Beute reingegangen"
+
+msgid "Prey blocked"
+msgstr "Beute blockiert"
+
+msgid "Entry attempts"
+msgstr "Eintrittsversuche"
+
+msgid "Denied exits"
+msgstr "Verweigerte Ausgänge"
+
+msgid "Median time outside"
+msgstr "Median der Zeit außen"
+
+msgid "Median time inside"
+msgstr "Median der Zeit innen"
+
+msgid "Mon"
+msgstr "Mo"
+
+msgid "Tue"
+msgstr "Di"
+
+msgid "Wed"
+msgstr "Mi"
+
+msgid "Thu"
+msgstr "Do"
+
+msgid "Fri"
+msgstr "Fr"
+
+msgid "Sat"
+msgstr "Sa"
+
+msgid "Sun"
+msgstr "So"
+
+msgid "d"
+msgstr "T"
+
+msgid "h"
+msgstr "Std."
+
+msgid "m"
+msgstr "Min."
+
+msgid "Last seen inside"
+msgstr "Zuletzt innen"
+
+msgid "Last seen outside"
+msgstr "Zuletzt außen"
+
+msgid "All cats"
+msgstr "Alle Katzen"
+
+msgid "Activity by hour of day"
+msgstr "Aktivität nach Tageszeit"
+
+msgid "Typical first exit"
+msgstr "Typischer erster Ausgang"
+
+msgid "Typical last return"
+msgstr "Typische letzte Rückkehr"
+
+msgid "Longest time outside"
+msgstr "Längste Zeit außen"
+
+msgid "Another way"
+msgstr "Anderer Weg"
+
+msgid "Explain another way"
+msgstr "Anderer Weg erklären"
+
+msgid "In"
+msgstr "Rein"
+
+msgid "Out"
+msgstr "Raus"
+
+msgid "Solid: in through the flap. Hatched: out through the flap."
+msgstr "Ausgefüllt: Rein, durch die Klappe nach drinnen. Schraffiert: Raus, durch die Klappe nach draußen."
+
+msgid ""
+"Two flap passages in a row went the same way. The crossing in "
+"between, for example through the house door or a window, is "
+"estimated here and is not included in entries or exits."
+msgstr ""
+"Zwei Klappendurchgänge hintereinander in dieselbe Richtung. Der Weg "
+"dazwischen, zum Beispiel durch die Haustür oder ein Fenster, ist hier "
+"geschätzt und nicht in Eingängen oder Ausgängen enthalten."
+
+msgid "Based on the last flap passage"
+msgstr "Basierend auf dem letzten Klappendurchgang"
+
+msgid "Attempts"
+msgstr "Versuche"
+
+msgid "No events in this time range."
+msgstr "Keine Ereignisse in diesem Zeitraum."
+
+msgid "Try a longer range or another cat."
+msgstr "Probiere einen längeren Zeitraum oder eine andere Katze."
+
+msgid "No statistics yet."
+msgstr "Noch keine Statistiken"
+
+msgid ""
+"New flap activity will appear here. Activity deleted before statistics were "
+"recorded cannot be restored."
+msgstr ""
+"Neue Klappenaktivitäten erscheinen hier. Aktivitäten, die vor der Erfassung "
+"für die Statistik gelöscht wurden, können nicht wiederhergestellt werden."
+
+msgid "Time range"
+msgstr "Zeitraum"
+
+msgid "Last 24 hours"
+msgstr "Letzte 24 Stunden"
+
+msgid "Last 7 days"
+msgstr "Letzte 7 Tage"
+
+msgid "Last 30 days"
+msgstr "Letzte 30 Tage"
+
+msgid "Last 12 months"
+msgstr "Letzte 12 Monate"
+
+msgid "All time"
+msgstr "Gesamter Zeitraum"
+
+msgid "Custom range"
+msgstr "Zeitraum wählen"
+
+msgid "Grouping"
+msgstr "Gruppierung"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Hour"
+msgstr "Stunde"
+
+msgid "Day"
+msgstr "Tag"
+
+msgid "Week"
+msgstr "Woche"
+
+msgid "Month"
+msgstr "Monat"
+
+msgid "Cat"
+msgstr "Katze"
+
+msgid "Date range"
+msgstr "Zeitraum"
+
+msgid "Prey detections"
+msgstr "Beuteerkennungen"
+
+#, python-brace-format
+msgid "Entered: {n}"
+msgstr "Nach innen gegangen: {n}"
+
+#, python-brace-format
+msgid "Blocked: {n}"
+msgstr "Blockiert: {n}"
+
+msgid "Attempts without passing"
+msgstr "Versuche ohne Durchgang"
+
+msgid ""
+"Times inside and outside, and the location shown, are based only on "
+"Kittyflap passages. If a cat uses another way in or out, times may be "
+"missing or too long, and the location may be wrong until the next flap "
+"passage."
+msgstr ""
+"Zeiten innen/außen und die Ortsanzeige nutzen nur Durchgänge durch die "
+"Kittyflap. Wenn eine Katze eine andere Tür oder ein Fenster benutzt, können "
+"diese Zeiten zu lang oder fehlend sein, und der Ort kann bis zum nächsten "
+"Klappenereignis falsch sein."
+
+msgid "Passages"
+msgstr "Durchgänge"
+
+msgid "Time inside and outside"
+msgstr "Zeit innen / außen"
+
+msgid "Per cat"
+msgstr "Pro Katze"
+
+msgid "Hide"
+msgstr "Ausblenden"
+
+msgid "Show"
+msgstr "Einblenden"
+
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+msgid "Reinstall camera driver"
+msgstr "Kameratreiber neu installieren"
+
+msgid "Reinstall the camera driver if the live view does not work properly."
+msgstr ""
+"Kamera-Treiber neu installieren, wenn die Live-Ansicht nicht richtig "
+"funktioniert."
+
+msgid "Choose an action for each device."
+msgstr "Wähle für jedes Gerät eine Aktion aus."
+
+msgid "Kittyflap"
+msgstr "Kittyflap"
+
+msgid "Kittyflap actions"
+msgstr "Kittyflap-Aktionen"
+
 msgid "Restart Kittyflap"
 msgstr "Kittyflap neu starten"
 
-#: src/server.py:619 src/server.py:656 src/server.py:664
-msgid "Shutdown Kittyflap"
+msgid "Shut down Kittyflap"
 msgstr "Kittyflap herunterfahren"
 
-#: src/server.py:620
 msgid ""
-"To avoid data loss, always shut down the Kittyflap properly before "
-"unplugging the power cable. After a shutdown, wait 30 seconds before "
-"unplugging the power cable. To start the Kittyflap again, just plug in the "
-"power again."
+"Shut down the Kittyflap before unplugging it to protect its data. Wait 30 "
+"seconds after shutdown, then unplug the power cable. To start it again, "
+"reconnect the power."
 msgstr ""
 "Um Datenverlust zu vermeiden, fahre die Kittyflap immer ordnungsgemäß "
 "herunter, bevor du das Stromkabel aussteckst. Warte nach dem Herunterfahren "
 "30 Sekunden, bevor du das Stromkabel abziehst. Um die Kittyflap wieder zu "
 "starten, stecke einfach das Stromkabel wieder ein."
 
-#: src/server.py:635
+msgid "This device"
+msgstr "Dieses Gerät"
+
+msgid "Actions for this UI computer"
+msgstr "Aktionen für diesen UI-Computer"
+
+msgid "Restart this device"
+msgstr "Dieses Gerät neu starten"
+
+msgid "Shut down this device"
+msgstr "Dieses Gerät herunterfahren"
+
 msgid ""
-"Kittyflap is rebooting now... This will take 1 or 2 minutes. Please reload "
-"the page after the restart."
+"Shutting down this device stops remote control and the web interface until "
+"the computer starts again."
 msgstr ""
-"Die Kittyflap wird jetzt neu gestartet... Dies dauert 1 oder 2 Minuten. "
-"Bitte lade die Seite nach dem Neustart neu."
+"Das Herunterfahren dieses Geräts stoppt die Fernsteuerung und die "
+"Weboberfläche, bis es wieder gestartet wird."
 
-#: src/server.py:642
-msgid "Do you really want to restart the Kittyflap?"
-msgstr "Möchtest du die Kittyflap wirklich neu starten?"
+msgid "Choose an action for the Kittyflap."
+msgstr "Wähle eine Aktion für die Kittyflap."
 
-#: src/server.py:646 src/server.py:667 src/server.py:1275
-msgid "OK"
-msgstr "OK"
+msgid "API tokens"
+msgstr "API-Tokens"
 
-#: src/server.py:647 src/server.py:668 src/server.py:1276
-msgid "Cancel"
-msgstr "Abbrechen"
+msgid "Create tokens so scripts and devices can control the flap through the REST API."
+msgstr "Erstelle Tokens, damit Skripte und Geräte die Klappe über die REST-API steuern können."
 
-#: src/server.py:656
 msgid ""
-"Kittyflap is shutting down now... Please wait 30 seconds before unplugging "
-"the power."
+"Tokens let scripts and devices — for example Home Assistant, Stream Deck, or "
+"iOS Shortcuts — control the flap through the REST API. Each token is shown "
+"only once when you create it, so copy it immediately and store it in a safe "
+"place.\n"
+"\n"
+"Send the token as an `Authorization: Bearer <token>` header. If a client can "
+"only open a URL (Stream Deck, bookmarks), you can pass it as a `?"
+"token=<token>` query parameter instead."
 msgstr ""
-"Kittyflap wird jetzt heruntergefahren... Bitte warte 30 Sekunden, bevor du "
-"das Stromkabel abziehst."
+"Mit Tokens können Skripte und Geräte — zum Beispiel Home Assistant, Stream "
+"Deck oder iOS-Kurzbefehle — die Klappe über die REST-API steuern. Jeder "
+"Token wird nur einmal bei der Erstellung angezeigt — kopiere ihn daher "
+"sofort und bewahre ihn sicher auf.\n"
+"\n"
+"Sende den Token im Header `Authorization: Bearer <token>`. Clients, die nur "
+"eine URL öffnen können (z. B. Stream Deck oder Lesezeichen), können ihn "
+"stattdessen als Query-Parameter `?token=<token>` übergeben."
 
-#: src/server.py:663
-msgid "Do you really want to shut down the Kittyflap?"
-msgstr "Möchtest du die Kittyflap wirklich herunterfahren?"
+msgid "Open API documentation"
+msgstr "API-Dokumentation öffnen"
 
-#: src/server.py:698 src/server.py:792
-msgid "Name"
-msgstr "Name"
+msgid "Create new token"
+msgstr "Neuen Token erstellen"
 
-#: src/server.py:700 src/server.py:794
-msgid "RFID"
-msgstr "RFID"
+msgid "Label"
+msgstr "Bezeichnung"
 
-#: src/server.py:701 src/server.py:796
+msgid "e.g. stream-deck"
+msgstr "z. B. stream-deck"
+
+msgid "Create token"
+msgstr "Token erstellen"
+
+msgid "Revoke token"
+msgstr "Token widerrufen"
+
+msgid "Revoke selected token"
+msgstr "Ausgewählten Token widerrufen"
+
+msgid "System actions"
+msgstr "Systemaktionen"
+
+msgid "Reinstall the camera driver now? This can take several minutes."
+msgstr ""
+"Möchtest du den Kameratreiber wirklich neu installieren? Dieser Vorgang kann "
+"mehrere Minuten dauern."
+
+msgid "Reinstall"
+msgstr "Neu installieren"
+
+msgid "Reinstalling camera driver"
+msgstr "Kameratreiber wird neu installiert"
+
+msgid "Stopping the camera"
+msgstr "Kamera wird gestoppt"
+
+msgid "Downloading all dependencies"
+msgstr "Alle Abhängigkeiten werden heruntergeladen"
+
+msgid "Downloading"
+msgstr "Wird heruntergeladen"
+
+msgid "Uninstalling libcamera packages above version 0.3"
+msgstr "Deinstalliere libcamera Pakete über Version 0.3"
+
+msgid "Installing all dependencies"
+msgstr "Alle Abhängigkeiten werden installiert"
+
 msgid ""
-"NOTE: This is NOT the number which stands in the booklet of your vet! You "
-"must use the the ID, which is read by the Kittyflap. It is 16 characters "
-"long and consists of numbers (0-9) and letters (A-F)."
+"The camera driver could not be reinstalled. Check the logs for details, then "
+"try again."
 msgstr ""
-"HINWEIS: Dies ist NICHT die Nummer, die im Heft deines Tierarztes steht! Du "
-"musst die ID verwenden, die von der Kittyflap gelesen wird. Sie ist 16 "
-"Zeichen lang und besteht aus Zahlen (0-9) und Buchstaben (A-F)."
+"Der Kameratreiber konnte nicht neu installiert werden. Prüfe die Protokolle "
+"und versuche es erneut."
 
-#: src/server.py:702
 msgid ""
-"If you have entered the RFID correctly here, the name of the cat will be "
-"displayed in the 'Pictures' section."
+"The camera driver was reinstalled. Restart the Kittyflap now to apply the "
+"change?"
 msgstr ""
-"Wenn du die RFID hier korrekt eingegeben hast, wird der Name der Katze in "
-"der 'Bilder' Sektion angezeigt."
+"Der Kameratreiber wurde neu installiert. Die Kittyflap jetzt neu starten, um "
+"die Änderung anzuwenden?"
 
-#: src/server.py:704
-msgid "Change Picture"
-msgstr "Bild ändern"
+msgid "Kittyflap is restarting. Wait 1–2 minutes, then reload this page."
+msgstr ""
+"Die Kittyflap wird neu gestartet. Warte 1–2 Minuten und lade diese Seite "
+"dann neu."
 
-#: src/server.py:710
-msgid "Delete {} from the database"
-msgstr "{} aus der Datenbank löschen"
-
-#: src/server.py:722 src/server.py:917
-msgid "Save all changes"
-msgstr "Alle Änderungen speichern"
-
-#: src/server.py:729
 msgid ""
-"No cats found in the database. Please go to the 'Add new cat' section to add "
-"a new cat."
+"The Kittyflap and this device are restarting. Wait 1–2 minutes, then "
+"reconnect and reload this page."
 msgstr ""
-"Es wurden keine Katzen in der Datenbank gefunden. Gehe zur 'Neue Katze "
-"hinzufügen' Sektion, um eine neue Katze hinzuzufügen."
+"Die Kittyflap und dieses Gerät werden neu gestartet. Warte 1–2 Minuten, "
+"stelle die Verbindung wieder her und lade diese Seite neu."
 
-#: src/server.py:755
-msgid "{} deleted successfully from the database."
-msgstr "{} erfolgreich aus der Datenbank gelöscht."
-
-#: src/server.py:757
-msgid "Failed to delete {} from the database: {}"
-msgstr "Fehler beim löschen von {} aus der Datenbank: {}"
-
-#: src/server.py:773
-msgid "Data for {} updated successfully."
-msgstr "Daten für {} erfolgreich aktualisiert."
-
-#: src/server.py:775
-msgid "Failed to update cat details: {}"
-msgstr "Feher beim aktualisieren der Katzen-Details: {}"
-
-#: src/server.py:778
-msgid "No changes detected. Nothing to save."
-msgstr "Keine Änderungen erkannt. Nichts zu speichern."
-
-#: src/server.py:791 src/ui.py:30
-msgid "Add new cat"
-msgstr "Neue Katze hinzufügen"
-
-#: src/server.py:795
 msgid ""
-"You can find the RFID in the 'Pictures' section, if the chip of your cat was "
-"recognized by the Kittyflap. To read the RFID, just set the entrance mode to "
-"'All Cats' and let pass your cat through the Kittyflap."
+"The API documentation could not be loaded. Check the installation and logs, "
+"then try again."
 msgstr ""
-"Du findest die RFID in der 'Bilder' Sektion, wenn der Chip deiner Katze von "
-"der Kittyflap erkannt wurde. Um die RFID zu lesen, stelle einfach den "
-"Eingangsmodus auf 'Alle Katzen' und lasse deine Katze durch die Kittyflap "
-"gehen."
+"Die API-Dokumentation konnte nicht geladen werden. Prüfe die Installation "
+"und die Protokolle und versuche es erneut."
 
-#: src/server.py:798
-msgid "Upload Picture"
-msgstr "Bild hochladen"
+msgid "This documentation is currently available in English only."
+msgstr "Diese Dokumentation ist derzeit nur auf Englisch verfügbar."
 
-#: src/server.py:800
-msgid "Save"
-msgstr "Speichern"
+msgid "REST API documentation"
+msgstr "REST-API-Dokumentation"
 
-#: src/server.py:825
-msgid "New cat {} added successfully."
-msgstr "Neue Katze {} erfolgreich hinzugefügt."
+msgid "Tokens could not be loaded. Check the logs, then reload this page: "
+msgstr ""
+"Die Tokens konnten nicht geladen werden. Prüfe die Protokolle und lade diese "
+"Seite neu: "
 
-#: src/server.py:830
-msgid "An error occurred while adding the new cat: {}"
-msgstr "Beim Hinzufügen der neuen Katze trat ein Fehler auf: {}"
+msgid "No tokens yet."
+msgstr "Noch keine Tokens vorhanden."
 
-#: src/server.py:836
-msgid "Kittyhack configuration"
-msgstr "Kittyhack Konfiguration"
+msgid "never"
+msgstr "nie"
 
-#: src/server.py:837
+msgid "Created"
+msgstr "Erstellt"
+
+msgid "Last used"
+msgstr "Zuletzt verwendet"
+
+msgid "Select a token"
+msgstr "— Token auswählen —"
+
+msgid "Enter a label for the token."
+msgstr "Gib eine Bezeichnung für das Token ein."
+
+msgid "The token could not be created. Check the logs, then try again: "
+msgstr ""
+"Das Token konnte nicht erstellt werden. Prüfe die Protokolle und versuche es "
+"erneut: "
+
+msgid "**Copy this token now. It will not be shown again.**"
+msgstr "**Kopiere diesen Token jetzt — er wird nicht noch einmal angezeigt.**"
+
 msgid ""
-"In this section you can change the behaviour of the Kittyhack user interface"
+"Use it as an `Authorization: Bearer <token>` header. If a client can only "
+"open a URL (Stream Deck, bookmarks), you can pass it as a `?token=<token>` "
+"query parameter instead. Tokens in URLs may appear in web-server access logs "
+"and browser history — prefer a header whenever possible."
 msgstr ""
-"In dieser Sektion kannst du das Verhalten des Kittyhack Benutzerinterface "
-"anpassen"
+"Verwende ihn im Header `Authorization: Bearer <token>`. Clients, die nur "
+"eine URL öffnen können (z. B. Stream Deck oder Lesezeichen), können ihn "
+"stattdessen als Query-Parameter `?token=<token>` übergeben. Tokens in URLs "
+"können in Webserver-Logs und im Browser-Verlauf landen — bevorzuge daher "
+"wann immer möglich den Header."
 
-#: src/server.py:840
-msgid "General settings"
-msgstr "Allgemeine Einstellungen"
+msgid "Token created"
+msgstr "Token erstellt"
 
-#: src/server.py:841
-msgid "Language"
-msgstr "Sprache"
+msgid "Select a token to revoke."
+msgstr "Wähle ein Token zum Widerrufen aus."
 
-#: src/server.py:842
-msgid "Timezone"
-msgstr "Zeitzone"
+#, python-brace-format
+msgid "Revoke token '{}'? Any client using it will lose access immediately."
+msgstr ""
+"Token '{}' widerrufen? Das kann nicht rückgängig gemacht werden. Clients, "
+"die diesen Token verwenden, verlieren sofort den Zugriff."
 
-#: src/server.py:843
-msgid "See"
-msgstr "Siehe"
+msgid "Revoke API token"
+msgstr "API-Token widerrufen"
 
-#: src/server.py:843
-msgid "for valid timezone strings"
-msgstr "für gültige Zeitzonen Strings"
+msgid "Revoke"
+msgstr "Widerrufen"
 
-#: src/server.py:845
-msgid "Date format"
-msgstr "Datumsformat"
+msgid "The token could not be revoked. Check the logs, then try again: "
+msgstr ""
+"Das Token konnte nicht widerrufen werden. Prüfe die Protokolle und versuche "
+"es erneut: "
 
-#: src/server.py:847
-msgid "Maximum pictures per page"
-msgstr "Maximale Anzahl an Bildern pro Seite"
+msgid "Token revoked."
+msgstr "Token widerrufen."
 
-#: src/server.py:848
+msgid "Token not found — it may have been revoked already."
+msgstr "Token nicht gefunden — möglicherweise wurde er bereits widerrufen."
+
+msgid "Restart the Kittyflap now?"
+msgstr "Kittyflap jetzt neu starten?"
+
 msgid ""
-"NOTE: Too many pictures per page could slow down the performance drastically!"
+"Kittyflap is restarting. Wait 1–2 minutes, then reconnect and reload this "
+"page."
 msgstr ""
-"HINWEIS: Zu viele Bilder pro Seite können die Performance drastisch senken!"
+"Die Kittyflap wird neu gestartet. Warte 1–2 Minuten, stelle die Verbindung "
+"wieder her und lade diese Seite neu."
 
-#: src/server.py:850
-msgid "Periodic version check"
-msgstr "Nach updates suchen"
-
-#: src/server.py:851
-msgid "Automatically check for new versions of Kittyhack."
-msgstr "Automatisch nach neuen Versionen von Kittyhack suchen."
-
-#: src/server.py:856
-msgid "Door control settings"
-msgstr "Einstellungen für die Klappensteuerung"
-
-#: src/server.py:857
-msgid "Mouse detection threshold"
-msgstr "Schwellwert für die Mauserkennung"
-
-#: src/server.py:858
-msgid "Kittyhack decides based on this value, if a picture contains a mouse."
-msgstr ""
-"Kittyhack entscheidet basierend auf diesem Wert, ob ein Bild eine Maus "
-"enthält."
-
-#: src/server.py:860
-msgid "Minimum detection threshold"
-msgstr "Minimale Erkennungsschwelle"
-
-#: src/server.py:861
 msgid ""
-"Pictures with a detection probability below this value (for both 'Mouse' and "
-"'No Mouse' check) are not saved in the database."
+"The Kittyflap could not be restarted. Check the remote connection and "
+"REMOTE_TARGET_HOST, then try again."
 msgstr ""
-"Bilder mit einer Erkennungswahrscheinlichkeit (für die 'Maus' und 'Keine "
-"Maus' Prüfung) unter diesem Wert werden nicht in der Datenbank gespeichert."
+"Die Kittyflap konnte nicht neu gestartet werden. Prüfe die Remote-Verbindung "
+"und REMOTE_TARGET_HOST und versuche es erneut."
 
-#: src/server.py:863
-msgid "Minimum pictures before unlock decision"
-msgstr "Minimale Anzahl an Bildern vor Entscheidung zur Freigabe"
+msgid "Restart this device now?"
+msgstr "Dieses Gerät jetzt neu starten?"
 
-#: src/server.py:864
 msgid ""
-"Number of pictures that must be analyzed before deciding to unlock the flap. "
-"If a picture exceeds the mouse threshold, the flap will remain closed."
+"This device is restarting. Reconnect and reload this page when it is "
+"available again."
 msgstr ""
-"Anzahl der Bilder, die analysiert werden müssen, bevor entschieden wird, die "
-"Klappe zu öffnen. Wenn ein Bild den Mausschwellwert überschreitet, bleibt "
-"die Klappe geschlossen."
+"Dieses Gerät wird neu gestartet. Stelle die Verbindung wieder her und lade "
+"diese Seite neu, sobald es wieder verfügbar ist."
 
-#: src/server.py:866
-msgid "Detect prey"
-msgstr "Beuteerkennung"
-
-#: src/server.py:870
-msgid "Open inside direction for:"
-msgstr "Eingangsrichtung öffnen für:"
-
-#: src/server.py:872
-msgid "All cats"
-msgstr "Alle Katzen"
-
-#: src/server.py:872
-msgid "All cats with a RFID chip"
-msgstr "Alle Katzen mit RFID Chip"
-
-#: src/server.py:872
-msgid "Only registered cats"
-msgstr "Nur registrierte Katzen"
-
-#: src/server.py:872
-msgid "No cats"
-msgstr "Keine Katzen"
-
-#: src/server.py:877
-msgid "Allow cats to exit"
-msgstr "Ausgang für Katzen erlauben"
-
-#: src/server.py:878
 msgid ""
-"If this is set to 'No', the direction to the outside remains closed. Useful "
-"for e.g. new year's eve or an upcoming vet visit."
+"Kittyflap is shutting down. Wait 30 seconds before unplugging the power."
 msgstr ""
-"Wenn hier 'Nein' gesetzt ist, bleibt die Richtung nach draußen geschlossen. "
-"Nützlich z.B. für Silvester oder einen bevorstehenden Tierarztbesuch."
+"Die Kittyflap wird heruntergefahren. Warte 30 Sekunden, bevor du das "
+"Stromkabel abziehst."
 
-#: src/server.py:882
-msgid "Reaction speed (in s) of the motion sensor on the inside"
-msgstr ""
-"Reaktionsgeschwindigkeit (in s) des Bewegungssensors auf der Innenseite"
+msgid "Shut down the Kittyflap now?"
+msgstr "Kittyflap jetzt herunterfahren?"
 
-#: src/server.py:883
+msgid "Shut down"
+msgstr "Herunterfahren"
+
 msgid ""
-"A low value means a fast reaction, but also a higher probability of false "
-"alarms. A high value means a slow reaction, but also a lower probability of "
-"false alarms."
+"The Kittyflap could not be shut down. Check the remote connection and "
+"REMOTE_TARGET_HOST, then try again."
 msgstr ""
-"Ein niedriger Wert bedeutet eine schnelle Reaktion, aber auch eine höhere "
-"Wahrscheinlichkeit von Fehlalarmen. Ein hoher Wert bedeutet eine langsame "
-"Reaktion, aber auch eine geringere Wahrscheinlichkeit von Fehlalarmen."
+"Die Kittyflap konnte nicht heruntergefahren werden. Prüfe die Remote-"
+"Verbindung und REMOTE_TARGET_HOST und versuche es erneut."
 
-#: src/server.py:884
+msgid "Shut down this device now?"
+msgstr "Dieses Gerät jetzt herunterfahren?"
+
+msgid "This device is shutting down."
+msgstr "Dieses Gerät wird heruntergefahren."
+
+msgid "Motion outside?"
+msgstr "Bewegung außen?"
+
+msgid "From the motion sensor or the camera, depending on your settings."
+msgstr "Je nach Einstellung durch den Bewegungssensor oder die Kamera."
+
+msgid "Cat recognized?"
+msgstr "Katze erkannt?"
+
+msgid "By RFID, or by the camera when camera identification is turned on."
+msgstr "Per RFID oder per Kamera, wenn die Kameraerkennung eingeschaltet ist."
+
+msgid "Registered in Kittyhack?"
+msgstr "In Kittyhack registriert?"
+
+msgid "Prey detection enabled for every cat?"
+msgstr "Beuteerkennung für alle Katzen aktiv?"
+
+msgid "Prey detection enabled for this cat?"
+msgstr "Beuteerkennung für diese Katze aktiv?"
+
+msgid "You can turn this off for a single cat under Cats."
+msgstr "Für eine einzelne Katze kannst du das unter Katzen ausschalten."
+
+msgid "Prey detection enabled?"
+msgstr "Beuteerkennung aktiv?"
+
+msgid "Prey detected?"
+msgstr "Beute erkannt?"
+
+msgid "The flap stays locked while a picture shows prey."
+msgstr "Solange ein Bild Beute zeigt, bleibt die Klappe verriegelt."
+
+msgid "No action"
+msgstr "Keine Aktion"
+
+msgid "Stay locked"
+msgstr "Verriegelt lassen"
+
+msgid "You set this separately for each cat under Cats."
+msgstr "Das stellst du für jede Katze einzeln unter Katzen ein."
+
+msgid "Entry logic for all cats"
+msgstr "Eingangslogik für alle Katzen"
+
 msgid ""
-"NOTE: The motion sensor on the outside is not yet configurable. This will be "
-"implemented soon."
+"Motion outside unlocks the inside, unless prey detection keeps the flap "
+"locked."
 msgstr ""
-"HINWEIS: Der Bewegungssensor auf der Außenseite ist noch nicht "
-"konfigurierbar. Dies wird bald implementiert."
+"Bewegung außen entriegelt innen. Die Beuteerkennung kann die Klappe trotzdem "
+"verriegelt lassen."
 
-#: src/server.py:887
-msgid "Live view settings"
-msgstr "Live-Ansicht Einstellungen"
+msgid "Entry logic for cats with an RFID chip"
+msgstr "Eingangslogik für Katzen mit RFID-Chip"
 
-#: src/server.py:890
-msgid "Live-View update interval:"
-msgstr "Live-Ansicht Aktualisierungsintervall:"
-
-#: src/server.py:892
-msgid "Refresh the live view every..."
-msgstr "Aktualisiere die Live-Ansicht alle..."
-
-#: src/server.py:899
 msgid ""
-"NOTE: A high refresh rate could slow down the performance, especially if "
-"several users are connected at the same time. Values below 1s require a fast "
-"and stable WLAN connection."
+"An RFID chip has to be detected. The cat does not need to be registered."
 msgstr ""
-"HINWEIS: Eine hohe Aktualisierungsrate kann die Leistung reduzieren, "
-"insbesondere wenn mehrere Benutzer gleichzeitig verbunden sind. Werte unter "
-"1s erfordern eine schnelle und stabile WLAN-Verbindung."
+"Ein RFID-Chip muss erkannt werden. Die Katze muss nicht registriert sein."
 
-#: src/server.py:900
+msgid "RFID chip detected?"
+msgstr "RFID-Chip erkannt?"
+
+msgid "Any chip is enough. The cat does not have to be registered."
+msgstr "Jeder Chip genügt. Die Katze muss nicht registriert sein."
+
+msgid "Entry logic for registered cats"
+msgstr "Eingangslogik für registrierte Katzen"
+
+msgid "Only a registered cat can unlock the inside, by RFID or by the camera."
+msgstr ""
+"Nur eine registrierte Katze kann innen entriegeln, per RFID oder per Kamera."
+
+msgid "Entry logic when entry is closed"
+msgstr "Eingangslogik bei geschlossenem Eingang"
+
+msgid "The inside stays locked."
+msgstr "Innen bleibt verriegelt."
+
+msgid "Entry logic for individual cat settings"
+msgstr "Eingangslogik bei individuellen Katzenregeln"
+
 msgid ""
-"This setting affects only the view in the WebUI and has no impact on the "
-"detection process."
+"Only cats you allow under Cats can enter, after Kittyhack recognizes them."
 msgstr ""
-"Diese Einstellung betrifft nur die Ansicht in der WebUI und hat keinen "
-"Einfluss auf den Erkennungsprozess und die Auswertung der Bilder."
+"Nur Katzen, die du unter Katzen erlaubst, dürfen hinein, nachdem Kittyhack "
+"sie erkannt hat."
 
-#: src/server.py:903
-msgid "Pictures view settings"
-msgstr "Bilder-Ansicht Einstellungen"
+msgid "May this cat enter?"
+msgstr "Darf diese Katze hinein?"
 
-#: src/server.py:904
-msgid "Maximum number of photos to retain in the database"
-msgstr "Maximale Anzahl an Bildern in der Datenbank"
+msgid "Unlock outside"
+msgstr "Außen entriegeln"
 
-#: src/server.py:907
-msgid "Advanced settings"
-msgstr "Erweiterte Einstellungen"
+msgid "Exit not allowed"
+msgstr "Ausgang nicht erlaubt"
 
-#: src/server.py:963
-msgid "Kittyhack configuration updated successfully."
-msgstr "Kittyhack Konfiguration erfolgreich aktualisiert."
+msgid "Motion inside?"
+msgstr "Bewegung innen?"
 
-#: src/server.py:965
+msgid "The sensor on the house side of the flap."
+msgstr "Der Sensor auf der Hausseite der Klappe."
+
+msgid "Inside an allowed exit time window?"
+msgstr "Im erlaubten Ausgangszeitfenster?"
+
+msgid "If every time range below is off, cats may leave at any time."
+msgstr ""
+"Wenn unten kein Zeitbereich eingeschaltet ist, dürfen Katzen jederzeit "
+"hinaus."
+
+msgid "Exit logic when exit is allowed"
+msgstr "Ausgangslogik bei erlaubtem Ausgang"
+
 msgid ""
-"Please restart the kittyflap in the 'System' section, to apply the new "
-"language."
+"Motion inside unlocks the outside, within the time windows you set below."
 msgstr ""
-"Bitte starte die Kittyflap in der 'System' Sektion neu, um die neue Sprache "
-"anzuwenden."
+"Bewegung innen entriegelt außen, innerhalb der Zeitfenster, die du unten "
+"einstellst."
 
-#: src/server.py:967
-msgid "Failed to save the Kittyhack configuration."
-msgstr "Kittyhack Konfiguration konnte nicht gespeichert werden."
+msgid "Exit logic when exit is closed"
+msgstr "Ausgangslogik bei geschlossenem Ausgang"
 
-#: src/server.py:980
-msgid "Failed to create the journal file: {}"
-msgstr "Feher beim erstellen der Journal-Datei: {}"
+msgid "The outside stays locked."
+msgstr "Außen bleibt verriegelt."
 
-#: src/server.py:1000
+msgid "Exit logic for individual cat settings"
+msgstr "Ausgangslogik bei individuellen Katzenregeln"
+
 msgid ""
-"Not enough free disk space to download the database. Required: {} MB, Free: "
-"{} MB"
+"The cat has to be identified by RFID and allowed to leave. The time windows "
+"below apply to every cat."
 msgstr ""
-"Nicht genügend freier Speicherplatz zum Herunterladen der Datenbank. "
-"Benötigt: {} MB, Frei: {} MB"
+"Die Katze muss per RFID erkannt und für den Ausgang erlaubt sein. Die "
+"Zeitfenster unten gelten für jede Katze."
 
-#: src/server.py:1008
-msgid "Failed to copy the database file: {}"
-msgstr "Fehler beim kopieren der Datenbank-Datei: {}"
+msgid "Cat identified by RFID?"
+msgstr "Katze per RFID erkannt?"
 
-#: src/server.py:1019
-msgid "The original kittyflap database file does not exist."
-msgstr "Die originale Kittyflap Datenbank-Datei existiert nicht mehr."
+msgid "Camera identification does not count here."
+msgstr "Die Kameraerkennung zählt hier nicht."
 
-#: src/server.py:1164
+msgid "May this cat leave?"
+msgstr "Darf diese Katze hinaus?"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Continue"
+msgstr "Weiter"
+
+msgid "The WLAN connection will be interrupted briefly."
+msgstr "Die WLAN-Verbindung wird kurz unterbrochen."
+
 msgid ""
-"The pictures from the original kittyflap database were removed successfully."
+"Please wait a moment. If this page does not reload within 30 seconds, reload "
+"it manually."
 msgstr ""
-"Die Bilder aus der originalen Kittyflap Datenbank wurde erfolgreich gelöscht."
+"Warte einen Moment. Wenn diese Seite nicht innerhalb von 30 Sekunden neu "
+"geladen wird, lade sie manuell neu."
 
-#: src/server.py:1167
+msgid "Updating WLAN configuration…"
+msgstr "WLAN-Konfiguration wird aktualisiert..."
+
 msgid ""
-"An error occurred while deleting the pictures from the original kittyflap "
-"database: {}"
+"This WLAN is connected. Disconnect from it before deleting it or changing "
+"its password."
 msgstr ""
-"Beim löschen der Bilder aus der originalen Kittyflap Datenbank-Datei trat "
-"ein Fehler auf: {}"
+"Dieses WLAN ist derzeit verbunden. Du kannst es nicht löschen oder das "
+"Passwort ändern."
 
-#: src/server.py:1169
-msgid "The original kittyflap database file does not exist anymore."
-msgstr "Die originale Kittyflap Datenbank-Datei existiert nicht mehr."
+msgid "Leave empty to keep the current password"
+msgstr "Leer lassen, um akt. Passwort zu behalten"
 
-#: src/server.py:1271
 msgid ""
-"A restart is required to apply the update. Do you want to restart the "
-"Kittyflap now?"
+"Kittyhack tries WLAN connections in priority order. Higher numbers are tried "
+"first."
 msgstr ""
-"Ein Neustart ist erforderlich, um das Update anzuwenden. Möchtest du die "
-"Kittyflap jetzt neu starten?"
+"Die Priorität bestimmt die Reihenfolge, in der versucht wird, eine "
+"Verbindung zu den WLANs herzustellen. Höhere Werte werden zuerst versucht."
 
-#: src/server.py:1272
-msgid "Restart required"
-msgstr "Neustart erforderlich"
+msgid "Edit WLAN configuration"
+msgstr "WLAN-Konfiguration bearbeiten"
 
-#: src/ui.py:13
-msgid "Live view"
-msgstr "Live-Ansicht"
+msgid "Save changes"
+msgstr "Änderungen speichern"
 
-#: src/ui.py:18
-msgid "Pictures"
-msgstr "Bilder"
+#, python-brace-format
+msgid "WLAN configuration for {} updated."
+msgstr "WLAN-Konfiguration für {} erfolgreich aktualisiert."
 
-#: src/ui.py:25
-msgid "Manage cats"
-msgstr "Katzen verwalten"
+#, python-brace-format
+msgid ""
+"Could not update WLAN configuration for {}. Check the password and try again."
+msgstr ""
+"Die WLAN-Konfiguration für {} konnte nicht aktualisiert werden. Prüfe das "
+"Passwort und versuche es erneut."
 
-#: src/ui.py:35
+#, python-brace-format
+msgid "Delete the WLAN connection {}?"
+msgstr "WLAN-Verbindung {} löschen?"
+
+msgid "Delete WLAN connection"
+msgstr "WLAN-Verbindung löschen"
+
+#, python-brace-format
+msgid "WLAN connection {} deleted."
+msgstr "WLAN-Verbindung {} erfolgreich gelöscht."
+
+#, python-brace-format
+msgid "Could not delete WLAN connection {}. Try again."
+msgstr ""
+"Die WLAN-Verbindung {} konnte nicht gelöscht werden. Versuche es erneut."
+
+msgid "Configured WLAN connections"
+msgstr "Konfigurierte WLANs"
+
+msgid "Add WLAN"
+msgstr "Neues WLAN hinzufügen"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Connect to this WLAN"
+msgstr "Verbindung zu diesem WLAN erzwingen"
+
+msgid "Edit this WLAN"
+msgstr "Dieses WLAN ändern"
+
+msgid "Could not load configured WLANs. Try again."
+msgstr ""
+"Die konfigurierten WLANs konnten nicht geladen werden. Versuche es erneut."
+
+msgid "Available WLAN networks"
+msgstr "Verfügbare WLANs"
+
+msgid "No signal"
+msgstr "Kein Signal"
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Signal"
+msgstr "Signal"
+
+msgid "Could not scan for WLAN networks. Try again."
+msgstr "Die Suche nach WLAN-Netzwerken ist fehlgeschlagen. Versuche es erneut."
+
+msgid "This model is in use. Activate another model before deleting it."
+msgstr ""
+"Dieses Modell wird verwendet. Aktiviere ein anderes Modell, bevor du es "
+"löschst."
+
+msgid "Unique ID"
+msgstr "Eindeutige ID"
+
+#, python-brace-format
+msgid "Created: {}"
+msgstr "Erstellt: {}"
+
+msgid "Edit model"
+msgstr "Modell bearbeiten"
+
+#, python-brace-format
+msgid "Model {} updated."
+msgstr "Modell {} aktualisiert."
+
+#, python-brace-format
+msgid "Could not update model {}. Try again."
+msgstr "Modell {} konnte nicht aktualisiert werden. Versuche es erneut."
+
+msgid "Delete this model?"
+msgstr "Dieses Modell löschen?"
+
+msgid "Delete model"
+msgstr "Modell löschen"
+
+#, python-brace-format
+msgid "Model {} deleted."
+msgstr "Modell {} erfolgreich gelöscht."
+
+#, python-brace-format
+msgid "Could not delete model {}. Try again."
+msgstr "Modell {} konnte nicht gelöscht werden. Versuche es erneut."
+
+msgid "This model has no unique ID. Refresh the page and choose another model."
+msgstr ""
+"Dieses Modell hat keine eindeutige ID. Lade die Seite neu und wähle ein "
+"anderes Modell aus."
+
+msgid "This model is already active."
+msgstr "Dieses Modell ist bereits aktiv."
+
+msgid "The selected model was not found. Refresh the page and try again."
+msgstr ""
+"Das ausgewählte Modell wurde nicht gefunden. Lade die Seite neu und versuche "
+"es erneut."
+
+msgid "Model activated."
+msgstr "Modell aktiviert."
+
+msgid ""
+"The model was selected, but Kittyhack could not load it. Reboot the host "
+"running Kittyhack to apply the change."
+msgstr ""
+"Das Modell wurde ausgewählt, aber Kittyhack konnte es nicht laden. Starte "
+"den Host neu, auf dem Kittyhack läuft, um die Änderung anzuwenden."
+
+msgid "Model selection updated"
+msgstr "Modellauswahl aktualisiert"
+
+msgid "The configured YOLO model could not be found:"
+msgstr "Das konfigurierte YOLO-Modell wurde beim Start nicht gefunden:"
+
+msgid "Kittyhack selected another available YOLO model:"
+msgstr ""
+"Kittyhack hat automatisch zu einem anderen verfügbaren YOLO-Modell "
+"gewechselt:"
+
+msgid ""
+"No other YOLO model was available. Kittyhack selected the included TFLite "
+"model:"
+msgstr ""
+"Kein anderes YOLO-Modell war verfügbar. Kittyhack hat zum mitgelieferten "
+"TFLite-Modell gewechselt:"
+
+msgid ""
+"The Kittyflap was not shut down safely several times. Please use the "
+"shutdown control before disconnecting power to help protect the database."
+msgstr ""
+"Die Kittyflap wurde mehrmals hintereinander nicht ordnungsgemäß "
+"heruntergefahren. Fahre sie vor dem Trennen der Stromversorgung über die "
+"Systemsteuerung herunter, um die Datenbank zu schützen."
+
+msgid "If you shut down the device safely, please report this in the"
+msgstr ""
+"Wenn du sie ordnungsgemäß heruntergefahren hast und diese Meldung siehst, "
+"melde dies bitte im"
+
+msgid "Repeated unclean shutdowns detected"
+msgstr "Mehrere unsichere Abschaltungen erkannt"
+
+msgid "Database restored"
+msgstr "Datenbank wiederhergestellt"
+
+#, python-brace-format
+msgid ""
+"Kittyhack restored the database from backup: {}. The damaged file was "
+"archived as {}."
+msgstr ""
+"Die Kittyhack-Datenbank war beim Start beschädigt und wurde aus dem Backup: "
+"{} wiederhergestellt. Die beschädigte Datei wurde als: {} archiviert"
+
+#, python-brace-format
+msgid "Fetching Kittyhack version {}…"
+msgstr "Kittyhack-Version {} wird abgerufen …"
+
+#, python-brace-format
+msgid ""
+"The update needs at least 2 GB of free space ({:.1f} MB available). Free "
+"some space, for example by reducing the maximum number of pictures, then "
+"reload this page."
+msgstr ""
+"Das Update ist deaktiviert, weil weniger als 2 GB freier Speicherplatz "
+"verfügbar sind ({:.1f} MB frei). Gib zuerst Speicherplatz frei (z.B. durch "
+"Reduzierung der maximalen Anzahl an Bildern in der Datenbank) und lade dann "
+"diese Seite neu."
+
+msgid "Stopping Kittyhack…"
+msgstr "Kittyhack wird beendet …"
+
+msgid "Reverting local changes…"
+msgstr "Lokale Änderungen werden verworfen …"
+
+msgid "Cleaning untracked files…"
+msgstr "Nicht verfolgte Dateien werden bereinigt …"
+
+#, python-brace-format
+msgid "Switching to branch {}…"
+msgstr "Es wird zu Branch {} gewechselt …"
+
+#, python-brace-format
+msgid "Switching to Kittyhack version {}…"
+msgstr "Es wird zu Kittyhack-Version {} gewechselt …"
+
+msgid "Preparing the required Python runtime…"
+msgstr "Die erforderliche Python-Laufzeit wird vorbereitet …"
+
+msgid "Python runtime ready. It will be activated when Kittyhack next starts."
+msgstr ""
+"Python-Laufzeit bereit. Sie wird beim nächsten Start von Kittyhack aktiviert."
+
+#, python-brace-format
+msgid "Python dependencies are up to date ({})."
+msgstr "Python-Abhängigkeiten sind aktuell ({})."
+
+msgid "Updating Python dependencies…"
+msgstr "Python-Abhängigkeiten werden aktualisiert …"
+
+msgid "Updating service configuration…"
+msgstr "Dienstkonfiguration wird aktualisiert …"
+
+msgid "Reloading services…"
+msgstr "Dienste werden neu geladen …"
+
+msgid "Service changes will apply after reboot."
+msgstr "Die Änderungen an den Diensten werden nach dem Neustart wirksam."
+
+msgid "Updating service startup settings…"
+msgstr "Starteinstellungen der Dienste werden aktualisiert …"
+
+#, python-brace-format
+msgid "Update failed. Check the logs, then try again: {}"
+msgstr "Update fehlgeschlagen. Prüfe die Protokolle und versuche es erneut: {}"
+
+msgid "Update complete"
+msgstr "Update abgeschlossen"
+
+msgid "Removing the existing Label Studio installation…"
+msgstr "Label Studio Installation wird entfernt..."
+
+msgid "Preparing the Label Studio installation…"
+msgstr "Installation von Label Studio wird vorbereitet …"
+
+msgid "This may take a few minutes…"
+msgstr "Dies kann ein paar Minuten dauern..."
+
+msgid "Creating the virtual environment…"
+msgstr "Virtuelle Umgebung wird erstellt..."
+
+msgid "This may take a moment…"
+msgstr "Dies kann einen Moment dauern..."
+
+msgid "Virtual environment ready"
+msgstr "Virtuelle Umgebung bereit"
+
+msgid "Using the existing environment."
+msgstr "Die vorhandene Umgebung wird verwendet."
+
+msgid "Updating pip…"
+msgstr "Pip wird aktualisiert..."
+
+msgid "Installing Label Studio…"
+msgstr "Label Studio wird installiert..."
+
+msgid ""
+"This may take several minutes. Keep the device powered on and this page open."
+msgstr ""
+"Dies kann mehrere Minuten dauern. Lass das Gerät eingeschaltet und diese "
+"Seite geöffnet."
+
+msgid "Creating the Label Studio service…"
+msgstr "Label-Studio-Dienst wird erstellt …"
+
+msgid "Almost done…"
+msgstr "Fast fertig..."
+
+msgid "Label Studio service ready"
+msgstr "Label-Studio-Dienst bereit"
+
+msgid "Service file created."
+msgstr "Service-Datei erfolgreich erstellt."
+
+msgid "Could not create the Label Studio service"
+msgstr "Der Label-Studio-Dienst konnte nicht erstellt werden"
+
+#, python-brace-format
+msgid "Check the logs, then try again: {}"
+msgstr "Prüfe die Protokolle und versuche es erneut: {}"
+
+msgid "The service template is missing. Reinstall Kittyhack, then try again."
+msgstr ""
+"Die Dienstvorlage fehlt. Installiere Kittyhack neu und versuche es erneut."
+
+msgid "Preparing the Label Studio update…"
+msgstr "Update von Label Studio wird vorbereitet …"
+
+msgid "Updating Label Studio…"
+msgstr "Label Studio wird aktualisiert …"
+
+msgid "Statistics"
+msgstr "Statistik"
+
+msgid "AI Training"
+msgstr "KI Training"
+
 msgid "System"
 msgstr "System"
 
-#: src/ui.py:39
-msgid "Configuration"
-msgstr "Konfiguration"
-
-#: src/ui.py:43
 msgid "Info"
 msgstr "Info"
 
-#~ msgid "An error occurred while rebooting Kittyflap."
-#~ msgstr "Beim Versuch des Neustarts der Kittyflap trat ein Fehler auf."
+msgid "Change appearance"
+msgstr "Darstellung ändern"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "Auto"
+msgstr "Automatisch"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Appearance: Auto"
+msgstr "Darstellung: Automatisch"
+
+msgid "Connection lost. Trying to reconnect…"
+msgstr "Verbindung unterbrochen. Die Verbindung wird wiederhergestellt…"
+
+msgid "Try now"
+msgstr "Jetzt versuchen"
+
+#, python-brace-format
+msgid "Mark {name} as inside"
+msgstr "Markiere {name} als innen"
+
+#, python-brace-format
+msgid "Mark {name} as outside"
+msgstr "Markiere {name} als außen"
+
+#, python-brace-format
+msgid "Mark {name} as indoors"
+msgstr "Markiere {name} als drinnen"
+
+#, python-brace-format
+msgid "Mark {name} as outdoors"
+msgstr "Markiere {name} als draußen"
+
+msgid "Indoors"
+msgstr "Drinnen"
+
+msgid "Outdoors"
+msgstr "Draußen"
+
+msgid "Show indoors/outdoors status in live-view tab"
+msgstr "Drinnen/Draußen Status im Live-View Tab anzeigen"
+
+msgid "The location could not be saved. Try again."
+msgstr "Der Aufenthaltsort konnte nicht gespeichert werden. Versuch es noch einmal."
+
+msgid "Just now"
+msgstr "Gerade eben"
+
+#~ msgid "Configuration file"
+#~ msgstr "Konfigurationsdatei"
+
+#~ msgid "Back up or restore the Kittyhack configuration"
+#~ msgstr "Kittyhack Konfiguration sichern und wiederherstellen"
+
+#~ msgid "Download configuration"
+#~ msgstr "Konfigurationsdatei herunterladen"
+
+#~ msgid "Choose configuration backup (config.ini)"
+#~ msgstr "Konfigurationssicherung auswählen (config.ini)"
+
+#~ msgid "Restore configuration"
+#~ msgstr "Konfiguration wiederherstellen"
+
+#~ msgid "config.ini was not found. Check the installation, then try again."
+#~ msgstr ""
+#~ "config.ini wurde nicht gefunden. Prüfe die Installation und versuche es "
+#~ "erneut."
+
+#, python-brace-format
+#~ msgid ""
+#~ "config.ini could not be downloaded. Check the logs, then try again: {}"
+#~ msgstr ""
+#~ "config.ini konnte nicht heruntergeladen werden. Prüfe die Protokolle und "
+#~ "versuche es erneut: {}"
+
+#~ msgid "Choose a configuration backup to upload."
+#~ msgstr "Wähle eine Konfigurationssicherung zum Hochladen aus."
 
 #~ msgid ""
-#~ "You can find the RFID in the 'Pictures' section, if the cat was detected."
+#~ "This configuration file has no [Settings] section. Choose a valid "
+#~ "config.ini backup."
 #~ msgstr ""
-#~ "Du findest die RFID in der 'Bilder' Sektion, wenn die Katze erkannt wurde."
+#~ "Diese Konfigurationsdatei enthält keinen Abschnitt [Settings]. Wähle eine "
+#~ "gültige Sicherung von config.ini aus."
 
-#~ msgid "Restart Kittyhack Service"
-#~ msgstr "Kittyhack Service neu starten"
+#, python-brace-format
+#~ msgid ""
+#~ "The configuration file could not be checked. Choose another file or check "
+#~ "the logs: {}"
+#~ msgstr ""
+#~ "Die Konfigurationsdatei konnte nicht geprüft werden. Wähle eine andere "
+#~ "Datei aus oder prüfe die Protokolle: {}"
 
 #~ msgid ""
-#~ "Only restart the Kittyhack service (e.g. to apply a changed language "
-#~ "setting)."
+#~ "Configuration backup uploaded. Select Restore configuration to apply it."
 #~ msgstr ""
-#~ "Starte nur den Kittyhack Service neu (z.B. um eine geänderte Sprache zu "
-#~ "aktivieren)."
+#~ "Konfigurationsdatei hochgeladen. Klicke auf 'Konfiguration "
+#~ "wiederherstellen', um sie anzuwenden."
 
-#~ msgid "Kittyflap is rebooting now..."
-#~ msgstr "Kittyflap wird jetzt neu gestartet..."
-
-#~ msgid ""
-#~ "Kittyhack service is restarting now... Please reload the page in a few "
-#~ "seconds."
+#~ msgid "Choose and upload a configuration backup before restoring."
 #~ msgstr ""
-#~ "Kittyhack Service wird jetzt neu gestartet... Bitte lade die Seite in ein "
-#~ "paar Sekunden neu."
+#~ "Wähle eine Konfigurationssicherung aus und lade sie hoch, bevor du sie "
+#~ "wiederherstellst."
 
-#~ msgid "An error occurred while restarting the Kittyhack service."
-#~ msgstr "Beim Neustart des Kittyhack Service trat ein Fehler auf."
+#~ msgid "Configuration restored."
+#~ msgstr "Konfiguration erfolgreich wiederhergestellt."
 
-#~ msgid ""
-#~ "The original kittyflap database file still exists. Please consider "
-#~ "deleting it to free up disk space. For more details, see the 'Info' "
-#~ "section (NOTE: You can disable this message in the 'Configuration' "
-#~ "section.)"
-#~ msgstr ""
-#~ "Die originale Kittyflap Datenbank existiert noch. Du kannst sie löschen, "
-#~ "um Speicherplatz freizugeben. Weitere Details findest du in der 'Info' "
-#~ "Sektion (HINWEIS: Du kannst diese Meldung in der 'Konfiguration' Sektion "
-#~ "deaktivieren.)"
+#~ msgid "Uncertain entries"
+#~ msgstr "Unsichere Eingänge"
 
-#~ msgid ""
-#~ "Show nag screen, if the original kittyflap database file still exists"
-#~ msgstr ""
-#~ "Zeige einen Hinweis, wenn die originale Kittyflap Datenbank noch existiert"
+#~ msgid "Denied entry"
+#~ msgstr "Verweigerter Eingang"
 
-#~ msgid "Reload this website to apply the new language."
-#~ msgstr "Seite neu laden um die geänderte Sprache anzuwenden."
+#~ msgid "Denied exit"
+#~ msgstr "Verweigerter Ausgang"
 
-#~ msgid "Acceptance rate"
-#~ msgstr "Akzeptanzschwelle"
+#~ msgid "Came in another way"
+#~ msgstr "Auf anderem Weg nach innen gekommen (vermutet)"
 
-#~ msgid "Cat probability threshold"
-#~ msgstr "Schwelle für Katzenerkennung"
+#~ msgid "Left another way"
+#~ msgstr "Auf anderem Weg nach außen gegangen (vermutet)"
 
-#~ msgid "Save Kittyflap Config"
-#~ msgstr "Kittyflap Konfiguration speichern"
+#~ msgid "Average time outside"
+#~ msgstr "Durchschnittliche Zeit außen"
 
-#~ msgid ""
-#~ "NOTE: This value has no impact on the mouse detection of the Kittyflap! "
-#~ "It is only used for the filter function of the 'Show detected mouse only' "
-#~ "button in the pictures view."
-#~ msgstr ""
-#~ "HINWEIS: Dieser Wert hat keinen Einfluss auf die Mauserkennung der "
-#~ "Kittyflap! Er wird nur für die Filterfunktion des 'Nur erkannte Mäuse "
-#~ "anzeigen' Buttons in der Bilder-Ansicht verwendet."
+#~ msgid "Average time inside"
+#~ msgstr "Durchschnittliche Zeit innen"
 
-#~ msgid "Save Kittyhack Config"
-#~ msgstr "Kittyhack Konfiguration speichern"
+#~ msgid "Show numbers"
+#~ msgstr "Zahlen anzeigen"
 
-#~ msgid "ERROR: Failed to read the configuration from the kittyflap."
-#~ msgstr "ERROR: Konfiguration der Kittyflap konnte nicht gelesen werden."
+#~ msgid "Average / median outside"
+#~ msgstr "Durchschnitt / Median außen"
 
-#~ msgid "Kittyflap configuration updated successfully."
-#~ msgstr "Kittflap Konfiguration erfolgreich aktualisiert."
+#~ msgid "Average / median inside"
+#~ msgstr "Durchschnitt / Median innen"
 
-#~ msgid ""
-#~ "An error occurred while stopping the Kittyflap service. The changed "
-#~ "configuration was not saved."
-#~ msgstr ""
-#~ "Beim Stoppen des Kittyflap Service ist ein Fehler aufgetreten. Die "
-#~ "geänderte Konfiguration wurde nicht gespeichert."
+msgid "Person"
+msgstr "Person"
 
-#~ msgid ""
-#~ "An error occurred while starting the Kittyflap service. Please restart "
-#~ "the Kittyflap manually by unplugging the power cable and plugging it back "
-#~ "in."
-#~ msgstr ""
-#~ "Beim Starten des Kittyflap Service ist ein Fehler aufgetreten. Bitte die "
-#~ "Kittyflap durch aus- und wieder einstecken des Stromkabels manuell neu "
-#~ "starten."
+msgid "Model server"
+msgstr "Modellserver"
 
-#~ msgid "Debug details"
-#~ msgstr "Debug Details"
+msgid "Public model server"
+msgstr "Öffentlicher Modellserver"
 
-#~ msgid "No cat detected."
-#~ msgstr "Keine Katze erkannt."
+msgid "Model server on this computer"
+msgstr "Modellserver auf diesem Computer"
+
+msgid "Other model server"
+msgstr "Anderer Modellserver"
+
+msgid "Training requests on the public model server are limited in the number of pictures and the upload size. Full control is only available with a self-hosted model server."
+msgstr "Trainingsanfragen an den öffentlichen Modellserver sind in der Anzahl der Bilder und der Upload-Größe begrenzt. Volle Kontrolle gibt es nur mit einem selbst gehosteten Modellserver."
+
+msgid "IP address"
+msgstr "IP-Adresse"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Enter the IP address and port of your model server."
+msgstr "Gib die IP-Adresse und den Port deines Modellservers ein."
+
+msgid "This model server does not send email."
+msgstr "Dieser Modellserver verschickt keine E-Mail."
+
+msgid "Training on the model server on this computer."
+msgstr "Training auf dem Modellserver auf diesem Computer."
+
+msgid "Training on {}."
+msgstr "Training auf {}."
+
+msgid "Training on the public model server."
+msgstr "Training auf dem öffentlichen Modellserver."
+
+msgid "Enter a valid IP address."
+msgstr "Gib eine gültige IP-Adresse ein."
+
+msgid "The model server on this computer is not installed. Choose another model server."
+msgstr "Auf diesem Computer ist kein Modellserver installiert. Wähle einen anderen Modellserver."
+
+msgid "A training job is already running on this model server."
+msgstr "Auf diesem Modellserver läuft bereits ein Training."
+
+msgid "Training is running…"
+msgstr "Training läuft…"
+
+msgid "Updating the model server…"
+msgstr "Modellserver wird aktualisiert…"
+
+msgid "Show installation instructions"
+msgstr "Installationsanleitung anzeigen"
+
+msgid "You can run a model server on your own computer. Training on the CPU always works, but it is very slow. Training on a GPU is much faster when one is available."
+msgstr "Du kannst einen Modellserver auf deinem eigenen Computer betreiben. Ein Training über die CPU funktioniert immer, ist aber sehr langsam. Ein Training über eine GPU ist deutlich schneller, sofern vorhanden."
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Windows"
+msgstr "Windows"
+
+msgid "Open PowerShell as administrator and run one of the following commands. Python 3.10 or newer must already be installed. AMD graphics cards are supported on Linux only."
+msgstr "Öffne PowerShell als Administrator und führe einen der folgenden Befehle aus. Python 3.10 oder neuer muss bereits installiert sein. AMD-Grafikkarten werden nur unter Linux unterstützt."
+
+msgid "Processor only"
+msgstr "Nur Prozessor"
+
+msgid "macOS"
+msgstr "macOS"
+
+msgid "Open Terminal as your normal user and run the following command. A Mac with Apple silicon (M1 or newer) and Python 3.10 to 3.13 are required, for example from Homebrew. Training runs on the Apple GPU."
+msgstr "Öffne das Terminal als normaler Benutzer und führe den folgenden Befehl aus. Benötigt werden ein Mac mit Apple-Chip (M1 oder neuer) und Python 3.10 bis 3.13, zum Beispiel aus Homebrew. Das Training läuft auf der Apple-GPU."
+
+msgid "Apple silicon"
+msgstr "Apple-Chip"
+
+msgid "NVIDIA graphics card"
+msgstr "NVIDIA-Grafikkarte"
+
+msgid "AMD graphics card"
+msgstr "AMD-Grafikkarte"
+
+msgid "Chip only"
+msgstr "Nur Chip"
+
+msgid "Chip + camera"
+msgstr "Chip + Kamera"
+
+msgid "Choose how events are assigned to a cat (display only). With the current setting, a cat name is only shown based on a recognized chip."
+msgstr "Bestimme, wie die Ereignisse einer Katze zugeordnet werden sollen (nur zur Anzeige). In der aktuellen Einstellung wird ein Katzenname nur anhand eines erkannten Chips angezeigt."
+
+msgid "Choose how events are assigned to a cat (display only). With the current setting, if no chip was recognized, Kittyhack also tries to show the cat name based on the pictures of the event."
+msgstr "Bestimme, wie die Ereignisse einer Katze zugeordnet werden sollen (nur zur Anzeige). In der aktuellen Einstellung wird ohne erkannten Chip zusätzlich versucht, den Katzennamen anhand der Bilder des Ereignisses anzuzeigen."
+
+msgid "Recognized by the camera. No microchip was stored for this event."
+msgstr "Von der Kamera erkannt. Für dieses Ereignis wurde kein Chip gespeichert."
+
+msgid "Select all"
+msgstr "Alle auswählen"
+
+msgid "1 selected"
+msgstr "1 ausgewählt"
+
+#, python-brace-format
+msgid "{} selected"
+msgstr "{} ausgewählt"
+
+msgid "Clear"
+msgstr "Auswahl aufheben"
+
+#, python-brace-format
+msgid "Select event at {}"
+msgstr "Ereignis um {} auswählen"
+
+msgid "Too many events selected. Select fewer and try again."
+msgstr "Zu viele Ereignisse ausgewählt. Wähle weniger aus und versuche es erneut."
+
+#, python-brace-format
+msgid "Delete these {} events and all their pictures?"
+msgstr "Diese {} Ereignisse und alle zugehörigen Bilder löschen?"
+
+msgid "Delete events"
+msgstr "Ereignisse löschen"
+
+msgid "Event deleted."
+msgstr "Ereignis gelöscht."
+
+#, python-brace-format
+msgid "{} events deleted."
+msgstr "{} Ereignisse gelöscht."
+
+msgid "Events could not be deleted. Try again."
+msgstr "Die Ereignisse konnten nicht gelöscht werden. Versuche es erneut."
+
+msgid "The outside door was unlocked manually."
+msgstr "Die Außentür wurde manuell entriegelt."
+
+msgid "The outside door was locked manually."
+msgstr "Die Außentür wurde manuell verriegelt."
+
+msgid "The maximum unlock time was reached for the outside door."
+msgstr "Die maximale Entriegelungszeit wurde für die Außentür erreicht."
+
+msgid ""
+"Inside unlock safety cooldown started after repeated maximum unlock times "
+"without a passage."
+msgstr ""
+"Sicherheits-Cooldown für die Innen-Entriegelung wurde gestartet (wiederholte "
+"maximale Entriegelungszeiten ohne Durchgang)."
+
+msgid "The entry mode was changed."
+msgstr "Der Einlass-Modus wurde geändert."
+
+msgid "The exit mode was changed."
+msgstr "Der Auslass-Modus wurde geändert."
+
+msgid "The entry was released again because the prey cooldown was reset manually."
+msgstr "Der Eingang wurde wieder freigegeben, weil der Beute-Cooldown manuell zurückgesetzt wurde."
+
+msgid "The connection to the camera was lost."
+msgstr "Die Verbindung zur Kamera wurde verloren."
+
+msgid "The connection to the camera was restored."
+msgstr "Die Verbindung zur Kamera wurde wiederhergestellt."
+
+msgid "Outside unlocked manually"
+msgstr "Außen manuell entriegelt"
+
+msgid "Outside locked manually"
+msgstr "Außen manuell verriegelt"
+
+msgid "Outside locked after the maximum unlock time"
+msgstr "Außen nach Ablauf der maximalen Entriegelungszeit verriegelt"
+
+msgid ""
+"Inside unlock safety cooldown started (repeated maximum unlock times "
+"without a passage)"
+msgstr ""
+"Sicherheits-Cooldown für die Innen-Entriegelung gestartet (wiederholte "
+"maximale Entriegelungszeiten ohne Durchgang)"
+
+msgid "Entry released again after the prey cooldown was reset manually"
+msgstr "Eingang nach manuellem Zurücksetzen des Beute-Cooldowns wieder freigegeben"
+
+msgid "Connection to the camera lost"
+msgstr "Verbindung zur Kamera verloren"
+
+msgid "Connection to the camera restored"
+msgstr "Verbindung zur Kamera wiederhergestellt"
+
+msgid "Entry mode changed"
+msgstr "Einlass-Modus geändert"
+
+msgid "Exit mode changed"
+msgstr "Auslass-Modus geändert"
+
+msgid "Mode changed"
+msgstr "Modus geändert"
+
+msgid "The entry was released again because the prey lock duration elapsed."
+msgstr "Der Eingang wurde wieder freigegeben, weil die Beute-Sperrdauer abgelaufen ist."
+
+msgid "Entry released again after the prey lock duration elapsed"
+msgstr "Eingang nach Ablauf der Beute-Sperrdauer wieder freigegeben"
+
+msgid "The entry was locked because prey was detected."
+msgstr "Der Eingang wurde wegen erkannter Beute gesperrt."
+
+msgid "Entry locked because prey was detected"
+msgstr "Eingang wegen erkannter Beute gesperrt"
+
+msgid "Pause camera unlocking when nobody comes in"
+msgstr "Entriegeln per Kamera pausieren, wenn niemand hereinkommt"
+
+msgid "Explain the pause after unlocks without entry"
+msgstr "Erklärung zur Pause nach Entriegelungen ohne Durchgang"
+
+#, python-brace-format
+msgid "When enabled, Kittyhack pauses camera unlocking for a while if the camera unlocked the inside several times within {} minutes and nobody came in."
+msgstr "Wenn aktiviert, pausiert Kittyhack das Entriegeln per Kamera für eine Weile, wenn die Kamera die Klappe innerhalb von {} Minuten mehrmals zum Hereinlassen entriegelt hat und niemand hereingekommen ist."
+
+msgid "This helps when a cat sits in front of the flap and only watches, or when something outside is detected as a cat again and again."
+msgstr "Das hilft, wenn eine Katze vor der Klappe sitzt und nur schaut, oder wenn draußen immer wieder etwas als Katze erkannt wird."
+
+msgid "A detected RFID chip and manual unlocking still work during the pause. When a cat comes in, the count starts over."
+msgstr "Ein erkannter RFID-Chip und das manuelle Entriegeln funktionieren in der Pause weiter. Kommt eine Katze herein, beginnt die Zählung von vorn."
+
+msgid "Unlocks without entry before the pause"
+msgstr "Entriegelungen ohne Durchgang bis zur Pause"
+
+msgid "Pause length (minutes)"
+msgstr "Dauer der Pause (Minuten)"

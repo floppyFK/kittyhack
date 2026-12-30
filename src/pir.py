@@ -1,3 +1,4 @@
+"""Inside/outside PIR motion sensors (GPIO on the Kittyflap)."""
 import os
 import threading
 import time as tm
@@ -22,18 +23,24 @@ PIR_READ_INTERVAL = 0.05
 gpio = Gpio()
 
 class Pir:
+    """Polls inside/outside PIR GPIOs and exposes hysteresis-filtered motion states."""
+
     instance = None
 
-    def __init__(self, simulate_kittyflap=False):
+    def __init__(self, simulate_kittyflap=False, stop_event: threading.Event | None = None):
+        """Create a PIR controller; call ``init()`` then run ``read()`` on a thread."""
         self.state_outside = 0  # 0 = no motion, 1 = motion detected
         self.state_inside = 0   # 0 = no motion, 1 = motion detected
+        self.state_outside_raw = 0
+        self.state_inside_raw = 0
         self.thread_lock = threading.Lock()
         self.outside_motion_count = 0
         self.inside_motion_count = 0
         self.simulate_kittyflap = simulate_kittyflap
+        self._stop_event = stop_event
 
     def init(self):
-        """Enable both PIRs."""
+        """Register as singleton, configure GPIO, and power on both PIR sensors."""
         Pir.instance = self
         
         if self.simulate_kittyflap:
@@ -55,11 +62,16 @@ class Pir:
                 logging.info("[PIR] PIRs initialized and powered on.")
 
     def read(self):
-        """Continuously read the state of both PIRs and update shared states."""
+        """Loop until shutdown: sample PIRs, apply hysteresis, update shared states."""
         # Register task in the sigterm_monitor object
         sigterm_monitor.register_task()
 
-        while not sigterm_monitor.stop_now:
+        while not sigterm_monitor.stop_now and not (self._stop_event and self._stop_event.is_set()):
+            # Always start with current states so we never reference undefined locals
+            state_outside = self.state_outside
+            state_inside = self.state_inside
+            state_outside_raw = self.state_outside_raw
+            state_inside_raw = self.state_inside_raw
             try:
                 if self.simulate_kittyflap:
                     # Simulate motion detection with 5% chance and keep the state active for 5-10 seconds
@@ -74,6 +86,10 @@ class Pir:
                         threading.Timer(random.uniform(5, 10), lambda: self.update_state("INSIDE", 0)).start()
                     else:
                         state_inside = self.state_inside
+
+                    # Raw states mirror motion states in simulation
+                    state_outside_raw = state_outside
+                    state_inside_raw = state_inside
                 else:
                     # No simulation, read actual PIR states
                     try:
@@ -87,21 +103,31 @@ class Pir:
                         else:
                             self.outside_motion_count = 0
                             state_outside = 0
+                            state_outside_raw = 0
                         
                         if inside_reading == 1:
                             self.inside_motion_count += 1
                         else:
                             self.inside_motion_count = 0
                             state_inside = 0
+                            state_inside_raw = 0
                         
                         if self.outside_motion_count >= (CONFIG['PIR_OUTSIDE_THRESHOLD'] / PIR_READ_INTERVAL):
                             state_outside = 1
+                        if self.outside_motion_count > 0:
+                            state_outside_raw = 1
                         
                         if self.inside_motion_count >= (CONFIG['PIR_INSIDE_THRESHOLD'] / PIR_READ_INTERVAL):
                             state_inside = 1
-                    except:
-                        # Ignore errors. Error logging is done in gpio.get()
-                        pass
+                        if self.inside_motion_count > 0:
+                            state_inside_raw = 1
+                    except Exception:
+                        # Keep last known states if GPIO access fails.
+                        # Error logging is done in gpio.get().
+                        state_outside = self.state_outside
+                        state_inside = self.state_inside
+                        state_outside_raw = self.state_outside_raw
+                        state_inside_raw = self.state_inside_raw
 
                 # Log only changes in state
                 if self.state_outside != state_outside:
@@ -116,9 +142,23 @@ class Pir:
                     else:
                         logging.info(f"[PIR] INSIDE: No motion")
 
+                if self.state_outside_raw != state_outside_raw:
+                    if state_outside_raw == 1:
+                        logging.info(f"[PIR] OUTSIDE RAW: Motion detected")
+                    else:
+                        logging.info(f"[PIR] OUTSIDE RAW: No motion")
+
+                if self.state_inside_raw != state_inside_raw:
+                    if state_inside_raw == 1:
+                        logging.info(f"[PIR] INSIDE RAW: Motion detected")
+                    else:
+                        logging.info(f"[PIR] INSIDE RAW: No motion")
+
                 with self.thread_lock:
                     self.state_outside = state_outside
                     self.state_inside = state_inside
+                    self.state_outside_raw = state_outside_raw
+                    self.state_inside_raw = state_inside_raw
 
             except Exception as e:
                 logging.error(f"[PIR] Error reading PIR states: {e}")
@@ -130,11 +170,11 @@ class Pir:
 
     def update_state(self, pir, state):
         """
-        Thread-safe method to update the state of a PIR sensor.
+        Thread-safe write of a filtered PIR motion state (used in simulation timers).
 
         Args:
-            pir (str): The identifier of the PIR sensor. Expected values are "OUTSIDE" or "INSIDE".
-            state (bool): The new state of the PIR sensor. Typically True for active/motion detected, False for inactive/no motion.
+            pir (str): ``"OUTSIDE"`` or ``"INSIDE"``.
+            state (int): ``1`` = motion, ``0`` = no motion.
         """
         with self.thread_lock:
             if pir == "OUTSIDE":
@@ -144,11 +184,11 @@ class Pir:
 
     def get_states(self):
         """
-        Thread-safe method to read the current states of the PIRs.
+        Thread-safe snapshot of filtered and raw PIR states.
 
         Returns:
-            tuple: A tuple containing: state_outside, state_inside
-                   (0 = no motion, 1 = motion detected)
+            tuple: ``(outside, inside, outside_raw, inside_raw)`` each ``0`` or ``1``.
+                Filtered states require the configured hysteresis; raw is any recent activity.
         """
         with self.thread_lock:
-            return self.state_outside, self.state_inside
+            return self.state_outside, self.state_inside, self.state_outside_raw, self.state_inside_raw

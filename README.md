@@ -19,7 +19,7 @@ If you find bugs or have ideas, please use the GitHub issue tracker.
 - **Use external IP cameras** (better angle / night vision compared to the internal camera)
 - **Home Assistant integration** via MQTT
 - **REST API** under `/api/v1/*` — open/close the flap, change entry and exit direction independently, read status, list cats & events. Token auth via Bearer header **or** `?token=…` query parameter (handy for Stream Deck, iOS Shortcuts, browser bookmarks). See [doc/api.md](doc/api.md).
-- **Train your own AI model** (optional) for better detection in your environment
+- **Train your own AI model** (optional) for better detection in your environment - on the public training server or on your own computer (Linux, Windows, macOS)
 
 ### Remote mode (optional)
 
@@ -35,7 +35,7 @@ See: [doc/remote-mode.md](doc/remote-mode.md)
 
 - SSH access to your Kittyflap (user: `pi`, password: `kittyflap`)
 - A stable WiFi connection during installation (downloads can be a few hundred MB)
-- About **1 GB free space** on the Kittyflap
+- At least **2 GB free space** on the Kittyflap
 - **Python 3.14** is required (the setup script will try to provision it automatically on newer systems)
 
 You can usually find the Kittyflap IP address in your router:
@@ -68,6 +68,8 @@ In your browser open:
 
 Updates are available in the Web UI (Info section) or by re-running the setup script.
 
+> **Important:** If your version is older than **v2.7.0**, you cannot update to v3 in the Web UI. Please re-run the [setup script](#2-run-the-setup-script) instead.
+
 ---
 
 <details>
@@ -95,7 +97,7 @@ Check free space:
 df -h
 ```
 
-If `/dev/mmcblk0p2` has less than ~1 GB free, free some space first.
+If `/dev/mmcblk0p2` has less than 2 GB free, free some space first.
 
 Stop old Kittyflap services:
 
@@ -137,35 +139,9 @@ Do not expose Kittyhack to the public internet. If you need remote access, use a
 
 </details>
 
-<details>
-<summary><strong>FAQ (click to expand)</strong></summary>
+## FAQ
 
-### My Kittyflap disappears from WiFi after a few hours
-
-This is usually weak WiFi signal (antenna is mounted on the outside of the flap). Move the router closer or improve coverage.
-
-### Background turns gray / content disappears on my phone
-
-Some phones/tablets suspend network connections in power-save mode. Since v1.5 the page should auto-reload after a disconnect.
-If not, reload the page manually.
-
-### Night mode / IR filter does not switch
-
-The IR filter is controlled by the camera module itself. If it never clicks when you cover it in daylight, the module may be defective.
-See: https://github.com/floppyFK/kittyhack/issues/81
-
-### Too many false prey detections / boxes in wrong places
-
-If you still use an original Kittyflap model, results may be poor. Training your own model is recommended.
-
-EN wiki: https://github.com/floppyFK/kittyhack/wiki/%5BEN%5D-Kittyhack-v2.0-%E2%80%90-Train-own-AI%E2%80%90Models
-
-### Constant motion detected outside
-
-You can use the camera image for motion detection instead of the external PIR sensor (requires a good custom model).
-Option: Configuration → Use camera for motion detection.
-
-</details>
+Answers to common questions about WLAN, sensors, camera and magnets, plus hardware tips such as an external antenna: [FAQ.md](FAQ.md#english)
 
 ---
 
@@ -188,7 +164,7 @@ Wenn du Bugs findest oder Ideen hast, nutze bitte den GitHub Issue Tracker.
 - **Externe IP-Kameras** (besserer Blickwinkel / bessere Nachtsicht als die interne Kamera)
 - **Home Assistant** via MQTT
 - **REST-API** unter `/api/v1/*` — Klappe öffnen/schließen, Eingangs- und Ausgangsrichtung unabhängig schalten, Status abfragen, Katzen- und Event-Listen. Token-Auth per Bearer-Header **oder** `?token=…` Query-Parameter (praktisch für Stream Deck, iOS Shortcuts, Browser-Lesezeichen). Details: [doc/api.md](doc/api.md).
-- **Eigenes KI-Modell trainieren** (optional) für bessere Ergebnisse in deiner Umgebung
+- **Eigenes KI-Modell trainieren** (optional) für bessere Ergebnisse in deiner Umgebung - auf dem öffentlichen Trainingsserver oder auf dem eigenen Rechner (Linux, Windows, macOS)
 
 ### Remote-Mode (optional)
 
@@ -204,7 +180,7 @@ Siehe: [doc/remote-mode_de.md](doc/remote-mode_de.md)
 
 - SSH-Zugriff auf die Kittyflap (User: `pi`, Passwort: `kittyflap`)
 - Stabile WLAN-Verbindung während der Installation (Downloads können mehrere hundert MB sein)
-- Ca. **1 GB freier Speicher** auf der Kittyflap
+- Mindestens **2 GB freier Speicher** auf der Kittyflap
 - **Python 3.14** wird benötigt (das Setup versucht es auf neueren Systemen automatisch bereitzustellen)
 
 Die IP-Adresse findest du meist im Router:
@@ -237,6 +213,8 @@ Im Browser öffnen:
 
 Updates sind in der Weboberfläche (Info-Sektion) möglich oder durch erneutes Ausführen des Setup-Scripts.
 
+> **Wichtig:** Ist deine Version älter als **v2.7.0**, ist das Update auf v3 nicht über die Weboberfläche möglich. Führe stattdessen das [Setup-Script](#2-setup-script-ausführen) erneut aus.
+
 ---
 
 <details>
@@ -264,7 +242,7 @@ Freien Speicher prüfen:
 df -h
 ```
 
-Wenn `/dev/mmcblk0p2` weniger als ~1 GB frei hat, zuerst Platz schaffen.
+Wenn `/dev/mmcblk0p2` weniger als 2 GB frei hat, zuerst Platz schaffen.
 
 Alte Kittyflap-Services stoppen:
 
@@ -306,32 +284,6 @@ Bitte nicht ins öffentliche Internet freigeben. Für Fernzugriff besser VPN ode
 
 </details>
 
-<details>
-<summary><strong>FAQ (klicken zum Aufklappen)</strong></summary>
+## FAQ
 
-### Meine Kittyflap verschwindet nach einigen Stunden aus dem WLAN
-
-Meist ist das WLAN-Signal zu schwach (Antenne sitzt außen an der Klappe). Router näher platzieren oder WLAN-Abdeckung verbessern.
-
-### Hintergrund wird grau / Inhalte verschwinden am Smartphone
-
-Energiesparfunktionen können Verbindungen trennen. Seit v1.5 sollte die Seite nach einer Unterbrechung automatisch neu laden.
-Falls nicht, Seite manuell neu laden.
-
-### Nachtmodus / IR-Filter schaltet nicht
-
-Der IR-Filter wird vom Kameramodul selbst gesteuert. Wenn bei Tageslicht beim Abdecken kein „Klick“ zu hören ist, ist das Modul evtl. defekt.
-Siehe: https://github.com/floppyFK/kittyhack/issues/81
-
-### Zu viele Fehl-Erkennungen / Boxen an falschen Stellen
-
-Falls noch ein originales Kittyflap-Modell genutzt wird: Ergebnisse können schlecht sein. Ein eigenes Modell zu trainieren ist sehr empfehlenswert.
-
-DE wiki: https://github.com/floppyFK/kittyhack/wiki/%5BDE%5D-Kittyhack-v2.0-%E2%80%90-Eigene-KI%E2%80%90Modelle-trainieren
-
-### Ständig Bewegung außen erkannt
-
-Du kannst statt des externen PIR-Sensors auch das Kamerabild zur Bewegungserkennung nutzen (setzt ein gutes eigenes Modell voraus).
-Option: Konfiguration → Kamera für die Bewegungserkennung verwenden.
-
-</details>
+Antworten auf häufige Fragen zu WLAN, Sensoren, Kamera und Magneten sowie Hardware-Tipps, z. B. zur externen Antenne: [FAQ.md](FAQ.md#deutsch)

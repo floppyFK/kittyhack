@@ -161,6 +161,8 @@ SETTINGS_SCHEMA: list[Setting] = [
     _S("MQTT_PASSWORD", None),
     _S("MQTT_ENABLED", False, "bool"),
     _S("MQTT_IMAGE_PUBLISH_INTERVAL", 5.0, "float"),
+    _S("MQTT_HA_DISCOVERY_ENABLED", True, "bool"),
+    _S("MQTT_HA_DISCOVERY_PREFIX", "homeassistant"),
     _S("SHOW_CATS_ONLY", False, "bool"),
     _S("SHOW_MICE_ONLY", False, "bool"),
     # How event tables name a cat: "camera" (chip, else camera) or "chip" (stored chip only).

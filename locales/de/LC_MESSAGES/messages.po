@@ -5140,3 +5140,19 @@ msgstr "Entriegelungen ohne Durchgang bis zur Pause"
 
 msgid "Pause length (minutes)"
 msgstr "Dauer der Pause (Minuten)"
+
+msgid "Add devices to Home Assistant automatically"
+msgstr "Geräte automatisch in Home Assistant anlegen"
+
+msgid ""
+"When you turn this off, Kittyhack removes its entities from Home Assistant."
+msgstr ""
+"Wenn du dies ausschaltest, entfernt Kittyhack seine Entitäten aus Home "
+"Assistant."
+
+msgid "Discovery prefix"
+msgstr "Discovery-Präfix"
+
+msgid "Only change this if you use a different prefix in Home Assistant."
+msgstr ""
+"Ändere dies nur, wenn du in Home Assistant ein anderes Präfix verwendest."

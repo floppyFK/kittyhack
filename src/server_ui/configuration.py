@@ -52,6 +52,7 @@ from src.server_ui.helpers import (
     snapshot_model_selection,
 )
 from src.server_ui.unlock_logic import entry_logic_ui, exit_logic_ui
+from src.mqtt import ha_discovery_prefix
 from src.server_ui.context import SessionContext
 import src.startup as startup
 
@@ -1768,6 +1769,37 @@ def register_configuration(input, output, session, ctx: SessionContext):
                         ui.hr(),
                         ui.row(
                             ui.column(
+                                6,
+                                ui.input_switch(
+                                    "btnMqttHaDiscoveryEnabled",
+                                    _("Add devices to Home Assistant automatically"),
+                                    CONFIG["MQTT_HA_DISCOVERY_ENABLED"],
+                                ),
+                                ui.help_text(
+                                    _(
+                                        "When you turn this off, Kittyhack removes its entities from Home Assistant."
+                                    )
+                                ),
+                            ),
+                            ui.column(
+                                6,
+                                ui.input_text(
+                                    "txtMqttHaDiscoveryPrefix",
+                                    _("Discovery prefix"),
+                                    value=CONFIG["MQTT_HA_DISCOVERY_PREFIX"],
+                                    placeholder="homeassistant",
+                                    width="100%",
+                                ),
+                                ui.help_text(
+                                    _(
+                                        "Only change this if you use a different prefix in Home Assistant."
+                                    )
+                                ),
+                            ),
+                        ),
+                        ui.hr(),
+                        ui.row(
+                            ui.column(
                                 12,
                                 ui.h5(_("Home Assistant card example")),
                                 ui.markdown(
@@ -2601,6 +2633,9 @@ def register_configuration(input, output, session, ctx: SessionContext):
             or CONFIG["MQTT_PASSWORD"] != input.txtMqttPassword()
             or CONFIG["MQTT_IMAGE_PUBLISH_INTERVAL"]
             != float(input.mqtt_image_publish_interval())
+            or CONFIG["MQTT_HA_DISCOVERY_ENABLED"] != input.btnMqttHaDiscoveryEnabled()
+            or CONFIG["MQTT_HA_DISCOVERY_PREFIX"]
+            != ha_discovery_prefix(input.txtMqttHaDiscoveryPrefix())
         )
 
         if input.camera_source() == "ip_camera":
@@ -2832,6 +2867,10 @@ def register_configuration(input, output, session, ctx: SessionContext):
         CONFIG["MQTT_PASSWORD"] = input.txtMqttPassword()
         CONFIG["MQTT_IMAGE_PUBLISH_INTERVAL"] = float(
             input.mqtt_image_publish_interval()
+        )
+        CONFIG["MQTT_HA_DISCOVERY_ENABLED"] = input.btnMqttHaDiscoveryEnabled()
+        CONFIG["MQTT_HA_DISCOVERY_PREFIX"] = ha_discovery_prefix(
+            input.txtMqttHaDiscoveryPrefix()
         )
         CONFIG["RESTART_IP_CAMERA_STREAM_ON_FAILURE"] = (
             input.btnRestartIpCameraStreamOnFailure()

@@ -3,6 +3,7 @@
 from paho.mqtt import client as mqtt
 import json
 import logging
+import re
 import threading
 import time as tm
 import base64
@@ -241,6 +242,16 @@ class MQTTClient:
         except Exception as e:
             logging.error(f"[MQTT] Error during graceful disconnect: {e}")
             self.connected = False
+
+def ha_discovery_prefix(value=None) -> str:
+    """Home Assistant discovery prefix without characters that are invalid in a topic."""
+    raw = CONFIG["MQTT_HA_DISCOVERY_PREFIX"] if value is None else value
+    return re.sub(r"[+#\s]", "", str(raw or "")).strip("/") or "homeassistant"
+
+
+# Prefix used by the last publish, so a changed prefix leaves no old entities behind.
+_last_discovery_prefix = None
+
 
 class StatePublisher:
     """Publish flap/motion/config state and HA discovery; handle inbound sets."""
@@ -558,7 +569,7 @@ class StatePublisher:
         """Clear deprecated Home Assistant discovery topics (empty retain)."""
         try:
             device_id = CONFIG['MQTT_DEVICE_ID']
-            discovery_prefix = "homeassistant"
+            discovery_prefix = ha_discovery_prefix()
 
             # Old entity: switch for allow_exit (now replaced by select)
             old_topics = [
@@ -573,13 +584,25 @@ class StatePublisher:
             logging.warning(f"[MQTT] Could not clean old discovery topics: {e}")
 
     def publish_discovery_topics(self):
-        """Publish Home Assistant MQTT discovery configs for this device."""
+        """Publish Home Assistant MQTT discovery configs for this device.
+
+        If discovery is turned off, the configs are cleared instead, which removes
+        the entities from Home Assistant.
+        """
+        global _last_discovery_prefix
         # First, clean up deprecated discovery topics (e.g., old switch for allow_exit)
         self.cleanup_old_discovery_topics()
 
         device_id = CONFIG['MQTT_DEVICE_ID']
-        discovery_prefix = "homeassistant"
-        
+        discovery_enabled = CONFIG["MQTT_HA_DISCOVERY_ENABLED"]
+        discovery_prefix = ha_discovery_prefix()
+        obsolete_prefixes = {_last_discovery_prefix or discovery_prefix}
+        if discovery_enabled:
+            obsolete_prefixes.discard(discovery_prefix)
+        else:
+            obsolete_prefixes.add(discovery_prefix)
+        _last_discovery_prefix = discovery_prefix
+
         # Basic device info used in all configs
         device_info = {
             "identifiers": [device_id],
@@ -737,8 +760,16 @@ class StatePublisher:
                 
                 # Create discovery topic
                 object_id = config["unique_id"]
-                discovery_topic = f"{discovery_prefix}/{component}/{device_id}/{object_id}/config"
-                
+                topic_path = f"{component}/{device_id}/{object_id}/config"
+                discovery_topic = f"{discovery_prefix}/{topic_path}"
+
+                for prefix in obsolete_prefixes:
+                    # Empty retained payload removes the entity from Home Assistant
+                    self.mqtt_client.client.publish(f"{prefix}/{topic_path}", "", retain=True)
+                    logging.info(f"[MQTT] Cleared discovery topic: {prefix}/{topic_path}")
+                if not discovery_enabled:
+                    continue
+
                 # Publish with retain flag for persistence
                 self.mqtt_client.publish(discovery_topic, config, retain=True)
                 logging.info(f"[MQTT] Published discovery topic: {discovery_topic}")
